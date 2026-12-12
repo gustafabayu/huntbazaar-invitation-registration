@@ -12,11 +12,11 @@ class DatabaseSeeder extends Seeder
     /**
      * Seed the application's database.
      *
-     * Lookup seeders arrive with DATA-008. No admin account is seeded;
-     * PRD 6.22 requires a secure bootstrap command instead of hardcoded credentials.
+     * No admin account is seeded; PRD 6.22 requires a secure bootstrap
+     * command instead of hardcoded credentials.
      */
     public function run(): void
     {
-        //
+        $this->call(InvitationStatusSeeder::class);
     }
 }
