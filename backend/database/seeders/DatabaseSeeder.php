@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             GenderOptionSeeder::class,
             InvitationStatusSeeder::class,
+            NotificationStatusSeeder::class,
         ]);
     }
 }
