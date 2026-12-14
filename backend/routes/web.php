@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\InvitationController;
 use App\Http\Controllers\Admin\LoginController;
 use Illuminate\Support\Facades\Route;
 
@@ -15,4 +16,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', function () {
         return view('admin.dashboard');
     })->middleware('admin')->name('dashboard');
+
+    Route::post('/invitations', [InvitationController::class, 'store'])
+        ->middleware(['admin', 'throttle:20,1'])
+        ->name('invitations.store');
 });
