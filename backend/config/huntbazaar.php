@@ -15,4 +15,8 @@ return [
         'timezone' => env('HUNTBAZAAR_DEADLINE_TIMEZONE', 'Asia/Jakarta'),
         'calculation' => env('HUNTBAZAAR_DEADLINE_CALCULATION', 'one_calendar_month'),
     ],
+
+    'invitation' => [
+        'path' => trim((string) env('HUNTBAZAAR_INVITATION_URL_PATH', '/invitation'), '/'),
+    ],
 ];
