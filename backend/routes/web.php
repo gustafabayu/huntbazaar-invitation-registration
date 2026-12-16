@@ -17,6 +17,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         return view('admin.dashboard');
     })->middleware('admin')->name('dashboard');
 
+    Route::get('/invitations/{invitation}', [InvitationController::class, 'show'])
+        ->middleware('admin')
+        ->name('invitations.show');
+
     Route::post('/invitations', [InvitationController::class, 'store'])
         ->middleware(['admin', 'throttle:20,1'])
         ->name('invitations.store');
