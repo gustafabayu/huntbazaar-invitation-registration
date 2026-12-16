@@ -6,10 +6,24 @@ use App\Actions\Invitations\CreateInvitation;
 use App\Exceptions\DuplicateInvitationException;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreInvitationRequest;
+use App\Models\Invitation;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\View\View;
 
 class InvitationController extends Controller
 {
+    public function show(Invitation $invitation): View
+    {
+        $invitation->load([
+            'status',
+            'invitedBy',
+            'registration',
+            'emailDeliveries' => fn ($query) => $query->with('status')->orderByDesc('id'),
+        ]);
+
+        return view('admin.invitations.show', ['invitation' => $invitation]);
+    }
+
     public function store(StoreInvitationRequest $request, CreateInvitation $create): RedirectResponse
     {
         try {
