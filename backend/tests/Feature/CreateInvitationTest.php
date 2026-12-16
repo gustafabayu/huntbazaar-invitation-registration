@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Invitation;
+use App\Models\InvitationEmailDelivery;
 use App\Models\InvitationStatus;
 use App\Models\InvitationToken;
 use App\Models\Role;
@@ -10,7 +11,9 @@ use App\Models\User;
 use App\Models\UserStatus;
 use App\Support\InvitationLink;
 use Carbon\CarbonImmutable;
+use Database\Seeders\EmailDeliveryStatusSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Queue;
 use Tests\TestCase;
 
 class CreateInvitationTest extends TestCase
@@ -20,6 +23,8 @@ class CreateInvitationTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        Queue::fake();
 
         config([
             'huntbazaar.deadline.override_at' => null,
@@ -33,6 +38,8 @@ class CreateInvitationTest extends TestCase
             'label' => 'Pending',
             'display_order' => 1,
         ]);
+
+        $this->seed(EmailDeliveryStatusSeeder::class);
     }
 
     public function test_admin_can_create_invitation(): void
@@ -60,6 +67,18 @@ class CreateInvitationTest extends TestCase
             CarbonImmutable::parse('2026-12-15T10:31:27+07:00')->timestamp,
             $token->expires_at->timestamp,
         );
+
+        $delivery = InvitationEmailDelivery::sole();
+        $this->assertSame($invitation->id, $delivery->invitation_id);
+        $this->assertSame('QUEUED', $delivery->status->code);
+        $this->assertSame('Invitee@Example.com', $delivery->recipient_email_snapshot);
+        $this->assertSame('INVITATION', $delivery->message_type);
+        $this->assertSame(
+            sprintf('huntbazaar:invitation:%d:token:%d', $invitation->id, $token->id),
+            $delivery->deduplication_key,
+        );
+        $this->assertSame(0, $delivery->attempt_count);
+        $this->assertNotNull($delivery->scheduled_at);
     }
 
     public function test_duplicate_invitation_returns_error_and_creates_one(): void
@@ -77,6 +96,7 @@ class CreateInvitationTest extends TestCase
         $response->assertSessionHasErrors('email');
         $this->assertSame(1, Invitation::count());
         $this->assertSame(1, InvitationToken::count());
+        $this->assertSame(1, InvitationEmailDelivery::count());
     }
 
     public function test_invalid_email_is_rejected(): void

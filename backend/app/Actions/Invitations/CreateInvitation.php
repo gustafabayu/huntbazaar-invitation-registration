@@ -3,7 +3,10 @@
 namespace App\Actions\Invitations;
 
 use App\Exceptions\DuplicateInvitationException;
+use App\Jobs\SendInvitationEmail;
+use App\Models\EmailDeliveryStatus;
 use App\Models\Invitation;
+use App\Models\InvitationEmailDelivery;
 use App\Models\InvitationStatus;
 use App\Models\User;
 use App\Services\InvitationTokenService;
@@ -27,8 +30,13 @@ class CreateInvitation
             throw new RuntimeException('Invitation status lookup is not seeded.');
         }
 
+        $queuedStatus = EmailDeliveryStatus::query()->where('code', 'QUEUED')->first();
+        if ($queuedStatus === null) {
+            throw new RuntimeException('Email delivery status lookup is not seeded.');
+        }
+
         try {
-            return DB::transaction(function () use ($email, $normalized, $inviter, $status) {
+            return DB::transaction(function () use ($email, $normalized, $inviter, $status, $queuedStatus) {
                 if (Invitation::query()->where('email_normalized', $normalized)->exists()) {
                     throw new DuplicateInvitationException($normalized);
                 }
@@ -40,7 +48,25 @@ class CreateInvitation
                     'invited_by_user_id' => $inviter->id,
                 ]);
 
-                return $this->tokens->issue($invitation, RegistrationDeadline::resolve());
+                $issued = $this->tokens->issue($invitation, RegistrationDeadline::resolve());
+
+                $delivery = InvitationEmailDelivery::create([
+                    'invitation_id' => $invitation->getKey(),
+                    'status_id' => $queuedStatus->id,
+                    'recipient_email_snapshot' => $invitation->email,
+                    'message_type' => 'INVITATION',
+                    'deduplication_key' => sprintf(
+                        'huntbazaar:invitation:%d:token:%d',
+                        $invitation->getKey(),
+                        $issued->token->getKey(),
+                    ),
+                    'attempt_count' => 0,
+                    'scheduled_at' => now(),
+                ]);
+
+                SendInvitationEmail::dispatch($delivery->getKey(), $issued->rawToken);
+
+                return $issued;
             });
         } catch (UniqueConstraintViolationException) {
             throw new DuplicateInvitationException($normalized);
