@@ -293,9 +293,57 @@ class InvitationTokenResolutionTest extends TestCase
         $this->assertSame($registration->registration_code, $registration->fresh()->registration_code);
     }
 
-    public function test_expired_token_for_registered_invitation_is_unavailable_while_decision_is_open(): void
+    public function test_expired_token_for_registered_invitation_resolves_read_only_confirmation(): void
     {
         [$invitation, $issued] = $this->createInvitation('REGISTERED', tokenExpiresAt: '2026-12-16T09:59:59+07:00');
+        $registration = $this->createRegistration($invitation);
+
+        $response = $this->get(route('test.invitation.resolve', ['token' => $issued->rawToken]));
+
+        $response->assertOk()
+            ->assertJson([
+                'state' => InvitationResolution::STATE_REGISTERED,
+                'invitation_id' => $invitation->id,
+                'registration_code' => $registration->registration_code,
+            ]);
+
+        $this->assertSecureHeaders($response);
+        $this->assertStringNotContainsString($issued->rawToken, (string) $response->getContent());
+        $this->assertStringNotContainsString($issued->token->token_hash, (string) $response->getContent());
+
+        $invitation->refresh()->load('status');
+
+        $this->assertSame('REGISTERED', $invitation->status->code);
+        $this->assertNull($invitation->first_accessed_at);
+        $this->assertSame(1, Registration::count());
+        $this->assertSame($registration->registration_code, $registration->fresh()->registration_code);
+    }
+
+    public function test_revoked_expired_token_for_registered_invitation_is_unavailable(): void
+    {
+        [$invitation, $issued] = $this->createInvitation(
+            'REGISTERED',
+            tokenExpiresAt: '2026-12-16T09:59:59+07:00',
+            revoked: true,
+        );
+        $registration = $this->createRegistration($invitation);
+
+        $response = $this->get(route('test.invitation.resolve', ['token' => $issued->rawToken]));
+
+        $response->assertNotFound()
+            ->assertSee('Invitation unavailable')
+            ->assertDontSee($registration->registration_code)
+            ->assertDontSee('invitee@example.com');
+
+        $this->assertSecureHeaders($response);
+    }
+
+    public function test_revoked_invitation_with_registration_and_expired_token_is_unavailable(): void
+    {
+        [$invitation, $issued] = $this->createInvitation(
+            'REVOKED',
+            tokenExpiresAt: '2026-12-16T09:59:59+07:00',
+        );
         $registration = $this->createRegistration($invitation);
 
         $response = $this->get(route('test.invitation.resolve', ['token' => $issued->rawToken]));
