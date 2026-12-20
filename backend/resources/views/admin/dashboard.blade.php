@@ -10,6 +10,8 @@
 
     <p>Signed in as {{ auth()->user()->name }} ({{ auth()->user()->email }})</p>
 
+    <p><a href="{{ route('admin.invitations.index') }}">Invitation list</a></p>
+
     <form method="POST" action="{{ route('admin.logout') }}">
         @csrf
         <button type="submit">Logout</button>

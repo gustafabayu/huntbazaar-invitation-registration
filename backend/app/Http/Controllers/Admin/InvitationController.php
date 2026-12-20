@@ -12,6 +12,17 @@ use Illuminate\View\View;
 
 class InvitationController extends Controller
 {
+    public function index(): View
+    {
+        $invitations = Invitation::query()
+            ->with(['status', 'registration'])
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
+            ->get();
+
+        return view('admin.invitations.index', ['invitations' => $invitations]);
+    }
+
     public function show(Invitation $invitation): View
     {
         $invitation->load([
