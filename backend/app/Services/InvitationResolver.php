@@ -41,8 +41,9 @@ class InvitationResolver
         $registration = $invitation->registration;
         $now = now();
 
+        // DEC-021: expired tokens may still read the existing confirmation (read-only).
         if ($registration !== null || $statusCode === 'REGISTERED') {
-            if ($registration === null || $token->expires_at->lte($now)) {
+            if ($registration === null) {
                 return InvitationResolution::unavailable();
             }
 

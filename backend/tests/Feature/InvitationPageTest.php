@@ -1,0 +1,257 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\GenderOption;
+use App\Models\Invitation;
+use App\Models\InvitationStatus;
+use App\Models\Registration;
+use App\Models\Role;
+use App\Models\User;
+use App\Models\UserStatus;
+use App\Services\InvitationTokenService;
+use App\Support\IssuedInvitationToken;
+use Carbon\CarbonImmutable;
+use Database\Seeders\GenderOptionSeeder;
+use Database\Seeders\InvitationStatusSeeder;
+use Database\Seeders\RoleSeeder;
+use Database\Seeders\UserStatusSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
+use Illuminate\Testing\TestResponse;
+use Tests\TestCase;
+
+class InvitationPageTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private User $admin;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Carbon::setTestNow(Carbon::parse('2026-12-16T10:00:00+07:00'));
+
+        config([
+            'huntbazaar.deadline.override_at' => '2026-12-20T10:00:00+07:00',
+            'huntbazaar.deadline.technical_test_received_at' => null,
+            'huntbazaar.deadline.timezone' => 'Asia/Jakarta',
+            'huntbazaar.invitation.path' => 'invitation',
+            'huntbazaar.event.name' => 'HUNTBAZAAR',
+            'huntbazaar.event.date' => '2026-12-12',
+            'huntbazaar.event.timezone' => 'Asia/Jakarta',
+        ]);
+
+        $this->seed([
+            InvitationStatusSeeder::class,
+            RoleSeeder::class,
+            UserStatusSeeder::class,
+            GenderOptionSeeder::class,
+        ]);
+
+        $this->admin = $this->createAdmin();
+    }
+
+    protected function tearDown(): void
+    {
+        Carbon::setTestNow();
+
+        parent::tearDown();
+    }
+
+    public function test_valid_token_renders_invitation_page_with_read_only_email_and_event_details(): void
+    {
+        [$invitation, $issued] = $this->createInvitation('SENT');
+        $url = route('invitation.show', ['token' => $issued->rawToken]).'?email=attacker@example.com';
+
+        $response = $this->get($url);
+
+        $response->assertOk()
+            ->assertSee('HUNTBAZAAR')
+            ->assertSee('Invitation registration')
+            ->assertSee('December 12, 2026')
+            ->assertSee('2026-12-12', false)
+            ->assertSee('Registration closes')
+            ->assertSee('2026-12-20', false)
+            ->assertSee('value="invitee@example.com"', false)
+            ->assertSee('readonly', false)
+            ->assertDontSee('attacker@example.com')
+            ->assertDontSee('name="email"', false)
+            ->assertSee('name="_token"', false)
+            ->assertSee('name="full_name"', false)
+            ->assertSee('name="birth_date"', false)
+            ->assertDontSee($issued->rawToken)
+            ->assertDontSee($issued->token->token_hash)
+            ->assertDontSee('http://')
+            ->assertDontSee('https://');
+
+        $this->assertSecureHeaders($response);
+
+        $invitation->refresh()->load('status');
+        $this->assertSame('OPENED', $invitation->status->code);
+        $this->assertNotNull($invitation->first_accessed_at);
+        $this->assertNull($issued->token->fresh()->used_at);
+        $this->assertSame(0, Registration::count());
+    }
+
+    public function test_registered_invitation_renders_read_only_confirmation_with_same_code_for_expired_token(): void
+    {
+        [$invitation, $issued] = $this->createInvitation(
+            'REGISTERED',
+            tokenExpiresAt: '2026-12-16T09:59:59+07:00',
+        );
+        $registration = $this->createRegistration($invitation);
+
+        $response = $this->get(route('invitation.show', ['token' => $issued->rawToken]));
+
+        $response->assertOk()
+            ->assertSee('Registration confirmed')
+            ->assertSee('You are registered')
+            ->assertSee($registration->registration_code)
+            ->assertSee('December 12, 2026')
+            ->assertDontSee('<form', false)
+            ->assertDontSee('<input', false)
+            ->assertDontSee('birth_date')
+            ->assertDontSee('invitee@example.com')
+            ->assertDontSee($issued->rawToken)
+            ->assertDontSee($issued->token->token_hash);
+
+        $this->assertSecureHeaders($response);
+
+        $invitation->refresh()->load('status');
+        $this->assertSame('REGISTERED', $invitation->status->code);
+        $this->assertNull($invitation->first_accessed_at);
+        $this->assertSame(1, Registration::count());
+        $this->assertSame($registration->registration_code, $registration->fresh()->registration_code);
+    }
+
+    public function test_unknown_token_returns_generic_unavailable_on_live_route(): void
+    {
+        $this->createInvitation('SENT');
+
+        $response = $this->get(route('invitation.show', ['token' => str_repeat('A', 43)]));
+
+        $response->assertNotFound()
+            ->assertSee('Invitation unavailable')
+            ->assertDontSee('invitee@example.com')
+            ->assertDontSee('<form', false);
+
+        $this->assertSecureHeaders($response);
+    }
+
+    public function test_expired_unregistered_token_returns_closed_page_on_live_route(): void
+    {
+        [, $issued] = $this->createInvitation('SENT', tokenExpiresAt: '2026-12-16T09:59:59+07:00');
+
+        $response = $this->get(route('invitation.show', ['token' => $issued->rawToken]));
+
+        $response->assertStatus(410)
+            ->assertSee('Registration closed')
+            ->assertDontSee('invitee@example.com')
+            ->assertDontSee($issued->rawToken);
+
+        $this->assertSecureHeaders($response);
+    }
+
+    public function test_missing_deadline_configuration_returns_generic_error_with_secure_headers(): void
+    {
+        config([
+            'huntbazaar.deadline.override_at' => null,
+            'huntbazaar.deadline.technical_test_received_at' => null,
+        ]);
+        [, $issued] = $this->createInvitation('SENT');
+
+        $response = $this->get(route('invitation.show', ['token' => $issued->rawToken]));
+
+        $response->assertStatus(500)
+            ->assertSee('An unexpected error occurred.')
+            ->assertDontSee('invitee@example.com')
+            ->assertDontSee($issued->rawToken)
+            ->assertDontSee($issued->token->token_hash);
+
+        $this->assertSecureHeaders($response);
+    }
+
+    public function test_token_lookup_is_rate_limited(): void
+    {
+        [, $issued] = $this->createInvitation('SENT');
+        $url = route('invitation.show', ['token' => $issued->rawToken]);
+
+        for ($i = 0; $i < 60; $i++) {
+            $this->get($url)->assertOk();
+        }
+
+        $response = $this->get($url);
+
+        $response->assertStatus(429)
+            ->assertDontSee('invitee@example.com')
+            ->assertDontSee($issued->rawToken)
+            ->assertDontSee($issued->token->token_hash);
+
+        $this->assertSecureHeaders($response);
+    }
+
+    private function assertSecureHeaders(TestResponse $response): void
+    {
+        $response->assertHeader('Referrer-Policy', 'no-referrer');
+        $cacheControl = (string) $response->headers->get('Cache-Control');
+
+        $this->assertStringContainsString('private', $cacheControl);
+        $this->assertStringContainsString('no-store', $cacheControl);
+    }
+
+    /**
+     * @return array{0: Invitation, 1: IssuedInvitationToken}
+     */
+    private function createInvitation(string $statusCode, ?string $tokenExpiresAt = null): array
+    {
+        $status = InvitationStatus::where('code', $statusCode)->firstOrFail();
+
+        $invitation = Invitation::create([
+            'email' => 'invitee@example.com',
+            'email_normalized' => 'invitee@example.com',
+            'status_id' => $status->id,
+            'invited_by_user_id' => $this->admin->id,
+        ]);
+
+        $issued = app(InvitationTokenService::class)->issue(
+            $invitation,
+            CarbonImmutable::parse($tokenExpiresAt ?? '2026-12-20T10:00:00+07:00'),
+        );
+
+        return [$invitation->fresh(), $issued];
+    }
+
+    private function createRegistration(Invitation $invitation): Registration
+    {
+        $gender = GenderOption::where('code', 'MALE')->firstOrFail();
+
+        return Registration::create([
+            'invitation_id' => $invitation->id,
+            'registration_code' => 'HBZ-26-ABC123',
+            'full_name' => 'Invitee Name',
+            'birth_date' => '1995-05-21',
+            'gender_option_id' => $gender->id,
+            'registered_at' => now(),
+        ]);
+    }
+
+    private function createAdmin(): User
+    {
+        $role = Role::where('code', 'ADMIN')->firstOrFail();
+        $status = UserStatus::where('code', 'ACTIVE')->firstOrFail();
+
+        $user = new User([
+            'name' => 'Admin User',
+            'email' => 'admin@example.com',
+            'email_normalized' => 'admin@example.com',
+            'password' => 'password123',
+            'role_id' => $role->id,
+            'status_id' => $status->id,
+        ]);
+        $user->save();
+
+        return $user;
+    }
+}

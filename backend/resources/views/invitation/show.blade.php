@@ -1,0 +1,255 @@
+@php
+    use App\Support\InvitationResolution;
+    use Carbon\CarbonImmutable;
+
+    $eventName = config('huntbazaar.event.name', 'HUNTBAZAAR');
+    $eventDate = config('huntbazaar.event.date');
+    $eventDateDisplay = is_string($eventDate) && trim($eventDate) !== ''
+        ? CarbonImmutable::parse($eventDate)->format('F j, Y')
+        : null;
+    $isRegistered = $resolution->state === InvitationResolution::STATE_REGISTERED;
+@endphp
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>{{ $eventName }} Invitation</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        :root {
+            color-scheme: light;
+            --paper: #f7f4ee;
+            --surface: #fffdf9;
+            --ink: #1f1c18;
+            --muted: #514b42;
+            --line: #d8d1c4;
+            --accent: #8a1c2b;
+            --accent-hover: #6f1522;
+            --disabled-bg: #cfc7b8;
+            --disabled-ink: #514b42;
+            --error-bg: #fbeaea;
+            --error-line: #a12b2b;
+            --error-ink: #6e1414;
+        }
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+            line-height: 1.55;
+        }
+        .page {
+            width: min(100% - 2rem, 40rem);
+            margin: 0 auto;
+            padding: 2.5rem 0 3rem;
+        }
+        header {
+            padding-bottom: 1.25rem;
+            margin-bottom: 1.75rem;
+            border-bottom: 1px solid var(--line);
+        }
+        .brand {
+            margin: 0;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+        }
+        h1 {
+            margin: 0.35rem 0 0.75rem;
+            font-size: clamp(1.75rem, 6vw, 2.25rem);
+            line-height: 1.15;
+        }
+        h2 {
+            margin: 0;
+            font-size: 1.35rem;
+            line-height: 1.25;
+        }
+        .meta {
+            margin: 0.25rem 0;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+        .panel {
+            padding: clamp(1.25rem, 5vw, 2rem);
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+        }
+        .lede {
+            margin: 0.5rem 0 0;
+            color: var(--muted);
+        }
+        .notice {
+            margin-bottom: 1rem;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--error-line);
+            border-radius: 6px;
+            background: var(--error-bg);
+            color: var(--error-ink);
+        }
+        .notice p {
+            margin: 0;
+        }
+        .notice p + p {
+            margin-top: 0.25rem;
+        }
+        .field {
+            margin-top: 1.15rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.35rem;
+            font-weight: 600;
+        }
+        input {
+            width: 100%;
+            min-height: 44px;
+            padding: 0.7rem 0.75rem;
+            border: 1px solid #8f8779;
+            border-radius: 6px;
+            background: #ffffff;
+            color: inherit;
+            font: inherit;
+        }
+        input[readonly] {
+            background: #eee9df;
+            color: #3c3832;
+        }
+        input:focus-visible,
+        button:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px;
+        }
+        .hint {
+            margin: 0.35rem 0 0;
+            color: var(--muted);
+            font-size: 0.875rem;
+        }
+        button {
+            width: 100%;
+            min-height: 44px;
+            margin-top: 1.35rem;
+            padding: 0.75rem 1.25rem;
+            border: 0;
+            border-radius: 6px;
+            background: var(--accent);
+            color: #ffffff;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button:hover:not(:disabled) {
+            background: var(--accent-hover);
+        }
+        button:disabled {
+            background: var(--disabled-bg);
+            color: var(--disabled-ink);
+            cursor: not-allowed;
+        }
+        .code-block {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            margin: 1.5rem 0 0;
+            padding: 1rem 1.1rem;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #f0ebe2;
+        }
+        .code-label {
+            color: var(--muted);
+            font-size: 0.875rem;
+        }
+        .code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 1.5rem;
+            letter-spacing: 0.06em;
+        }
+        footer {
+            margin-top: 2rem;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+        footer p {
+            margin: 0;
+        }
+        @media (min-width: 40rem) {
+            button {
+                width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header>
+            <p class="brand">{{ $eventName }}</p>
+            <h1>{{ $isRegistered ? 'Registration confirmed' : 'Invitation registration' }}</h1>
+            @if ($eventDateDisplay !== null)
+                <p class="meta">Event date: <time datetime="{{ $eventDate }}">{{ $eventDateDisplay }}</time></p>
+            @endif
+            @if (! $isRegistered && $resolution->deadlineAt !== null)
+                <p class="meta">Registration closes: <time datetime="{{ $resolution->deadlineAt->toIso8601String() }}">{{ $resolution->deadlineAt->format('F j, Y, H:i T') }}</time></p>
+            @endif
+        </header>
+
+        <main>
+            @if ($isRegistered)
+                <section class="panel" aria-labelledby="confirmation-heading">
+                    <h2 id="confirmation-heading">You are registered</h2>
+                    <p class="lede">Your invitation has already been used. Keep this registration code for your records.</p>
+                    <p class="code-block">
+                        <span class="code-label">Registration code</span>
+                        <strong class="code">{{ $resolution->registration->registration_code }}</strong>
+                    </p>
+                    <p class="hint">This page is read only. Contact the organizer if you need to correct your details.</p>
+                </section>
+            @else
+                @if ($errors->any())
+                    <div class="notice" role="alert">
+                        @foreach ($errors->all() as $error)
+                            <p>{{ $error }}</p>
+                        @endforeach
+                    </div>
+                @endif
+
+                <section class="panel" aria-labelledby="registration-heading">
+                    <h2 id="registration-heading">Your registration</h2>
+                    <p class="lede">Confirm your details below.</p>
+
+                    {{-- TODO(REG-005/006): enable submission once validation and registration service land. --}}
+                    <form method="POST">
+                        @csrf
+
+                        <div class="field">
+                            <label for="invitee-email">Invited email</label>
+                            <input id="invitee-email" type="email" value="{{ $resolution->invitation->email }}" readonly aria-readonly="true" autocomplete="off">
+                            <p class="hint">This email comes from your invitation and cannot be changed.</p>
+                        </div>
+
+                        <div class="field">
+                            <label for="full_name">Full name</label>
+                            <input id="full_name" name="full_name" type="text" value="{{ old('full_name') }}" required autocomplete="name">
+                        </div>
+
+                        <div class="field">
+                            <label for="birth_date">Date of birth</label>
+                            <input id="birth_date" name="birth_date" type="date" value="{{ old('birth_date') }}" required autocomplete="bday">
+                        </div>
+
+                        <p class="hint">Gender and favorite designer fields are still being prepared.</p>
+
+                        <button type="submit" disabled aria-describedby="submit-note">Submit registration (coming soon)</button>
+                        <p class="hint" id="submit-note">Registration submission is not available yet.</p>
+                    </form>
+                </section>
+            @endif
+        </main>
+
+        <footer>
+            <p>{{ $eventName }} invitation registration</p>
+        </footer>
+    </div>
+</body>
+</html>

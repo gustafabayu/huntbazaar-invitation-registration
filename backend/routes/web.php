@@ -2,11 +2,16 @@
 
 use App\Http\Controllers\Admin\InvitationController;
 use App\Http\Controllers\Admin\LoginController;
+use App\Http\Controllers\InvitationController as InviteeInvitationController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::get('/'.config('huntbazaar.invitation.path').'/{token}', [InviteeInvitationController::class, 'show'])
+    ->middleware(['throttle:60,1', 'invitation.token'])
+    ->name('invitation.show');
 
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
