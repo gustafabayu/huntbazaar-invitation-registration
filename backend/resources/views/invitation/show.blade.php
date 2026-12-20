@@ -1,12 +1,6 @@
 @php
     use App\Support\InvitationResolution;
-    use Carbon\CarbonImmutable;
 
-    $eventName = config('huntbazaar.event.name', 'HUNTBAZAAR');
-    $eventDate = config('huntbazaar.event.date');
-    $eventDateDisplay = is_string($eventDate) && trim($eventDate) !== ''
-        ? CarbonImmutable::parse($eventDate)->format('F j, Y')
-        : null;
     $isRegistered = $resolution->state === InvitationResolution::STATE_REGISTERED;
 @endphp
 <!DOCTYPE html>

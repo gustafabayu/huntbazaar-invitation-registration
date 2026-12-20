@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\GenderOption;
+use App\Support\EventConfiguration;
 use App\Support\InvitationResolution;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -22,9 +23,14 @@ class InvitationController extends Controller
                 ->get(['id', 'label'])
             : collect();
 
+        $eventDate = EventConfiguration::date();
+
         return view('invitation.show', [
             'resolution' => $resolution,
             'genderOptions' => $genderOptions,
+            'eventName' => (string) config('huntbazaar.event.name', 'HUNTBAZAAR'),
+            'eventDate' => $eventDate?->format('Y-m-d'),
+            'eventDateDisplay' => $eventDate?->format('F j, Y'),
         ]);
     }
 }
