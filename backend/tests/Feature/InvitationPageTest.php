@@ -192,6 +192,74 @@ class InvitationPageTest extends TestCase
         $this->assertSecureHeaders($response);
     }
 
+    public function test_gender_selector_lists_only_active_options_in_display_order(): void
+    {
+        [, $issued] = $this->createInvitation('SENT');
+
+        $female = GenderOption::where('code', 'FEMALE')->firstOrFail();
+        $male = GenderOption::where('code', 'MALE')->firstOrFail();
+        $female->update(['display_order' => 1]);
+        $male->update(['display_order' => 2]);
+
+        $inactive = GenderOption::create([
+            'code' => 'OTHER',
+            'label' => 'Prefer not to say',
+            'is_active' => false,
+            'display_order' => 0,
+        ]);
+
+        $response = $this->get(route('invitation.show', ['token' => $issued->rawToken]));
+
+        $response->assertOk()
+            ->assertSee('Gender')
+            ->assertSee('name="gender_option_id"', false)
+            ->assertSee('type="radio"', false)
+            ->assertSeeInOrder([
+                'id="gender-option-'.$female->id.'"',
+                'Female',
+                'id="gender-option-'.$male->id.'"',
+                'Male',
+            ])
+            ->assertDontSee('Prefer not to say')
+            ->assertDontSee('id="gender-option-'.$inactive->id.'"', false)
+            ->assertSee('Favorite designer selection is still being prepared.');
+    }
+
+    public function test_gender_selector_preserves_old_selection(): void
+    {
+        [, $issued] = $this->createInvitation('SENT');
+        $female = GenderOption::where('code', 'FEMALE')->firstOrFail();
+        $male = GenderOption::where('code', 'MALE')->firstOrFail();
+
+        $response = $this->withSession([
+            '_old_input' => ['gender_option_id' => $female->id],
+        ])->get(route('invitation.show', ['token' => $issued->rawToken]));
+
+        $response->assertOk();
+        $html = (string) $response->getContent();
+
+        $this->assertMatchesRegularExpression(
+            '/<input[^>]*id="gender-option-'.$female->id.'"[^>]*checked[^>]*>/s',
+            $html,
+        );
+        $this->assertDoesNotMatchRegularExpression(
+            '/<input[^>]*id="gender-option-'.$male->id.'"[^>]*checked[^>]*>/s',
+            $html,
+        );
+    }
+
+    public function test_gender_selector_shows_unavailable_hint_when_no_active_options_exist(): void
+    {
+        [, $issued] = $this->createInvitation('SENT');
+        GenderOption::query()->update(['is_active' => false]);
+
+        $response = $this->get(route('invitation.show', ['token' => $issued->rawToken]));
+
+        $response->assertOk()
+            ->assertSee('Gender options are currently unavailable.')
+            ->assertDontSee('name="gender_option_id"', false);
+    }
+
     private function assertSecureHeaders(TestResponse $response): void
     {
         $response->assertHeader('Referrer-Policy', 'no-referrer');
