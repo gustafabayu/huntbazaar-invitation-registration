@@ -8,7 +8,10 @@
 <body>
     <h1>Invitation Detail</h1>
 
-    <p><a href="{{ route('admin.dashboard') }}">Back to dashboard</a></p>
+    <p>
+        <a href="{{ route('admin.dashboard') }}">Back to dashboard</a>
+        <a href="{{ route('admin.invitations.index') }}">Back to invitation list</a>
+    </p>
 
     @php
         $timezone = config('huntbazaar.event.timezone');

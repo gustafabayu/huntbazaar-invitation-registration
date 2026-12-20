@@ -22,6 +22,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         return view('admin.dashboard');
     })->middleware('admin')->name('dashboard');
 
+    Route::get('/invitations', [InvitationController::class, 'index'])
+        ->middleware('admin')
+        ->name('invitations.index');
+
     Route::get('/invitations/{invitation}', [InvitationController::class, 'show'])
         ->middleware('admin')
         ->name('invitations.show');
