@@ -55,13 +55,7 @@ class InvitationTokenService
 
     public function resolve(string $rawToken): ?InvitationToken
     {
-        if ($rawToken === '') {
-            return null;
-        }
-
-        $token = InvitationToken::query()
-            ->where('token_hash', self::hash($rawToken))
-            ->first();
+        $token = $this->lookup($rawToken);
 
         if ($token === null) {
             return null;
@@ -76,6 +70,17 @@ class InvitationTokenService
         }
 
         return $token;
+    }
+
+    public function lookup(string $rawToken): ?InvitationToken
+    {
+        if ($rawToken === '') {
+            return null;
+        }
+
+        return InvitationToken::query()
+            ->where('token_hash', self::hash($rawToken))
+            ->first();
     }
 
     public function revoke(InvitationToken $token): void
