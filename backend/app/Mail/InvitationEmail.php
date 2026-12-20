@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Support\EventConfiguration;
 use App\Support\InvitationLink;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
@@ -24,7 +25,7 @@ class InvitationEmail extends Mailable
             text: 'mail.invitation',
             with: [
                 'eventName' => config('huntbazaar.event.name', 'HUNTBAZAAR'),
-                'eventDate' => config('huntbazaar.event.date'),
+                'eventDate' => EventConfiguration::isoDate(),
                 'invitationUrl' => InvitationLink::for($this->rawToken),
             ],
         );

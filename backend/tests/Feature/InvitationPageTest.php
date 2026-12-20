@@ -126,6 +126,58 @@ class InvitationPageTest extends TestCase
         $this->assertSame($registration->registration_code, $registration->fresh()->registration_code);
     }
 
+    public function test_event_name_and_date_are_rendered_from_current_configuration(): void
+    {
+        [, $issued] = $this->createInvitation('SENT');
+        config([
+            'huntbazaar.event.name' => 'HUNTBAZAAR 2027',
+            'huntbazaar.event.date' => '2027-01-05',
+        ]);
+
+        $response = $this->get(route('invitation.show', ['token' => $issued->rawToken]));
+
+        $response->assertOk()
+            ->assertSee('HUNTBAZAAR 2027')
+            ->assertSee('January 5, 2027')
+            ->assertSee('datetime="2027-01-05"', false)
+            ->assertDontSee('December 12, 2026')
+            ->assertDontSee('2026-12-12');
+
+        $this->assertSecureHeaders($response);
+    }
+
+    public function test_event_date_does_not_close_registration(): void
+    {
+        [$invitation, $issued] = $this->createInvitation('SENT');
+        config(['huntbazaar.event.date' => '2020-01-01']);
+
+        $response = $this->get(route('invitation.show', ['token' => $issued->rawToken]));
+
+        $response->assertOk()
+            ->assertSee('Invitation registration')
+            ->assertSee('January 1, 2020')
+            ->assertDontSee('Registration closed');
+
+        $invitation->refresh()->load('status');
+        $this->assertSame('OPENED', $invitation->status->code);
+    }
+
+    public function test_invalid_event_date_returns_generic_error_with_secure_headers(): void
+    {
+        [, $issued] = $this->createInvitation('SENT');
+        config(['huntbazaar.event.date' => '2026-02-31']);
+
+        $response = $this->get(route('invitation.show', ['token' => $issued->rawToken]));
+
+        $response->assertStatus(500)
+            ->assertSee('An unexpected error occurred.')
+            ->assertDontSee('invitee@example.com')
+            ->assertDontSee($issued->rawToken)
+            ->assertDontSee($issued->token->token_hash);
+
+        $this->assertSecureHeaders($response);
+    }
+
     public function test_unknown_token_returns_generic_unavailable_on_live_route(): void
     {
         $this->createInvitation('SENT');

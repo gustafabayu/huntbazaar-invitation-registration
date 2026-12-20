@@ -102,6 +102,26 @@ class InvitationDeliveryTest extends TestCase
         $this->assertStringContainsString('2026-12-12', $body);
     }
 
+    public function test_invitation_email_reflects_configured_event_name_and_date(): void
+    {
+        [$issued, $delivery] = $this->createInvitation();
+        config([
+            'huntbazaar.event.name' => 'HUNTBAZAAR 2027',
+            'huntbazaar.event.date' => '2027-01-05',
+        ]);
+
+        $this->runJob($issued, $delivery);
+
+        $email = $this->arrayTransport()->messages()->first()->getOriginalMessage();
+        $this->assertInstanceOf(Email::class, $email);
+        $this->assertSame('Your invitation to HUNTBAZAAR 2027', $email->getSubject());
+
+        $body = (string) $email->getTextBody();
+        $this->assertStringContainsString('HUNTBAZAAR 2027', $body);
+        $this->assertStringContainsString('Event date: 2027-01-05', $body);
+        $this->assertStringNotContainsString('2026-12-12', $body);
+    }
+
     public function test_repeated_job_execution_does_not_send_duplicate(): void
     {
         [$issued, $delivery] = $this->createInvitation();
