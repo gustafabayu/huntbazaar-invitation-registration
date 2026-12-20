@@ -121,6 +121,46 @@
             outline: 3px solid var(--accent);
             outline-offset: 2px;
         }
+        fieldset {
+            margin: 1.15rem 0 0;
+            padding: 0;
+            border: 0;
+        }
+        legend {
+            margin-bottom: 0.35rem;
+            padding: 0;
+            font-weight: 600;
+        }
+        .options {
+            display: grid;
+            gap: 0.6rem;
+        }
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            min-height: 44px;
+            margin: 0;
+            padding: 0.55rem 0.8rem;
+            border: 1px solid #8f8779;
+            border-radius: 6px;
+            background: #ffffff;
+            font-weight: 400;
+            cursor: pointer;
+        }
+        .option input[type="radio"] {
+            width: 1.15rem;
+            height: 1.15rem;
+            min-height: 0;
+            margin: 0;
+            padding: 0;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+        .option input[type="radio"]:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px;
+        }
         .hint {
             margin: 0.35rem 0 0;
             color: var(--muted);
@@ -238,7 +278,31 @@
                             <input id="birth_date" name="birth_date" type="date" value="{{ old('birth_date') }}" required autocomplete="bday">
                         </div>
 
-                        <p class="hint">Gender and favorite designer fields are still being prepared.</p>
+                        @if ($genderOptions->isNotEmpty())
+                            <fieldset aria-describedby="gender-hint">
+                                <legend>Gender</legend>
+                                <div class="options">
+                                    @foreach ($genderOptions as $option)
+                                        <label class="option" for="gender-option-{{ $option->id }}">
+                                            <input
+                                                id="gender-option-{{ $option->id }}"
+                                                name="gender_option_id"
+                                                type="radio"
+                                                value="{{ $option->id }}"
+                                                @checked((string) old('gender_option_id') === (string) $option->id)
+                                                required
+                                            >
+                                            <span>{{ $option->label }}</span>
+                                        </label>
+                                    @endforeach
+                                </div>
+                                <p class="hint" id="gender-hint">Choose one option from the approved list.</p>
+                            </fieldset>
+                        @else
+                            <p class="hint">Gender options are currently unavailable. Contact the organizer if this persists.</p>
+                        @endif
+
+                        <p class="hint">Favorite designer selection is still being prepared.</p>
 
                         <button type="submit" disabled aria-describedby="submit-note">Submit registration (coming soon)</button>
                         <p class="hint" id="submit-note">Registration submission is not available yet.</p>

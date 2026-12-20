@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\GenderOption;
 use App\Support\InvitationResolution;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -13,6 +14,17 @@ class InvitationController extends Controller
         /** @var InvitationResolution $resolution */
         $resolution = $request->attributes->get(InvitationResolution::ATTRIBUTE);
 
-        return view('invitation.show', ['resolution' => $resolution]);
+        $genderOptions = $resolution->state === InvitationResolution::STATE_OPEN
+            ? GenderOption::query()
+                ->where('is_active', true)
+                ->orderBy('display_order')
+                ->orderBy('label')
+                ->get(['id', 'label'])
+            : collect();
+
+        return view('invitation.show', [
+            'resolution' => $resolution,
+            'genderOptions' => $genderOptions,
+        ]);
     }
 }
