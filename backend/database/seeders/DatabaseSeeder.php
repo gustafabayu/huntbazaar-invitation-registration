@@ -24,6 +24,7 @@ class DatabaseSeeder extends Seeder
             InvitationStatusSeeder::class,
             EmailDeliveryStatusSeeder::class,
             NotificationStatusSeeder::class,
+            DesignerCatalogSeeder::class,
         ]);
     }
 }
