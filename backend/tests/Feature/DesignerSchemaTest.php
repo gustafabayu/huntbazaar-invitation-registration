@@ -19,6 +19,7 @@ class DesignerSchemaTest extends TestCase
             'source_url', 'source_synced_at', 'is_active', 'created_at', 'updated_at',
         ]));
         $this->assertTrue(Schema::hasIndex('designers', ['normalized_name']));
+        $this->assertTrue(Schema::hasIndex('designers', ['slug'], 'unique'));
         $this->assertTrue(Schema::hasIndex('designers', ['is_active']));
     }
 
@@ -48,20 +49,22 @@ class DesignerSchemaTest extends TestCase
         $this->assertNull($designer->slug);
     }
 
-    public function test_normalized_name_is_not_unique_until_the_key_is_approved(): void
+    public function test_slug_source_key_is_unique_while_normalized_name_can_repeat(): void
     {
-        // TECH-DEC-005 is open; the dedup key is not decided, so no unique index.
-        $this->insertDesigner('HuntStreet');
-        $this->insertDesigner('HuntStreet');
+        $this->insertDesigner('HuntStreet', 'hunt');
+        $this->insertDesigner('HuntStreet', 'hunt-street');
 
         $this->assertSame(2, DB::table('designers')->count());
+
+        $this->assertQueryFails(fn () => $this->insertDesigner('Other Name', 'hunt'));
     }
 
-    private function insertDesigner(string $normalizedName): void
+    private function insertDesigner(string $normalizedName, ?string $slug = null): void
     {
         DB::table('designers')->insert([
             'name' => $normalizedName,
             'normalized_name' => $normalizedName,
+            'slug' => $slug,
             'source_url' => 'https://example.com/designers',
             'source_synced_at' => now(),
         ]);

@@ -1,0 +1,5399 @@
+{
+  "source_name": "HuntStreet",
+  "source_url": "https://www.huntstreet.com/designer",
+  "source_synced_at": "2026-12-20T22:36:15+07:00",
+  "designers": [
+    {
+      "code": "AOS",
+      "name": "& Other Stories"
+    },
+    {
+      "code": "101",
+      "name": "1017 ALYX 9SM"
+    },
+    {
+      "code": "16A",
+      "name": "16 Arlington"
+    },
+    {
+      "code": "PHI",
+      "name": "3.1 Phillip Lim"
+    },
+    {
+      "code": "3X1",
+      "name": "3X1"
+    },
+    {
+      "code": "7FA",
+      "name": "7 For All Mankind"
+    },
+    {
+      "code": "ETC",
+      "name": "Être Cécile"
+    },
+    {
+      "code": "ETS",
+      "name": "Études Studio"
+    },
+    {
+      "code": "ABA",
+      "name": "A Bathing Ape"
+    },
+    {
+      "code": "ACT",
+      "name": "A Couture"
+    },
+    {
+      "code": "AFA",
+      "name": "A For Apotechary"
+    },
+    {
+      "code": "ALL",
+      "name": "A.L.C"
+    },
+    {
+      "code": "APC",
+      "name": "A.P.C"
+    },
+    {
+      "code": "ATE",
+      "name": "a.testoni"
+    },
+    {
+      "code": "AWA",
+      "name": "A.W.A.K.E"
+    },
+    {
+      "code": "APB",
+      "name": "AAPE by A Bathing Ape"
+    },
+    {
+      "code": "ACG",
+      "name": "ACG"
+    },
+    {
+      "code": "ACL",
+      "name": "Acler"
+    },
+    {
+      "code": "ACN",
+      "name": "Acne Studios"
+    },
+    {
+      "code": "ACQ",
+      "name": "Acqua Di Parma"
+    },
+    {
+      "code": "ADM",
+      "name": "Adam by Adam Lippes"
+    },
+    {
+      "code": "ALI",
+      "name": "Adam Lippes"
+    },
+    {
+      "code": "ADI",
+      "name": "Adidas"
+    },
+    {
+      "code": "ARO",
+      "name": "Adidas by Rick Owens"
+    },
+    {
+      "code": "AYY",
+      "name": "Adidas by Y-3 Yohji Yamamoto"
+    },
+    {
+      "code": "AGA",
+      "name": "Adrian Gan"
+    },
+    {
+      "code": "APL",
+      "name": "Adrianna Papell"
+    },
+    {
+      "code": "AGO",
+      "name": "Adriano Goldschmied"
+    },
+    {
+      "code": "ADR",
+      "name": "Adrienne Landau"
+    },
+    {
+      "code": "AER",
+      "name": "Aerin"
+    },
+    {
+      "code": "AES",
+      "name": "Aesop"
+    },
+    {
+      "code": "AGB",
+      "name": "Agnès B."
+    },
+    {
+      "code": "AGL",
+      "name": "AGOLDE"
+    },
+    {
+      "code": "AHC",
+      "name": "AHC"
+    },
+    {
+      "code": "AAI",
+      "name": "Aidan And Ice"
+    },
+    {
+      "code": "AID",
+      "name": "Aidan Mattox"
+    },
+    {
+      "code": "AIG",
+      "name": "Aigner"
+    },
+    {
+      "code": "AJO",
+      "name": "Air Jordan"
+    },
+    {
+      "code": "AJJ",
+      "name": "AJE"
+    },
+    {
+      "code": "AKR",
+      "name": "Akira"
+    },
+    {
+      "code": "APU",
+      "name": "Akris Punto"
+    },
+    {
+      "code": "AKO",
+      "name": "Akro"
+    },
+    {
+      "code": "ALA",
+      "name": "Alaïa"
+    },
+    {
+      "code": "AMI",
+      "name": "Alain Mikli"
+    },
+    {
+      "code": "AAA",
+      "name": "ALALA"
+    },
+    {
+      "code": "ALN",
+      "name": "Alanui"
+    },
+    {
+      "code": "AFE",
+      "name": "Alberta Ferretti"
+    },
+    {
+      "code": "ALB",
+      "name": "Albion"
+    },
+    {
+      "code": "ALD",
+      "name": "Aldies"
+    },
+    {
+      "code": "AEN",
+      "name": "Alejandro Ingelmo"
+    },
+    {
+      "code": "AIS",
+      "name": "Alemais"
+    },
+    {
+      "code": "ALR",
+      "name": "Alessandra Rich"
+    },
+    {
+      "code": "ADA",
+      "name": "Alessandro Dell'Acqua"
+    },
+    {
+      "code": "ALP",
+      "name": "Alex Perry"
+    },
+    {
+      "code": "AEX",
+      "name": "Alexa Chung"
+    },
+    {
+      "code": "AWG",
+      "name": "Alexa Wagner"
+    },
+    {
+      "code": "AMC",
+      "name": "Alexander McQueen"
+    },
+    {
+      "code": "ALW",
+      "name": "Alexander Wang"
+    },
+    {
+      "code": "AWH",
+      "name": "Alexander Wang x H&M"
+    },
+    {
+      "code": "ABI",
+      "name": "Alexandre Birman"
+    },
+    {
+      "code": "ALV",
+      "name": "Alexandre Vauthier"
+    },
+    {
+      "code": "ALE",
+      "name": "Alexis"
+    },
+    {
+      "code": "ABR",
+      "name": "Alexis Bittar"
+    },
+    {
+      "code": "ALO",
+      "name": "Alice + Olivia"
+    },
+    {
+      "code": "ALC",
+      "name": "ALICE by Temperley"
+    },
+    {
+      "code": "ALM",
+      "name": "Alice McCall"
+    },
+    {
+      "code": "ADU",
+      "name": "All Dressed Up"
+    },
+    {
+      "code": "ALS",
+      "name": "AllSaints"
+    },
+    {
+      "code": "ALY",
+      "name": "Alo Yoga"
+    },
+    {
+      "code": "ALT",
+      "name": "Altuzarra"
+    },
+    {
+      "code": "AMW",
+      "name": "Amanda Wakeley"
+    },
+    {
+      "code": "AMB",
+      "name": "Ambush"
+    },
+    {
+      "code": "ACA",
+      "name": "Amedeo Canfora"
+    },
+    {
+      "code": "AMP",
+      "name": "AMI"
+    },
+    {
+      "code": "AMU",
+      "name": "Amina Muaddi"
+    },
+    {
+      "code": "AAJ",
+      "name": "Aminah Abdul Jillil"
+    },
+    {
+      "code": "AMR",
+      "name": "Amiri"
+    },
+    {
+      "code": "AMJ",
+      "name": "Amo"
+    },
+    {
+      "code": "AMG",
+      "name": "Amouage"
+    },
+    {
+      "code": "AOU",
+      "name": "AMOUAGE"
+    },
+    {
+      "code": "ABH",
+      "name": "Anastasia Beverly Hills"
+    },
+    {
+      "code": "AGS",
+      "name": "Ancient Greek Sandals"
+    },
+    {
+      "code": "AMO",
+      "name": "Andrea Morelli"
+    },
+    {
+      "code": "ANP",
+      "name": "Andrea Pompilio"
+    },
+    {
+      "code": "AGN",
+      "name": "Andrew GN"
+    },
+    {
+      "code": "ANI",
+      "name": "Anine Bing"
+    },
+    {
+      "code": "ADE",
+      "name": "Ann Demeulemeester"
+    },
+    {
+      "code": "ANN",
+      "name": "Ann Taylor"
+    },
+    {
+      "code": "ADL",
+      "name": "Anna Dello Russo x H&M"
+    },
+    {
+      "code": "AHM",
+      "name": "Anna Dello Russo x H&M"
+    },
+    {
+      "code": "ANM",
+      "name": "Anna Molinari"
+    },
+    {
+      "code": "AQN",
+      "name": "Anna Quan"
+    },
+    {
+      "code": "ASU",
+      "name": "Anna Sui"
+    },
+    {
+      "code": "AEV",
+      "name": "Anne et Valentin"
+    },
+    {
+      "code": "AFO",
+      "name": "Anne Fontaine"
+    },
+    {
+      "code": "AVH",
+      "name": "Anne Valerie Hash"
+    },
+    {
+      "code": "ANR",
+      "name": "Anteprima"
+    },
+    {
+      "code": "ASC",
+      "name": "Anti Social Social Club"
+    },
+    {
+      "code": "ANT",
+      "name": "Antik Batik"
+    },
+    {
+      "code": "ATK",
+      "name": "Antik Denim"
+    },
+    {
+      "code": "AHN",
+      "name": "Anton Heunis"
+    },
+    {
+      "code": "ANB",
+      "name": "Antonio Berardi"
+    },
+    {
+      "code": "ANY",
+      "name": "Anya Hindmarch"
+    },
+    {
+      "code": "APE",
+      "name": "Aperlai"
+    },
+    {
+      "code": "AAP",
+      "name": "Apiece Apart"
+    },
+    {
+      "code": "A12",
+      "name": "APL"
+    },
+    {
+      "code": "APM",
+      "name": "APM Monaco"
+    },
+    {
+      "code": "APP",
+      "name": "APPARIS"
+    },
+    {
+      "code": "APR",
+      "name": "April 77"
+    },
+    {
+      "code": "AQC",
+      "name": "Aquascutum"
+    },
+    {
+      "code": "AQU",
+      "name": "Aquazzura"
+    },
+    {
+      "code": "AQR",
+      "name": "Aquilano.Rimondi"
+    },
+    {
+      "code": "AAD",
+      "name": "Arantxa Adi"
+    },
+    {
+      "code": "ARE",
+      "name": "Area"
+    },
+    {
+      "code": "ARB",
+      "name": "Armani Baby"
+    },
+    {
+      "code": "ARC",
+      "name": "Armani Casa"
+    },
+    {
+      "code": "ARM",
+      "name": "Armani Collezioni"
+    },
+    {
+      "code": "ARJ",
+      "name": "Armani Jeans"
+    },
+    {
+      "code": "AJU",
+      "name": "Armani Junior"
+    },
+    {
+      "code": "ART",
+      "name": "Artel"
+    },
+    {
+      "code": "AST",
+      "name": "Artkea Stripes"
+    },
+    {
+      "code": "ASH",
+      "name": "ASH"
+    },
+    {
+      "code": "ASP",
+      "name": "Asli Polat"
+    },
+    {
+      "code": "APS",
+      "name": "ASPESI"
+    },
+    {
+      "code": "AMA",
+      "name": "Aston Martin"
+    },
+    {
+      "code": "ATN",
+      "name": "Atelier Notify"
+    },
+    {
+      "code": "ATP",
+      "name": "ATP Atelier"
+    },
+    {
+      "code": "AUJ",
+      "name": "Au Jour Le Jour"
+    },
+    {
+      "code": "API",
+      "name": "Audemars Piguet"
+    },
+    {
+      "code": "ABD",
+      "name": "Augustinus Bader"
+    },
+    {
+      "code": "AXA",
+      "name": "Axel Arigato"
+    },
+    {
+      "code": "BBA",
+      "name": "B By Brian Atwood"
+    },
+    {
+      "code": "BAH",
+      "name": "Ba&Sh"
+    },
+    {
+      "code": "BDI",
+      "name": "Baby Dior"
+    },
+    {
+      "code": "BML",
+      "name": "Baby Milo by A Bathing Ape"
+    },
+    {
+      "code": "BAC",
+      "name": "Baccarat"
+    },
+    {
+      "code": "BMI",
+      "name": "Badgley Mischka"
+    },
+    {
+      "code": "BAG",
+      "name": "Bagteria"
+    },
+    {
+      "code": "BGU",
+      "name": "Bagutta"
+    },
+    {
+      "code": "Bai",
+      "name": "Bailey"
+    },
+    {
+      "code": "b44",
+      "name": "Bailey/44"
+    },
+    {
+      "code": "BAL",
+      "name": "Balenciaga"
+    },
+    {
+      "code": "BLY",
+      "name": "Bally"
+    },
+    {
+      "code": "BLM",
+      "name": "Balmain"
+    },
+    {
+      "code": "BGZ",
+      "name": "Balmain x Giuseppe Zanotti"
+    },
+    {
+      "code": "BHM",
+      "name": "Balmain x H&M"
+    },
+    {
+      "code": "BOU",
+      "name": "Band of Outsiders"
+    },
+    {
+      "code": "BIM",
+      "name": "Bao Bao Issey Miyake"
+    },
+    {
+      "code": "BAK",
+      "name": "BAPE Kids"
+    },
+    {
+      "code": "BRE",
+      "name": "Bapy by Bathing Ape"
+    },
+    {
+      "code": "BBU",
+      "name": "Barbara Bui"
+    },
+    {
+      "code": "BAR",
+      "name": "Barbara Casasola"
+    },
+    {
+      "code": "BDT",
+      "name": "BARDOT"
+    },
+    {
+      "code": "BNC",
+      "name": "Barney Cheng"
+    },
+    {
+      "code": "BNY",
+      "name": "Barneys New York"
+    },
+    {
+      "code": "BPE",
+      "name": "Barton Perreira"
+    },
+    {
+      "code": "BAD",
+      "name": "Basil Soda"
+    },
+    {
+      "code": "BSX",
+      "name": "Basix"
+    },
+    {
+      "code": "BIX",
+      "name": "Basix Black Label"
+    },
+    {
+      "code": "BAS",
+      "name": "Bassike"
+    },
+    {
+      "code": "BTE",
+      "name": "Bates"
+    },
+    {
+      "code": "BMP",
+      "name": "Baum und Pferdgarten"
+    },
+    {
+      "code": "BEM",
+      "name": "Baume et Mercier"
+    },
+    {
+      "code": "BCB",
+      "name": "BCBG Maxazria"
+    },
+    {
+      "code": "BBK",
+      "name": "BE@RBRICK"
+    },
+    {
+      "code": "BEA",
+      "name": "Beau Coops"
+    },
+    {
+      "code": "BEB",
+      "name": "BEC + BRIDGE"
+    },
+    {
+      "code": "BCA",
+      "name": "Becca"
+    },
+    {
+      "code": "BSA",
+      "name": "Behnaz Sarafpour"
+    },
+    {
+      "code": "BGC",
+      "name": "BEIGIC"
+    },
+    {
+      "code": "BHA",
+      "name": "Bella Dahl"
+    },
+    {
+      "code": "BEF",
+      "name": "Bella Freud"
+    },
+    {
+      "code": "BEL",
+      "name": "Belstaff"
+    },
+    {
+      "code": "BEN",
+      "name": "Benedetta Boroli"
+    },
+    {
+      "code": "BBR",
+      "name": "Benedetta Bruzziches"
+    },
+    {
+      "code": "BNF",
+      "name": "Benefit"
+    },
+    {
+      "code": "BER",
+      "name": "Berluti"
+    },
+    {
+      "code": "BJO",
+      "name": "Betsey Johnson"
+    },
+    {
+      "code": "BIA",
+      "name": "BIASA"
+    },
+    {
+      "code": "BMO",
+      "name": "Bibhu Mohapatra"
+    },
+    {
+      "code": "BDA",
+      "name": "Bienen Davis"
+    },
+    {
+      "code": "BHE",
+      "name": "Bijoux Heart"
+    },
+    {
+      "code": "BLL",
+      "name": "Billionaire"
+    },
+    {
+      "code": "BBO",
+      "name": "Billionaire Boys Club"
+    },
+    {
+      "code": "BIL",
+      "name": "Billy Martin's"
+    },
+    {
+      "code": "BIE",
+      "name": "Bio Essence"
+    },
+    {
+      "code": "BQU",
+      "name": "Biologique Recherche"
+    },
+    {
+      "code": "BIO",
+      "name": "Bionda Castana"
+    },
+    {
+      "code": "BIR",
+      "name": "Birkenstock"
+    },
+    {
+      "code": "BIY",
+      "name": "Biyan"
+    },
+    {
+      "code": "BJB",
+      "name": "Bjork And Berries"
+    },
+    {
+      "code": "BCG",
+      "name": "BLACK Comme Des Garcons"
+    },
+    {
+      "code": "BLH",
+      "name": "Black Halo"
+    },
+    {
+      "code": "BLA",
+      "name": "Blade & Rose"
+    },
+    {
+      "code": "BLC",
+      "name": "BLANKNYC"
+    },
+    {
+      "code": "BQL",
+      "name": "Blaque Label"
+    },
+    {
+      "code": "BLO",
+      "name": "Bloch"
+    },
+    {
+      "code": "BBL",
+      "name": "Blugirl Blumarine"
+    },
+    {
+      "code": "BLU",
+      "name": "Blumarine"
+    },
+    {
+      "code": "BLB",
+      "name": "Blumarine Baby"
+    },
+    {
+      "code": "BBW",
+      "name": "Bobbi Brown"
+    },
+    {
+      "code": "BOG",
+      "name": "Boggi"
+    },
+    {
+      "code": "BPA",
+      "name": "Bon Parfumeur"
+    },
+    {
+      "code": "BNP",
+      "name": "Bonpoint"
+    },
+    {
+      "code": "BDN",
+      "name": "Borgo de Nor"
+    },
+    {
+      "code": "BOR",
+      "name": "Borsalino"
+    },
+    {
+      "code": "BCI",
+      "name": "Boscia"
+    },
+    {
+      "code": "BHB",
+      "name": "Boss by Hugo Boss"
+    },
+    {
+      "code": "BVA",
+      "name": "Bottega Veneta"
+    },
+    {
+      "code": "BLN",
+      "name": "Boy London"
+    },
+    {
+      "code": "BOY",
+      "name": "BOYY"
+    },
+    {
+      "code": "BRG",
+      "name": "Breguet"
+    },
+    {
+      "code": "BLT",
+      "name": "Breitling"
+    },
+    {
+      "code": "BAT",
+      "name": "Brian Atwood"
+    },
+    {
+      "code": "BLI",
+      "name": "Brian Lichtenberg"
+    },
+    {
+      "code": "BRI",
+      "name": "Brioni"
+    },
+    {
+      "code": "BRC",
+      "name": "Brunello Cucinelli"
+    },
+    {
+      "code": "BMA",
+      "name": "Bruno Magli"
+    },
+    {
+      "code": "BSK",
+      "name": "BSKIN"
+    },
+    {
+      "code": "BUR",
+      "name": "Burberry"
+    },
+    {
+      "code": "BUB",
+      "name": "Burberry Brit"
+    },
+    {
+      "code": "BUP",
+      "name": "Burberry Prorsum"
+    },
+    {
+      "code": "BSP",
+      "name": "Burberry Sport"
+    },
+    {
+      "code": "BUS",
+      "name": "Buscemi"
+    },
+    {
+      "code": "BTW",
+      "name": "Butler and Wilson"
+    },
+    {
+      "code": "BVL",
+      "name": "Bvlgari"
+    },
+    {
+      "code": "BFA",
+      "name": "By Far"
+    },
+    {
+      "code": "BYR",
+      "name": "Byredo"
+    },
+    {
+      "code": "CME",
+      "name": "C/MEO COLLECTIVE"
+    },
+    {
+      "code": "CAC",
+      "name": "Cacharel"
+    },
+    {
+      "code": "FLE",
+      "name": "Cactus Plant Flea Market"
+    },
+    {
+      "code": "CKL",
+      "name": "Calvin Klein"
+    },
+    {
+      "code": "CML",
+      "name": "Camilla"
+    },
+    {
+      "code": "CAM",
+      "name": "Camilla And Marc"
+    },
+    {
+      "code": "CGO",
+      "name": "Canada Goose"
+    },
+    {
+      "code": "CAN",
+      "name": "Canali"
+    },
+    {
+      "code": "CCT",
+      "name": "Capitol Couture by Trish Summerville"
+    },
+    {
+      "code": "CSH",
+      "name": "Car Shoe"
+    },
+    {
+      "code": "CSP",
+      "name": "Car Shoe x Prada"
+    },
+    {
+      "code": "CMV",
+      "name": "Carmen Marc Valvo"
+    },
+    {
+      "code": "CHE",
+      "name": "Carolina Herrera"
+    },
+    {
+      "code": "CCO",
+      "name": "Caroline Constas"
+    },
+    {
+      "code": "CAF",
+      "name": "Carrie Forbes"
+    },
+    {
+      "code": "CAR",
+      "name": "Cartier"
+    },
+    {
+      "code": "CKG",
+      "name": "Carvela By Kurt Geiger"
+    },
+    {
+      "code": "CVN",
+      "name": "Carven"
+    },
+    {
+      "code": "CSB",
+      "name": "Casablanca"
+    },
+    {
+      "code": "CAS",
+      "name": "Casadei"
+    },
+    {
+      "code": "CST",
+      "name": "Castañer"
+    },
+    {
+      "code": "CDE",
+      "name": "Catherine Deane"
+    },
+    {
+      "code": "CMA",
+      "name": "Catherine Malandrino"
+    },
+    {
+      "code": "CAT",
+      "name": "Catimini"
+    },
+    {
+      "code": "CAU",
+      "name": "Caudalie"
+    },
+    {
+      "code": "CSK",
+      "name": "CC Skye"
+    },
+    {
+      "code": "CEC",
+      "name": "Cecilia Ma"
+    },
+    {
+      "code": "CCB",
+      "name": "Cecilie Bahnsen"
+    },
+    {
+      "code": "CED",
+      "name": "Cedric Charlier"
+    },
+    {
+      "code": "CFN",
+      "name": "Cefinn"
+    },
+    {
+      "code": "CEL",
+      "name": "Céline"
+    },
+    {
+      "code": "CES",
+      "name": "Cesare Paciotti"
+    },
+    {
+      "code": "CLY",
+      "name": "Chalayan"
+    },
+    {
+      "code": "CMR",
+      "name": "Chamorel"
+    },
+    {
+      "code": "CHM",
+      "name": "Champion"
+    },
+    {
+      "code": "CHA",
+      "name": "Chanel"
+    },
+    {
+      "code": "CTE",
+      "name": "Chantecaille"
+    },
+    {
+      "code": "CLT",
+      "name": "Charlotte Mensah"
+    },
+    {
+      "code": "OLY",
+      "name": "Charlotte Olympia"
+    },
+    {
+      "code": "CHS",
+      "name": "Charlotte Simone"
+    },
+    {
+      "code": "CTI",
+      "name": "Charlotte Tilbury"
+    },
+    {
+      "code": "CVE",
+      "name": "Charvet"
+    },
+    {
+      "code": "CHI",
+      "name": "Chiara Ferragni"
+    },
+    {
+      "code": "CNM",
+      "name": "Chinatown Market"
+    },
+    {
+      "code": "CPA",
+      "name": "Chinti & Parker"
+    },
+    {
+      "code": "CHL",
+      "name": "Chloé"
+    },
+    {
+      "code": "CHP",
+      "name": "Chopard"
+    },
+    {
+      "code": "CWE",
+      "name": "Chopova Lowena"
+    },
+    {
+      "code": "DIO",
+      "name": "Christian Dior"
+    },
+    {
+      "code": "CLA",
+      "name": "Christian Lacroix"
+    },
+    {
+      "code": "CLO",
+      "name": "Christian Louboutin"
+    },
+    {
+      "code": "CHT",
+      "name": "Christofle"
+    },
+    {
+      "code": "CSA",
+      "name": "Christophe Sauvat"
+    },
+    {
+      "code": "CER",
+      "name": "Christopher Esber"
+    },
+    {
+      "code": "CKA",
+      "name": "Christopher Kane"
+    },
+    {
+      "code": "CHR",
+      "name": "Chrome Hearts"
+    },
+    {
+      "code": "CRS",
+      "name": "Chronoswiss"
+    },
+    {
+      "code": "CHU",
+      "name": "Church's"
+    },
+    {
+      "code": "CNA",
+      "name": "Clarins"
+    },
+    {
+      "code": "CLP",
+      "name": "Claudie Pierlot"
+    },
+    {
+      "code": "CDP",
+      "name": "Cle De Peau"
+    },
+    {
+      "code": "CLI",
+      "name": "CLINIQUE"
+    },
+    {
+      "code": "CCA",
+      "name": "Clover Canyon"
+    },
+    {
+      "code": "COA",
+      "name": "Coach"
+    },
+    {
+      "code": "COH",
+      "name": "Cole Haan"
+    },
+    {
+      "code": "CDI",
+      "name": "Collete Dinnigan"
+    },
+    {
+      "code": "CDG",
+      "name": "Comme des Garçons"
+    },
+    {
+      "code": "CGH",
+      "name": "Comme des Garçons Homme"
+    },
+    {
+      "code": "CGP",
+      "name": "Comme des Garçons Homme Plus"
+    },
+    {
+      "code": "CGS",
+      "name": "Comme des Garçons SHIRT"
+    },
+    {
+      "code": "CPR",
+      "name": "Common Projects"
+    },
+    {
+      "code": "CON",
+      "name": "Converse"
+    },
+    {
+      "code": "CPL",
+      "name": "Converse x PLAY Comme des Garçons"
+    },
+    {
+      "code": "COT",
+      "name": "Corthay"
+    },
+    {
+      "code": "COR",
+      "name": "Corto Moltedo"
+    },
+    {
+      "code": "COS",
+      "name": "COS"
+    },
+    {
+      "code": "CSM",
+      "name": "COSMOLOGY"
+    },
+    {
+      "code": "CNL",
+      "name": "Costume National"
+    },
+    {
+      "code": "CNH",
+      "name": "Costume National Homme"
+    },
+    {
+      "code": "CRG",
+      "name": "Courrèges"
+    },
+    {
+      "code": "COU",
+      "name": "Couturissimo"
+    },
+    {
+      "code": "CRD",
+      "name": "Creed"
+    },
+    {
+      "code": "CUG",
+      "name": "Cult Gaia"
+    },
+    {
+      "code": "CET",
+      "name": "Curated by Ek Thongprasert"
+    },
+    {
+      "code": "CEM",
+      "name": "Current/Elliot x Mary Katrantzou"
+    },
+    {
+      "code": "CRE",
+      "name": "Current/Elliott"
+    },
+    {
+      "code": "CEO",
+      "name": "Cushnie Et Ochs"
+    },
+    {
+      "code": "CUT",
+      "name": "Cut 25"
+    },
+    {
+      "code": "CAG",
+      "name": "Cutler And Gross"
+    },
+    {
+      "code": "CTC",
+      "name": "Cutuli Cult"
+    },
+    {
+      "code": "CYN",
+      "name": "Cynthia Vincent"
+    },
+    {
+      "code": "DPR",
+      "name": "d Program"
+    },
+    {
+      "code": "PGR",
+      "name": "d Program"
+    },
+    {
+      "code": "DG0",
+      "name": "D&G"
+    },
+    {
+      "code": "DAZ",
+      "name": "Daizy Shely"
+    },
+    {
+      "code": "DDO",
+      "name": "Damir Doma"
+    },
+    {
+      "code": "DAL",
+      "name": "Danse Lente"
+    },
+    {
+      "code": "DKO",
+      "name": "David Koma"
+    },
+    {
+      "code": "DLR",
+      "name": "David Lerner"
+    },
+    {
+      "code": "DEP",
+      "name": "Deadly Ponies"
+    },
+    {
+      "code": "DFR",
+      "name": "Dear Frances"
+    },
+    {
+      "code": "DCT",
+      "name": "DECORTE"
+    },
+    {
+      "code": "DDE",
+      "name": "Delphine Delafon"
+    },
+    {
+      "code": "DEZ",
+      "name": "Delpozo"
+    },
+    {
+      "code": "DEL",
+      "name": "Delvaux"
+    },
+    {
+      "code": "DML",
+      "name": "DeMellier"
+    },
+    {
+      "code": "BVF",
+      "name": "Denim by Vanquish & Fragment"
+    },
+    {
+      "code": "DLA",
+      "name": "Derek Lam"
+    },
+    {
+      "code": "DHB",
+      "name": "Dharma bums"
+    },
+    {
+      "code": "DFV",
+      "name": "Diane von Furstenberg"
+    },
+    {
+      "code": "DBG",
+      "name": "Diane Von Furstenberg x Baby GAP"
+    },
+    {
+      "code": "DIB",
+      "name": "Didi Budiardjo"
+    },
+    {
+      "code": "DIE",
+      "name": "Diesel"
+    },
+    {
+      "code": "DLE",
+      "name": "Dion Lee"
+    },
+    {
+      "code": "DIH",
+      "name": "Dior Homme"
+    },
+    {
+      "code": "DPQ",
+      "name": "Diptyque"
+    },
+    {
+      "code": "DIT",
+      "name": "Dita"
+    },
+    {
+      "code": "DKN",
+      "name": "DKNY"
+    },
+    {
+      "code": "DJE",
+      "name": "DKNY Jeans"
+    },
+    {
+      "code": "DBR",
+      "name": "Dodo Baror"
+    },
+    {
+      "code": "DON",
+      "name": "DOEN"
+    },
+    {
+      "code": "DOL",
+      "name": "Dolce & Gabbana"
+    },
+    {
+      "code": "DVI",
+      "name": "Dolce Vita"
+    },
+    {
+      "code": "DPT",
+      "name": "Dolly by Le Petit Tom"
+    },
+    {
+      "code": "DKA",
+      "name": "Donna Karan"
+    },
+    {
+      "code": "DSM",
+      "name": "Dover Street Market"
+    },
+    {
+      "code": "DDG",
+      "name": "Dr Dennis Gross"
+    },
+    {
+      "code": "DBS",
+      "name": "Dr. Barbara Sturm"
+    },
+    {
+      "code": "DRM",
+      "name": "Dr. Martens"
+    },
+    {
+      "code": "DVN",
+      "name": "Dries Van Noten"
+    },
+    {
+      "code": "DRO",
+      "name": "DROMe"
+    },
+    {
+      "code": "DRE",
+      "name": "Drunk Elephant"
+    },
+    {
+      "code": "DSQ",
+      "name": "Dsquared2"
+    },
+    {
+      "code": "DND",
+      "name": "Dundas"
+    },
+    {
+      "code": "DUN",
+      "name": "Dunhill"
+    },
+    {
+      "code": "EAC",
+      "name": "Each x Other"
+    },
+    {
+      "code": "EDB",
+      "name": "Eddy Betty"
+    },
+    {
+      "code": "EDI",
+      "name": "Edidi"
+    },
+    {
+      "code": "EDP",
+      "name": "Edie Parker"
+    },
+    {
+      "code": "EDU",
+      "name": "Edun"
+    },
+    {
+      "code": "EKT",
+      "name": "EK Thongprasert"
+    },
+    {
+      "code": "EPA",
+      "name": "Eleven Paris"
+    },
+    {
+      "code": "EKI",
+      "name": "Eley Kishimoto"
+    },
+    {
+      "code": "ESA",
+      "name": "Elie Saab"
+    },
+    {
+      "code": "ETA",
+      "name": "Elie Tahari"
+    },
+    {
+      "code": "ELF",
+      "name": "Elisabetta Franchi"
+    },
+    {
+      "code": "EJA",
+      "name": "Elizabeth and James"
+    },
+    {
+      "code": "EZA",
+      "name": "Elizabeth Arden"
+    },
+    {
+      "code": "ELL",
+      "name": "Ellery"
+    },
+    {
+      "code": "EUN",
+      "name": "Emanuel Ungaro"
+    },
+    {
+      "code": "EMW",
+      "name": "Emilia Wickstead"
+    },
+    {
+      "code": "EPU",
+      "name": "Emilio Pucci"
+    },
+    {
+      "code": "EML",
+      "name": "Emling"
+    },
+    {
+      "code": "ECO",
+      "name": "Emma Cook"
+    },
+    {
+      "code": "EMA",
+      "name": "Emporio Armani"
+    },
+    {
+      "code": "EWF",
+      "name": "Entwurfein"
+    },
+    {
+      "code": "ENZ",
+      "name": "Enza Costa"
+    },
+    {
+      "code": "EJE",
+      "name": "EPA Jewel"
+    },
+    {
+      "code": "EQU",
+      "name": "Equipment"
+    },
+    {
+      "code": "ERD",
+      "name": "Erdem"
+    },
+    {
+      "code": "ERJ",
+      "name": "Eric Javits"
+    },
+    {
+      "code": "EBE",
+      "name": "Erickson Beamon"
+    },
+    {
+      "code": "ECA",
+      "name": "Erika Cavallini"
+    },
+    {
+      "code": "ERF",
+      "name": "Erin Fetherston"
+    },
+    {
+      "code": "EMS",
+      "name": "Ermanno Scervino"
+    },
+    {
+      "code": "EZE",
+      "name": "Ermenegildo Zegna"
+    },
+    {
+      "code": "EZP",
+      "name": "Ermenegildo Zegna x Patek Philippe"
+    },
+    {
+      "code": "EDA",
+      "name": "Escada"
+    },
+    {
+      "code": "ESC",
+      "name": "Escada by Margaretha Ley"
+    },
+    {
+      "code": "ESP",
+      "name": "Espa"
+    },
+    {
+      "code": "ESE",
+      "name": "Essential Parfums"
+    },
+    {
+      "code": "EAN",
+      "name": "Essentiel Antwerp"
+    },
+    {
+      "code": "EST",
+      "name": "Est Lab"
+    },
+    {
+      "code": "ESL",
+      "name": "Estee Lauder"
+    },
+    {
+      "code": "ETE",
+      "name": "Eternal"
+    },
+    {
+      "code": "ETH",
+      "name": "Ethan K"
+    },
+    {
+      "code": "EIM",
+      "name": "Etoile Isabel Marant"
+    },
+    {
+      "code": "ETR",
+      "name": "Etro"
+    },
+    {
+      "code": "ETJ",
+      "name": "Etro x Joyce"
+    },
+    {
+      "code": "EUK",
+      "name": "Eugenia Kim"
+    },
+    {
+      "code": "ELO",
+      "name": "EVE LOM"
+    },
+    {
+      "code": "ESU",
+      "name": "EVISU"
+    },
+    {
+      "code": "EXN",
+      "name": "Ex Nihilo"
+    },
+    {
+      "code": "EXH",
+      "name": "Exhibit"
+    },
+    {
+      "code": "EYT",
+      "name": "Eytys"
+    },
+    {
+      "code": "FFI",
+      "name": "Fabiana Filippi"
+    },
+    {
+      "code": "FAC",
+      "name": "Facetasm"
+    },
+    {
+      "code": "FAI",
+      "name": "Fairfax"
+    },
+    {
+      "code": "FRH",
+      "name": "Farah Khan"
+    },
+    {
+      "code": "FRM",
+      "name": "Farm"
+    },
+    {
+      "code": "FAR",
+      "name": "Faro"
+    },
+    {
+      "code": "FLP",
+      "name": "Faure le Page"
+    },
+    {
+      "code": "FPU",
+      "name": "Fausto Puglisi"
+    },
+    {
+      "code": "FBU",
+      "name": "fbudi"
+    },
+    {
+      "code": "FOG",
+      "name": "Fear Of God"
+    },
+    {
+      "code": "FEN",
+      "name": "Fendi"
+    },
+    {
+      "code": "FAL",
+      "name": "Fenton Fallon"
+    },
+    {
+      "code": "FEB",
+      "name": "Fenty Beauty"
+    },
+    {
+      "code": "FPR",
+      "name": "Fenty Puma x Rihanna"
+    },
+    {
+      "code": "FER",
+      "name": "Ferrari"
+    },
+    {
+      "code": "FAS",
+      "name": "Fifth Avenue Shoe Repair"
+    },
+    {
+      "code": "FIL",
+      "name": "Filorga"
+    },
+    {
+      "code": "FKE",
+      "name": "Finders Keepers"
+    },
+    {
+      "code": "FLL",
+      "name": "For Love & Lemons"
+    },
+    {
+      "code": "FRO",
+      "name": "Foreo"
+    },
+    {
+      "code": "FRE",
+      "name": "Frame"
+    },
+    {
+      "code": "FCR",
+      "name": "Francesco Russo"
+    },
+    {
+      "code": "FCH",
+      "name": "Francis Cheong"
+    },
+    {
+      "code": "FLB",
+      "name": "Francis Leon X Barneys CO-OP"
+    },
+    {
+      "code": "FRA",
+      "name": "Franck Muller"
+    },
+    {
+      "code": "FMU",
+      "name": "Franck Muller"
+    },
+    {
+      "code": "FSO",
+      "name": "Franck Sorbier"
+    },
+    {
+      "code": "FFE",
+      "name": "Franco Ferrari"
+    },
+    {
+      "code": "FLW",
+      "name": "Frank Lloyd Wright"
+    },
+    {
+      "code": "FRB",
+      "name": "Frankie B"
+    },
+    {
+      "code": "FNK",
+      "name": "Frankie Shop"
+    },
+    {
+      "code": "FPE",
+      "name": "Fred Perry"
+    },
+    {
+      "code": "FPS",
+      "name": "Fred Perry Sportswear"
+    },
+    {
+      "code": "FSA",
+      "name": "Freda Salvador"
+    },
+    {
+      "code": "FMA",
+      "name": "Frederic Malle"
+    },
+    {
+      "code": "FGO",
+      "name": "Fregoli"
+    },
+    {
+      "code": "FRC",
+      "name": "French Connection"
+    },
+    {
+      "code": "FRS",
+      "name": "Fresh"
+    },
+    {
+      "code": "FHE",
+      "name": "Friederich Herman"
+    },
+    {
+      "code": "FGA",
+      "name": "Fumito Ganryu"
+    },
+    {
+      "code": "FLA",
+      "name": "Furla"
+    },
+    {
+      "code": "gsr",
+      "name": "G Star Raw"
+    },
+    {
+      "code": "GHE",
+      "name": "Gabriela Hearst"
+    },
+    {
+      "code": "GAL",
+      "name": "Galisia"
+    },
+    {
+      "code": "GNE",
+      "name": "Gallinee"
+    },
+    {
+      "code": "GLV",
+      "name": "Galvan"
+    },
+    {
+      "code": "GNN",
+      "name": "Ganni"
+    },
+    {
+      "code": "GAN",
+      "name": "Ganryu"
+    },
+    {
+      "code": "GAH",
+      "name": "Gareth Pugh"
+    },
+    {
+      "code": "GRE",
+      "name": "Gauchere"
+    },
+    {
+      "code": "GBE",
+      "name": "Gaultier Bebe"
+    },
+    {
+      "code": "GCD",
+      "name": "GCDS"
+    },
+    {
+      "code": "GEN",
+      "name": "Genetic Denim"
+    },
+    {
+      "code": "GMO",
+      "name": "Gentle Monster"
+    },
+    {
+      "code": "GMB",
+      "name": "Giamba"
+    },
+    {
+      "code": "GVA",
+      "name": "Giambattista Valli"
+    },
+    {
+      "code": "GHM",
+      "name": "Giambattista Valli x H&M"
+    },
+    {
+      "code": "GFE",
+      "name": "Gianfranco Ferre"
+    },
+    {
+      "code": "GVE",
+      "name": "Gianni Versace Versatile Couture"
+    },
+    {
+      "code": "GCO",
+      "name": "Giannico"
+    },
+    {
+      "code": "GIA",
+      "name": "Gianvito Rossi"
+    },
+    {
+      "code": "GRM",
+      "name": "Gianvito Rossi x Mary Katrantzou"
+    },
+    {
+      "code": "GIN",
+      "name": "Gina"
+    },
+    {
+      "code": "GRI",
+      "name": "Ginori 1735"
+    },
+    {
+      "code": "GAR",
+      "name": "Giorgio Armani"
+    },
+    {
+      "code": "GIR",
+      "name": "Girard-Perregaux"
+    },
+    {
+      "code": "GIU",
+      "name": "Giuseppe Zanotti"
+    },
+    {
+      "code": "GIV",
+      "name": "Givenchy"
+    },
+    {
+      "code": "GIZ",
+      "name": "GIZIA"
+    },
+    {
+      "code": "GLG",
+      "name": "Glam Glow"
+    },
+    {
+      "code": "GLT",
+      "name": "Globe-Trotter"
+    },
+    {
+      "code": "GLO",
+      "name": "Glow Recipe"
+    },
+    {
+      "code": "GOE",
+      "name": "Goen.J"
+    },
+    {
+      "code": "GGD",
+      "name": "Golden Goose Deluxe Brand"
+    },
+    {
+      "code": "GOL",
+      "name": "Goldsign"
+    },
+    {
+      "code": "GBR",
+      "name": "Goorin Bros"
+    },
+    {
+      "code": "GMN",
+      "name": "Gorman"
+    },
+    {
+      "code": "GOR",
+      "name": "Gosha Rubchinskiy"
+    },
+    {
+      "code": "GOU",
+      "name": "Goutal"
+    },
+    {
+      "code": "GYR",
+      "name": "Goyard"
+    },
+    {
+      "code": "GAS",
+      "name": "Graham and Spencer"
+    },
+    {
+      "code": "GRT",
+      "name": "Gray Matters"
+    },
+    {
+      "code": "GNT",
+      "name": "Grey Ant"
+    },
+    {
+      "code": "GRL",
+      "name": "GRLFRND"
+    },
+    {
+      "code": "GRY",
+      "name": "Gryphon"
+    },
+    {
+      "code": "GUC",
+      "name": "Gucci"
+    },
+    {
+      "code": "GUE",
+      "name": "Guerlain"
+    },
+    {
+      "code": "GHI",
+      "name": "Guillaume Hinfray"
+    },
+    {
+      "code": "GHU",
+      "name": "Gul Hurgel"
+    },
+    {
+      "code": "HAC",
+      "name": "Hackett London"
+    },
+    {
+      "code": "HAD",
+      "name": "Hadoro"
+    },
+    {
+      "code": "HAA",
+      "name": "Haider Ackermann"
+    },
+    {
+      "code": "HHE",
+      "name": "Halston Heritage"
+    },
+    {
+      "code": "HAR",
+      "name": "Harlan + Holden"
+    },
+    {
+      "code": "HDA",
+      "name": "Harley-Davidson"
+    },
+    {
+      "code": "HOL",
+      "name": "Harrods of London"
+    },
+    {
+      "code": "HHA",
+      "name": "Harry Halim"
+    },
+    {
+      "code": "HNI",
+      "name": "Harvey Nichols"
+    },
+    {
+      "code": "HAU",
+      "name": "Haute Hippie"
+    },
+    {
+      "code": "HAY",
+      "name": "Hayward"
+    },
+    {
+      "code": "HPO",
+      "name": "Head Porter"
+    },
+    {
+      "code": "HTA",
+      "name": "Heaven Tanudiredja"
+    },
+    {
+      "code": "HRB",
+      "name": "Helena Rubinstein"
+    },
+    {
+      "code": "HLA",
+      "name": "Helmut Lang"
+    },
+    {
+      "code": "HES",
+      "name": "Hender Scheme"
+    },
+    {
+      "code": "HRA",
+      "name": "HERA"
+    },
+    {
+      "code": "HER",
+      "name": "Hermès"
+    },
+    {
+      "code": "HRS",
+      "name": "Heroine Sport"
+    },
+    {
+      "code": "HRN",
+      "name": "Heron Preston"
+    },
+    {
+      "code": "HLE",
+      "name": "Herve Leger"
+    },
+    {
+      "code": "HTJ",
+      "name": "Hian Tjen"
+    },
+    {
+      "code": "HOG",
+      "name": "Hogan"
+    },
+    {
+      "code": "HFU",
+      "name": "Holly Fulton"
+    },
+    {
+      "code": "HBA",
+      "name": "Hood by Air"
+    },
+    {
+      "code": "HOU",
+      "name": "Hourglass"
+    },
+    {
+      "code": "HOH",
+      "name": "House of Harlow"
+    },
+    {
+      "code": "HHO",
+      "name": "House Of Holland"
+    },
+    {
+      "code": "HUB",
+      "name": "Hublot"
+    },
+    {
+      "code": "HBE",
+      "name": "Huda Beauty"
+    },
+    {
+      "code": "HUD",
+      "name": "Hudson Jeans"
+    },
+    {
+      "code": "BOS",
+      "name": "Hugo Boss"
+    },
+    {
+      "code": "HHB",
+      "name": "Hugo by Hugo Boss"
+    },
+    {
+      "code": "HZH",
+      "name": "Huishan Zhang"
+    },
+    {
+      "code": "HUN",
+      "name": "Hunter"
+    },
+    {
+      "code": "HDJ",
+      "name": "Hydrogen Jeans"
+    },
+    {
+      "code": "HYS",
+      "name": "Hysteric Glamour"
+    },
+    {
+      "code": "IPP",
+      "name": "I Pinco Pallino"
+    },
+    {
+      "code": "Ice",
+      "name": "Iceberg"
+    },
+    {
+      "code": "ILG",
+      "name": "Il Gufo"
+    },
+    {
+      "code": "ILL",
+      "name": "IllumiaSkin"
+    },
+    {
+      "code": "INA",
+      "name": "Inari"
+    },
+    {
+      "code": "INT",
+      "name": "Intermix"
+    },
+    {
+      "code": "IOP",
+      "name": "Iope"
+    },
+    {
+      "code": "ISL",
+      "name": "Iosselliani"
+    },
+    {
+      "code": "INI",
+      "name": "Iris & Ivy"
+    },
+    {
+      "code": "IAH",
+      "name": "Iris Apfel x H&M"
+    },
+    {
+      "code": "IRO",
+      "name": "IRO"
+    },
+    {
+      "code": "ISN",
+      "name": "Isa Arfen"
+    },
+    {
+      "code": "ISA",
+      "name": "Isabel Marant"
+    },
+    {
+      "code": "IMH",
+      "name": "Isabel Marant x H&M"
+    },
+    {
+      "code": "IAA",
+      "name": "Isaia"
+    },
+    {
+      "code": "ISD",
+      "name": "ISDIN"
+    },
+    {
+      "code": "ISS",
+      "name": "Issa London"
+    },
+    {
+      "code": "IMI",
+      "name": "Issey Miyake"
+    },
+    {
+      "code": "IMN",
+      "name": "Issey Miyake x Native"
+    },
+    {
+      "code": "IBV",
+      "name": "Istante by Versace"
+    },
+    {
+      "code": "ITI",
+      "name": "Iwan Tirta"
+    },
+    {
+      "code": "IWC",
+      "name": "IWC Schaffhausen"
+    },
+    {
+      "code": "JBR",
+      "name": "J Brand"
+    },
+    {
+      "code": "JME",
+      "name": "J. Mendel"
+    },
+    {
+      "code": "JCR",
+      "name": "J.Crew"
+    },
+    {
+      "code": "JOA",
+      "name": "J.O.A"
+    },
+    {
+      "code": "JWN",
+      "name": "J.W. Anderson"
+    },
+    {
+      "code": "JCD",
+      "name": "Jacadi"
+    },
+    {
+      "code": "JAC",
+      "name": "Jacquemus"
+    },
+    {
+      "code": "JMA",
+      "name": "Jaime Mascaro"
+    },
+    {
+      "code": "JPE",
+      "name": "James Perse"
+    },
+    {
+      "code": "JAP",
+      "name": "Jamin Puech"
+    },
+    {
+      "code": "JAW",
+      "name": "Jason Wu"
+    },
+    {
+      "code": "JAS",
+      "name": "Jasper Conran"
+    },
+    {
+      "code": "JAR",
+      "name": "Jay Ahr"
+    },
+    {
+      "code": "JPG",
+      "name": "Jean Paul Gaultier"
+    },
+    {
+      "code": "JLL",
+      "name": "Jeffrey Campbell"
+    },
+    {
+      "code": "JEC",
+      "name": "Jennifer Chamandi"
+    },
+    {
+      "code": "JPA",
+      "name": "Jenny Packham"
+    },
+    {
+      "code": "JET",
+      "name": "JET John Eshaya"
+    },
+    {
+      "code": "JIS",
+      "name": "Jil Sander"
+    },
+    {
+      "code": "JSN",
+      "name": "Jil Sander Navy"
+    },
+    {
+      "code": "JJS",
+      "name": "Jill By Jill Stuart"
+    },
+    {
+      "code": "JIL",
+      "name": "Jill Stuart"
+    },
+    {
+      "code": "JTH",
+      "name": "Jim Thompson"
+    },
+    {
+      "code": "JRO",
+      "name": "Jimi Roos"
+    },
+    {
+      "code": "CHO",
+      "name": "Jimmy Choo"
+    },
+    {
+      "code": "JHM",
+      "name": "Jimmy Choo x H&M"
+    },
+    {
+      "code": "JLO",
+      "name": "Jo Malone"
+    },
+    {
+      "code": "JOC",
+      "name": "Jocelyn"
+    },
+    {
+      "code": "JOE",
+      "name": "Joe’s"
+    },
+    {
+      "code": "JOR",
+      "name": "Johanna Ortiz"
+    },
+    {
+      "code": "JOM",
+      "name": "Johanna Ortiz x H&M"
+    },
+    {
+      "code": "JOH",
+      "name": "Johanne Riss"
+    },
+    {
+      "code": "JEL",
+      "name": "John Elliott"
+    },
+    {
+      "code": "JGA",
+      "name": "John Galliano"
+    },
+    {
+      "code": "JHA",
+      "name": "John Hardy"
+    },
+    {
+      "code": "JLB",
+      "name": "John Lobb"
+    },
+    {
+      "code": "JVA",
+      "name": "John Varvatos"
+    },
+    {
+      "code": "JOI",
+      "name": "Joie"
+    },
+    {
+      "code": "JAD",
+      "name": "Jonathan Adler"
+    },
+    {
+      "code": "JSA",
+      "name": "Jonathan Saunders"
+    },
+    {
+      "code": "JON",
+      "name": "Jonathan Simkhai"
+    },
+    {
+      "code": "JOP",
+      "name": "JOOP!"
+    },
+    {
+      "code": "JTR",
+      "name": "JoosTricot"
+    },
+    {
+      "code": "JOS",
+      "name": "Joseph"
+    },
+    {
+      "code": "JSR",
+      "name": "Joshua Sanders"
+    },
+    {
+      "code": "JUD",
+      "name": "Judith Leiber"
+    },
+    {
+      "code": "JCO",
+      "name": "Juicy Couture"
+    },
+    {
+      "code": "JUH",
+      "name": "Julian Hakes"
+    },
+    {
+      "code": "JDA",
+      "name": "Julien David"
+    },
+    {
+      "code": "JUG",
+      "name": "Juliette Has A Gun"
+    },
+    {
+      "code": "JGT",
+      "name": "Junior Gaultier"
+    },
+    {
+      "code": "JWA",
+      "name": "Junya Watanabe"
+    },
+    {
+      "code": "JCA",
+      "name": "Just Cavalli"
+    },
+    {
+      "code": "JBP",
+      "name": "Justin Bieber Purpose Tour"
+    },
+    {
+      "code": "JNJ",
+      "name": "Juun.J"
+    },
+    {
+      "code": "JWP",
+      "name": "JW Pei"
+    },
+    {
+      "code": "KAE",
+      "name": "Kaelen"
+    },
+    {
+      "code": "KAH",
+      "name": "KAHI"
+    },
+    {
+      "code": "KAI",
+      "name": "Kain"
+    },
+    {
+      "code": "KIN",
+      "name": "Kain Label"
+    },
+    {
+      "code": "KAN",
+      "name": "Kanebo"
+    },
+    {
+      "code": "KMI",
+      "name": "Karen Millen"
+    },
+    {
+      "code": "KWA",
+      "name": "Karen Walker"
+    },
+    {
+      "code": "KDO",
+      "name": "Karl Donoghue"
+    },
+    {
+      "code": "KLA",
+      "name": "Karl Lagerfeld"
+    },
+    {
+      "code": "KVD",
+      "name": "Kat Von D"
+    },
+    {
+      "code": "KSP",
+      "name": "Kate Spade New York"
+    },
+    {
+      "code": "KAM",
+      "name": "Katerina Makriyianni"
+    },
+    {
+      "code": "KAW",
+      "name": "KAWS"
+    },
+    {
+      "code": "KAU",
+      "name": "Kayu"
+    },
+    {
+      "code": "KKS",
+      "name": "Keds x Kate Spade New York"
+    },
+    {
+      "code": "KNT",
+      "name": "Keepsake Intimates"
+    },
+    {
+      "code": "KTL",
+      "name": "Keepsake The Label"
+    },
+    {
+      "code": "KJL",
+      "name": "Kenneth Jay Lane"
+    },
+    {
+      "code": "KEN",
+      "name": "Kenzo"
+    },
+    {
+      "code": "KER",
+      "name": "Kérastase"
+    },
+    {
+      "code": "KHA",
+      "name": "Khaite"
+    },
+    {
+      "code": "KHO",
+      "name": "Khoon Hooi"
+    },
+    {
+      "code": "KRO",
+      "name": "Kid Robot"
+    },
+    {
+      "code": "KDL",
+      "name": "KIDILL"
+    },
+    {
+      "code": "KIE",
+      "name": "Kiehl's"
+    },
+    {
+      "code": "KII",
+      "name": "Kiini"
+    },
+    {
+      "code": "KKO",
+      "name": "Kiko Kostadinov"
+    },
+    {
+      "code": "KLN",
+      "name": "Kilian"
+    },
+    {
+      "code": "KCL",
+      "name": "Kircilar"
+    },
+    {
+      "code": "KIR",
+      "name": "Kirribilla"
+    },
+    {
+      "code": "KTH",
+      "name": "KITH"
+    },
+    {
+      "code": "KIT",
+      "name": "Kitson"
+    },
+    {
+      "code": "KOL",
+      "name": "Kolor"
+    },
+    {
+      "code": "KRL",
+      "name": "Koral"
+    },
+    {
+      "code": "KMK",
+      "name": "Kors by Michael Kors"
+    },
+    {
+      "code": "KSS",
+      "name": "KOSAS"
+    },
+    {
+      "code": "KOS",
+      "name": "KOSÉ"
+    },
+    {
+      "code": "KOT",
+      "name": "KOTUR"
+    },
+    {
+      "code": "KRE",
+      "name": "KREWE"
+    },
+    {
+      "code": "KVA",
+      "name": "Kris Van Assche"
+    },
+    {
+      "code": "KRI",
+      "name": "Krisvanassche"
+    },
+    {
+      "code": "KSU",
+      "name": "Ksubi"
+    },
+    {
+      "code": "KTZ",
+      "name": "KTZ"
+    },
+    {
+      "code": "KUH",
+      "name": "Kuho"
+    },
+    {
+      "code": "KYL",
+      "name": "Kylie Cosmetics"
+    },
+    {
+      "code": "LAB",
+      "name": "L:A Bruket"
+    },
+    {
+      "code": "LKB",
+      "name": "L.K.Bennett"
+    },
+    {
+      "code": "LCE",
+      "name": "L'Agence"
+    },
+    {
+      "code": "LAR",
+      "name": "L'Artisan Parfumeur"
+    },
+    {
+      "code": "LOC",
+      "name": "L'Occitane"
+    },
+    {
+      "code": "LDJ",
+      "name": "La DoubleJ"
+    },
+    {
+      "code": "LFE",
+      "name": "La Femme"
+    },
+    {
+      "code": "LMR",
+      "name": "La Mer"
+    },
+    {
+      "code": "LPE",
+      "name": "La Perla"
+    },
+    {
+      "code": "LAP",
+      "name": "La Prairie"
+    },
+    {
+      "code": "LBA",
+      "name": "Lace by ArtKea"
+    },
+    {
+      "code": "LAO",
+      "name": "Lacoste"
+    },
+    {
+      "code": "LAG",
+      "name": "Lagerfeld"
+    },
+    {
+      "code": "LAL",
+      "name": "Lalique"
+    },
+    {
+      "code": "LCL",
+      "name": "Lancel"
+    },
+    {
+      "code": "LCM",
+      "name": "LANCOME"
+    },
+    {
+      "code": "LIG",
+      "name": "LANEIGE"
+    },
+    {
+      "code": "LAN",
+      "name": "Lanvin"
+    },
+    {
+      "code": "LHM",
+      "name": "Lanvin x H&M"
+    },
+    {
+      "code": "LPR",
+      "name": "Laperla"
+    },
+    {
+      "code": "LQS",
+      "name": "LaQuan Smith"
+    },
+    {
+      "code": "LSS",
+      "name": "Laundry by Shelli Segal"
+    },
+    {
+      "code": "LME",
+      "name": "Laura Mercier"
+    },
+    {
+      "code": "LRL",
+      "name": "Lauren by Ralph Lauren"
+    },
+    {
+      "code": "LMT",
+      "name": "Lauren Moffatt"
+    },
+    {
+      "code": "LLA",
+      "name": "Le Labo"
+    },
+    {
+      "code": "LEC",
+      "name": "Le Specs"
+    },
+    {
+      "code": "LTH",
+      "name": "Lee Mathews"
+    },
+    {
+      "code": "LEG",
+      "name": "Legacy"
+    },
+    {
+      "code": "LRO",
+      "name": "Lela Rose"
+    },
+    {
+      "code": "LEM",
+      "name": "Lemaire"
+    },
+    {
+      "code": "LML",
+      "name": "LemLem"
+    },
+    {
+      "code": "LNR",
+      "name": "Leonard"
+    },
+    {
+      "code": "LES",
+      "name": "Les (Art)ists"
+    },
+    {
+      "code": "LEL",
+      "name": "Les Merveilleuses LADURÉE"
+    },
+    {
+      "code": "LPJ",
+      "name": "Les Petits Joueurs"
+    },
+    {
+      "code": "LLC",
+      "name": "Lesy by Lisetta Cosi"
+    },
+    {
+      "code": "LID",
+      "name": "Lido Venezia"
+    },
+    {
+      "code": "LIL",
+      "name": "Lili Gaufrette"
+    },
+    {
+      "code": "LFG",
+      "name": "Linda Farrow Gallery"
+    },
+    {
+      "code": "LFL",
+      "name": "Linda Farrow Luxe"
+    },
+    {
+      "code": "LIN",
+      "name": "Links London"
+    },
+    {
+      "code": "LVT",
+      "name": "Lisa Von Tang"
+    },
+    {
+      "code": "LMJ",
+      "name": "Little Marc Jacobs"
+    },
+    {
+      "code": "LJO",
+      "name": "Liu Jo"
+    },
+    {
+      "code": "LTP",
+      "name": "Live The Process"
+    },
+    {
+      "code": "LLR",
+      "name": "Lladró"
+    },
+    {
+      "code": "LLO",
+      "name": "Llora"
+    },
+    {
+      "code": "LND",
+      "name": "LNDR"
+    },
+    {
+      "code": "LOR",
+      "name": "Loeffler Randall"
+    },
+    {
+      "code": "LOE",
+      "name": "Loewe"
+    },
+    {
+      "code": "LSO",
+      "name": "London Sole"
+    },
+    {
+      "code": "LON",
+      "name": "Longchamp"
+    },
+    {
+      "code": "LOP",
+      "name": "Loro Piana"
+    },
+    {
+      "code": "LOT",
+      "name": "lot78"
+    },
+    {
+      "code": "LTZ",
+      "name": "Lotuz"
+    },
+    {
+      "code": "LVU",
+      "name": "Louis Vuitton"
+    },
+    {
+      "code": "LNO",
+      "name": "Loup Noir"
+    },
+    {
+      "code": "LMO",
+      "name": "Love Moschino"
+    },
+    {
+      "code": "LOV",
+      "name": "Lover"
+    },
+    {
+      "code": "LSF",
+      "name": "LoveShackFancy"
+    },
+    {
+      "code": "LPA",
+      "name": "LPA"
+    },
+    {
+      "code": "LUC",
+      "name": "Lucien"
+    },
+    {
+      "code": "LNM",
+      "name": "Luli & Me"
+    },
+    {
+      "code": "LUG",
+      "name": "Lulu Guinness"
+    },
+    {
+      "code": "LUL",
+      "name": "Lululemon"
+    },
+    {
+      "code": "LUM",
+      "name": "Lumete Eyewear"
+    },
+    {
+      "code": "USH",
+      "name": "Lush"
+    },
+    {
+      "code": "MMI",
+      "name": "M By Missoni"
+    },
+    {
+      "code": "MMR",
+      "name": "M2Malletier"
+    },
+    {
+      "code": "OOO",
+      "name": "MAC"
+    },
+    {
+      "code": "MCH",
+      "name": "Mach & Mach"
+    },
+    {
+      "code": "MAC",
+      "name": "Mackage"
+    },
+    {
+      "code": "MWO",
+      "name": "Made Worn"
+    },
+    {
+      "code": "MAT",
+      "name": "Madeleine Thompson"
+    },
+    {
+      "code": "MPA",
+      "name": "Magali Pascal"
+    },
+    {
+      "code": "MBT",
+      "name": "Magda Butrym"
+    },
+    {
+      "code": "MAI",
+      "name": "Maharishi"
+    },
+    {
+      "code": "MAB",
+      "name": "Maine Beach"
+    },
+    {
+      "code": "MBZ",
+      "name": "Maison Balzac"
+    },
+    {
+      "code": "MCV",
+      "name": "Maison Crivelli"
+    },
+    {
+      "code": "MDP",
+      "name": "Maison Du Posh"
+    },
+    {
+      "code": "KUR",
+      "name": "Maison Francis Kurkdjian"
+    },
+    {
+      "code": "MAK",
+      "name": "Maison Kitsune"
+    },
+    {
+      "code": "MLA",
+      "name": "Maison Labiche"
+    },
+    {
+      "code": "MMM",
+      "name": "Maison Martin Margiela"
+    },
+    {
+      "code": "MMH",
+      "name": "Maison Martin Margiela x H&M"
+    },
+    {
+      "code": "MIC",
+      "name": "Maison Michel"
+    },
+    {
+      "code": "MSC",
+      "name": "Maison Scotch"
+    },
+    {
+      "code": "MAJ",
+      "name": "Maje"
+    },
+    {
+      "code": "MUF",
+      "name": "Make Up For Ever"
+    },
+    {
+      "code": "MBI",
+      "name": "Malene Birger"
+    },
+    {
+      "code": "MGO",
+      "name": "Malin + Goetz"
+    },
+    {
+      "code": "MAL",
+      "name": "Malone Souliers"
+    },
+    {
+      "code": "MDY",
+      "name": "Mandalay"
+    },
+    {
+      "code": "MAU",
+      "name": "Manish Arora"
+    },
+    {
+      "code": "MAN",
+      "name": "Manolo Blahnik"
+    },
+    {
+      "code": "MGA",
+      "name": "Mansur Gavriel"
+    },
+    {
+      "code": "MNT",
+      "name": "Manu Atelier"
+    },
+    {
+      "code": "MHO",
+      "name": "Mara Hoffman"
+    },
+    {
+      "code": "MMJ",
+      "name": "Marc by Marc Jacobs"
+    },
+    {
+      "code": "MJA",
+      "name": "Marc Jacobs"
+    },
+    {
+      "code": "MBU",
+      "name": "Marcelo Burlon"
+    },
+    {
+      "code": "MCA",
+      "name": "Marchesa"
+    },
+    {
+      "code": "MNO",
+      "name": "Marchesa Notte"
+    },
+    {
+      "code": "MDV",
+      "name": "Marco De Vincenzo"
+    },
+    {
+      "code": "MRD",
+      "name": "Mardi Mercredi"
+    },
+    {
+      "code": "MHL",
+      "name": "Margaret Howell"
+    },
+    {
+      "code": "MGR",
+      "name": "Maria Grachvogel"
+    },
+    {
+      "code": "MUH",
+      "name": "Maria Lucia Hohan"
+    },
+    {
+      "code": "MRE",
+      "name": "Marie De La Roche"
+    },
+    {
+      "code": "MAH",
+      "name": "Marina Hoermanseder"
+    },
+    {
+      "code": "MRI",
+      "name": "Marina Rinaldi"
+    },
+    {
+      "code": "MSE",
+      "name": "Marine Serre"
+    },
+    {
+      "code": "MRB",
+      "name": "Mario Badescu"
+    },
+    {
+      "code": "MSW",
+      "name": "Marios Schwab"
+    },
+    {
+      "code": "MCR",
+      "name": "Mark Cross"
+    },
+    {
+      "code": "MLU",
+      "name": "Markus Lupfer"
+    },
+    {
+      "code": "MAR",
+      "name": "Marni"
+    },
+    {
+      "code": "MAA",
+      "name": "Marques'Almeida"
+    },
+    {
+      "code": "MKA",
+      "name": "Mary Katrantzou"
+    },
+    {
+      "code": "MAM",
+      "name": "Mason by Michelle Mason"
+    },
+    {
+      "code": "MST",
+      "name": "Mastermind"
+    },
+    {
+      "code": "MTI",
+      "name": "Maticevski"
+    },
+    {
+      "code": "MPR",
+      "name": "Matiere Premiere"
+    },
+    {
+      "code": "MWI",
+      "name": "Matthew Williamson"
+    },
+    {
+      "code": "MAV",
+      "name": "Mavi Jeans"
+    },
+    {
+      "code": "MAW",
+      "name": "Mawi"
+    },
+    {
+      "code": "MAX",
+      "name": "Max & Co"
+    },
+    {
+      "code": "MAZ",
+      "name": "Max Azria"
+    },
+    {
+      "code": "MFW",
+      "name": "Max Fowles"
+    },
+    {
+      "code": "MKI",
+      "name": "Max Kibardin"
+    },
+    {
+      "code": "MMA",
+      "name": "Max Mara"
+    },
+    {
+      "code": "MMS",
+      "name": "Max Mara Studio"
+    },
+    {
+      "code": "MAP",
+      "name": "Max Pittion"
+    },
+    {
+      "code": "MSB",
+      "name": "MC2 Saint Barth"
+    },
+    {
+      "code": "MCM",
+      "name": "MCM"
+    },
+    {
+      "code": "MCQ",
+      "name": "McQ Alexander McQueen"
+    },
+    {
+      "code": "MLS",
+      "name": "Melissa"
+    },
+    {
+      "code": "MKL",
+      "name": "Melissa & Karl Lagerfeld"
+    },
+    {
+      "code": "MOD",
+      "name": "Melissa Odabash"
+    },
+    {
+      "code": "MVW",
+      "name": "Melissa x Vivienne Westwood"
+    },
+    {
+      "code": "MEM",
+      "name": "Memo PARIS"
+    },
+    {
+      "code": "MCO",
+      "name": "Mercedes Castillo"
+    },
+    {
+      "code": "MML",
+      "name": "Mi Mi Sol"
+    },
+    {
+      "code": "MMK",
+      "name": "Michael by Michael Kors"
+    },
+    {
+      "code": "MKO",
+      "name": "Michael Kors"
+    },
+    {
+      "code": "MKB",
+      "name": "Michael Kors for Bergdorf Goodman"
+    },
+    {
+      "code": "MAS",
+      "name": "Miguel Ases"
+    },
+    {
+      "code": "MIG",
+      "name": "Miguelina"
+    },
+    {
+      "code": "MIH",
+      "name": "MIH"
+    },
+    {
+      "code": "MYR",
+      "name": "Miharayasuhiro"
+    },
+    {
+      "code": "MSA",
+      "name": "Miista"
+    },
+    {
+      "code": "MAG",
+      "name": "Mikael Aghal"
+    },
+    {
+      "code": "MLN",
+      "name": "Milin"
+    },
+    {
+      "code": "MHA",
+      "name": "Miller Harris"
+    },
+    {
+      "code": "MIL",
+      "name": "Milly"
+    },
+    {
+      "code": "MMC",
+      "name": "Mini Melissa x Campana"
+    },
+    {
+      "code": "MIN",
+      "name": "Mini Rodini"
+    },
+    {
+      "code": "MIM",
+      "name": "Mira Mikati"
+    },
+    {
+      "code": "MCL",
+      "name": "Misha Collection"
+    },
+    {
+      "code": "MIS",
+      "name": "Missoni"
+    },
+    {
+      "code": "MIO",
+      "name": "Missoni Home"
+    },
+    {
+      "code": "MSP",
+      "name": "Missoni Sport"
+    },
+    {
+      "code": "MIU",
+      "name": "Miu Miu"
+    },
+    {
+      "code": "MLM",
+      "name": "MLM"
+    },
+    {
+      "code": "MM6",
+      "name": "MM6 Maison Margiela"
+    },
+    {
+      "code": "MLB",
+      "name": "Moeva London"
+    },
+    {
+      "code": "MLR",
+      "name": "Mogler"
+    },
+    {
+      "code": "MLO",
+      "name": "Molo"
+    },
+    {
+      "code": "MON",
+      "name": "Moncler"
+    },
+    {
+      "code": "MLH",
+      "name": "Monique Lhuillier"
+    },
+    {
+      "code": "MOL",
+      "name": "Monnalisa"
+    },
+    {
+      "code": "MOE",
+      "name": "Monse"
+    },
+    {
+      "code": "MBL",
+      "name": "Mont Blanc"
+    },
+    {
+      "code": "MOA",
+      "name": "Montana"
+    },
+    {
+      "code": "MBO",
+      "name": "Moon Boot"
+    },
+    {
+      "code": "MOS",
+      "name": "Moschino"
+    },
+    {
+      "code": "MSL",
+      "name": "Mosley Tribes"
+    },
+    {
+      "code": "MHR",
+      "name": "Mostly Heard Rarely Seen"
+    },
+    {
+      "code": "MOT",
+      "name": "Mother"
+    },
+    {
+      "code": "MOP",
+      "name": "Mother of Pearl"
+    },
+    {
+      "code": "MOY",
+      "name": "Moynat"
+    },
+    {
+      "code": "MSG",
+      "name": "MSGM"
+    },
+    {
+      "code": "MTP",
+      "name": "MSGM X Toilet Paper"
+    },
+    {
+      "code": "MUG",
+      "name": "Mugler"
+    },
+    {
+      "code": "MUL",
+      "name": "Mulberry"
+    },
+    {
+      "code": "MUU",
+      "name": "Muubaa"
+    },
+    {
+      "code": "MYM",
+      "name": "Mykita Mylon"
+    },
+    {
+      "code": "MYK",
+      "name": "Mykita x Maison Martin Margiela"
+    },
+    {
+      "code": "NKA",
+      "name": "Naeem Khan"
+    },
+    {
+      "code": "NAI",
+      "name": "Nails Inc"
+    },
+    {
+      "code": "NGO",
+      "name": "Nancy Gonzalez"
+    },
+    {
+      "code": "NAL",
+      "name": "Nanette Lepore"
+    },
+    {
+      "code": "NAN",
+      "name": "Nanushka"
+    },
+    {
+      "code": "NAR",
+      "name": "Narciso Rodriguez"
+    },
+    {
+      "code": "NRS",
+      "name": "NARS"
+    },
+    {
+      "code": "NAT",
+      "name": "Natageorgiou"
+    },
+    {
+      "code": "NAK",
+      "name": "Natalia Kiantoro"
+    },
+    {
+      "code": "NBD",
+      "name": "NBD"
+    },
+    {
+      "code": "NDT",
+      "name": "Needle & Thread"
+    },
+    {
+      "code": "NEI",
+      "name": "Neighborhood"
+    },
+    {
+      "code": "NBA",
+      "name": "Neil Barrett"
+    },
+    {
+      "code": "NEM",
+      "name": "Neiman Marcus"
+    },
+    {
+      "code": "NEU",
+      "name": "Neous"
+    },
+    {
+      "code": "NEO",
+      "name": "Neous"
+    },
+    {
+      "code": "NAP",
+      "name": "Net-a-Porter"
+    },
+    {
+      "code": "NYI",
+      "name": "New York Industrie"
+    },
+    {
+      "code": "NIC",
+      "name": "Nicholas"
+    },
+    {
+      "code": "NKI",
+      "name": "Nicholas Kirkwood"
+    },
+    {
+      "code": "NGI",
+      "name": "Nico Giani"
+    },
+    {
+      "code": "NFI",
+      "name": "Nicola Finetti"
+    },
+    {
+      "code": "NMI",
+      "name": "Nicole Miller"
+    },
+    {
+      "code": "NIK",
+      "name": "Nike"
+    },
+    {
+      "code": "NLO",
+      "name": "Nili Lotan"
+    },
+    {
+      "code": "NIM",
+      "name": "Nimble"
+    },
+    {
+      "code": "NRI",
+      "name": "Nina Ricci"
+    },
+    {
+      "code": "NLS",
+      "name": "NLST"
+    },
+    {
+      "code": "NUM",
+      "name": "No. 21"
+    },
+    {
+      "code": "NPA",
+      "name": "Noble Panacea"
+    },
+    {
+      "code": "NKN",
+      "name": "Noir Kei Ninomiya"
+    },
+    {
+      "code": "NOK",
+      "name": "Normal Kamali"
+    },
+    {
+      "code": "NSF",
+      "name": "NSF"
+    },
+    {
+      "code": "NDX",
+      "name": "Nudestix"
+    },
+    {
+      "code": "NJE",
+      "name": "Nudie Jeans"
+    },
+    {
+      "code": "NUT",
+      "name": "Nuti"
+    },
+    {
+      "code": "O2N",
+      "name": "O'2nd"
+    },
+    {
+      "code": "OAM",
+      "name": "OAMC"
+    },
+    {
+      "code": "OFF",
+      "name": "Off-White"
+    },
+    {
+      "code": "OTI",
+      "name": "Ohne Titel"
+    },
+    {
+      "code": "OGU",
+      "name": "Olcay Gulsen"
+    },
+    {
+      "code": "OGO",
+      "name": "Oliver Goldsmith"
+    },
+    {
+      "code": "OPE",
+      "name": "Oliver Peoples"
+    },
+    {
+      "code": "OPB",
+      "name": "Oliver Peoples x Balmain"
+    },
+    {
+      "code": "OVH",
+      "name": "Olivia Von Halle"
+    },
+    {
+      "code": "OLT",
+      "name": "Olympia Le Tan"
+    },
+    {
+      "code": "OMO",
+      "name": "Omorovicza"
+    },
+    {
+      "code": "ONR",
+      "name": "On Running"
+    },
+    {
+      "code": "ONE",
+      "name": "One Piece"
+    },
+    {
+      "code": "OTS",
+      "name": "One Teaspoon"
+    },
+    {
+      "code": "ONO",
+      "name": "One X One Teaspoon"
+    },
+    {
+      "code": "OSI",
+      "name": "One/Size"
+    },
+    {
+      "code": "ONI",
+      "name": "Onitsuka Tiger"
+    },
+    {
+      "code": "OTA",
+      "name": "Onitsuka Tiger x Andrea Pompilio"
+    },
+    {
+      "code": "OCE",
+      "name": "Opening Ceremony"
+    },
+    {
+      "code": "ORC",
+      "name": "Orce"
+    },
+    {
+      "code": "ORB",
+      "name": "Oribe"
+    },
+    {
+      "code": "ORI",
+      "name": "Original Fake"
+    },
+    {
+      "code": "ORG",
+      "name": "Origins"
+    },
+    {
+      "code": "OMA",
+      "name": "ORMAIE"
+    },
+    {
+      "code": "ORR",
+      "name": "ORR"
+    },
+    {
+      "code": "OBO",
+      "name": "Oscar By Oscar de la Renta"
+    },
+    {
+      "code": "OSC",
+      "name": "Oscar de la Renta"
+    },
+    {
+      "code": "OSK",
+      "name": "Osklen"
+    },
+    {
+      "code": "OSM",
+      "name": "Osman"
+    },
+    {
+      "code": "ost",
+      "name": "ostwald helgason"
+    },
+    {
+      "code": "OHE",
+      "name": "Ostwald Helgason"
+    },
+    {
+      "code": "OVO",
+      "name": "Outdoor Voices"
+    },
+    {
+      "code": "PAM",
+      "name": "P.A.M."
+    },
+    {
+      "code": "PSH",
+      "name": "P.A.R.O.S.H."
+    },
+    {
+      "code": "PNA",
+      "name": "P.E Nation"
+    },
+    {
+      "code": "PAC",
+      "name": "Paco Rabanne"
+    },
+    {
+      "code": "PAI",
+      "name": "Paige"
+    },
+    {
+      "code": "PAL",
+      "name": "Palace"
+    },
+    {
+      "code": "PAA",
+      "name": "Palm Angels"
+    },
+    {
+      "code": "PAH",
+      "name": "Palmer / Harding"
+    },
+    {
+      "code": "PDR",
+      "name": "Pandora"
+    },
+    {
+      "code": "PNR",
+      "name": "Panerai"
+    },
+    {
+      "code": "PGI",
+      "name": "Pangaia"
+    },
+    {
+      "code": "PLO",
+      "name": "Paper London"
+    },
+    {
+      "code": "PDM",
+      "name": "Parfums de Marly"
+    },
+    {
+      "code": "PTX",
+      "name": "Paris Texas"
+    },
+    {
+      "code": "PTE",
+      "name": "Paris Texas"
+    },
+    {
+      "code": "PAR",
+      "name": "Parker"
+    },
+    {
+      "code": "PRR",
+      "name": "Parra"
+    },
+    {
+      "code": "PAS",
+      "name": "Paskal"
+    },
+    {
+      "code": "PML",
+      "name": "PAT McGRATH LABS"
+    },
+    {
+      "code": "PPH",
+      "name": "Patek Philippe"
+    },
+    {
+      "code": "PAT",
+      "name": "Patrick Owen"
+    },
+    {
+      "code": "PJO",
+      "name": "Paul & Joe"
+    },
+    {
+      "code": "PAN",
+      "name": "Paul Andrew"
+    },
+    {
+      "code": "PSM",
+      "name": "Paul Smith"
+    },
+    {
+      "code": "PSJ",
+      "name": "Paul Smith Junior"
+    },
+    {
+      "code": "PAU",
+      "name": "Paula Mendoza"
+    },
+    {
+      "code": "PCH",
+      "name": "Paula's Choice"
+    },
+    {
+      "code": "PAK",
+      "name": "Paule Ka"
+    },
+    {
+      "code": "PSW",
+      "name": "Pauric Sweeney"
+    },
+    {
+      "code": "PGA",
+      "name": "Pedro Garcia"
+    },
+    {
+      "code": "PEG",
+      "name": "Peggy Hartanto"
+    },
+    {
+      "code": "PNH",
+      "name": "Penhaligon's"
+    },
+    {
+      "code": "PPA",
+      "name": "Perrin Paris"
+    },
+    {
+      "code": "PER",
+      "name": "Persol"
+    },
+    {
+      "code": "PPI",
+      "name": "Peter Pilotto"
+    },
+    {
+      "code": "PPT",
+      "name": "Peter Pilotto x Target"
+    },
+    {
+      "code": "PSO",
+      "name": "Peter Som"
+    },
+    {
+      "code": "PTH",
+      "name": "Peter Thomas Roth"
+    },
+    {
+      "code": "PTS",
+      "name": "Petersyn"
+    },
+    {
+      "code": "PBU",
+      "name": "Petit Bateau"
+    },
+    {
+      "code": "PH5",
+      "name": "PH5"
+    },
+    {
+      "code": "PTR",
+      "name": "Philip Treacy"
+    },
+    {
+      "code": "PPL",
+      "name": "Philipp Plein"
+    },
+    {
+      "code": "PHL",
+      "name": "Philosophy by Alberta Ferretti"
+    },
+    {
+      "code": "PHS",
+      "name": "Philosophy Di Lorenzo Serafini"
+    },
+    {
+      "code": "PIA",
+      "name": "Piaget"
+    },
+    {
+      "code": "PUA",
+      "name": "Piamita"
+    },
+    {
+      "code": "PFO",
+      "name": "Piano Forte di Max Mara"
+    },
+    {
+      "code": "PIC",
+      "name": "Piccione.Piccione"
+    },
+    {
+      "code": "PBA",
+      "name": "Pierre Balmain"
+    },
+    {
+      "code": "PHA",
+      "name": "Pierre Hardy"
+    },
+    {
+      "code": "PLM",
+      "name": "Pierre-Louis Mascia"
+    },
+    {
+      "code": "PIN",
+      "name": "Pinko"
+    },
+    {
+      "code": "PPR",
+      "name": "Pinko Primitivo"
+    },
+    {
+      "code": "PIX",
+      "name": "Pixi"
+    },
+    {
+      "code": "PXI",
+      "name": "Pixi"
+    },
+    {
+      "code": "PCO",
+      "name": "PLAY Comme des Garçons"
+    },
+    {
+      "code": "PNM",
+      "name": "Play No More"
+    },
+    {
+      "code": "PMD",
+      "name": "PMD"
+    },
+    {
+      "code": "PLA",
+      "name": "POLA"
+    },
+    {
+      "code": "POL",
+      "name": "Poleci"
+    },
+    {
+      "code": "PNE",
+      "name": "Polène"
+    },
+    {
+      "code": "PRL",
+      "name": "Polo Ralph Lauren"
+    },
+    {
+      "code": "POS",
+      "name": "Porcelain Skincare"
+    },
+    {
+      "code": "POD",
+      "name": "Porsche Design"
+    },
+    {
+      "code": "POR",
+      "name": "Ports 1961"
+    },
+    {
+      "code": "PGU",
+      "name": "Prabal Gurung"
+    },
+    {
+      "code": "PRA",
+      "name": "Prada"
+    },
+    {
+      "code": "PSP",
+      "name": "Prada Sport"
+    },
+    {
+      "code": "PRE",
+      "name": "Preen"
+    },
+    {
+      "code": "PLN",
+      "name": "Preen Line"
+    },
+    {
+      "code": "PRS",
+      "name": "Pringle of Scotland"
+    },
+    {
+      "code": "PVE",
+      "name": "Privee"
+    },
+    {
+      "code": "PRI",
+      "name": "Priyo Oktaviano"
+    },
+    {
+      "code": "PSC",
+      "name": "Proenza Schouler"
+    },
+    {
+      "code": "PRP",
+      "name": "PRPS"
+    },
+    {
+      "code": "PSB",
+      "name": "Psycho Bunny"
+    },
+    {
+      "code": "PUS",
+      "name": "Public School"
+    },
+    {
+      "code": "PUM",
+      "name": "Puma"
+    },
+    {
+      "code": "PUD",
+      "name": "Pura D'or"
+    },
+    {
+      "code": "PYX",
+      "name": "Pyrex"
+    },
+    {
+      "code": "QAL",
+      "name": "Qalisia"
+    },
+    {
+      "code": "QUA",
+      "name": "Quay Australia"
+    },
+    {
+      "code": "R13",
+      "name": "R13"
+    },
+    {
+      "code": "RGI",
+      "name": "Rachel Gilbert"
+    },
+    {
+      "code": "ROY",
+      "name": "Rachel Roy"
+    },
+    {
+      "code": "RZO",
+      "name": "Rachel Zoe"
+    },
+    {
+      "code": "RRS",
+      "name": "Raf by Raf Simons"
+    },
+    {
+      "code": "RAF",
+      "name": "Raf Simons"
+    },
+    {
+      "code": "RFE",
+      "name": "Rafe"
+    },
+    {
+      "code": "RBO",
+      "name": "Rag & Bone"
+    },
+    {
+      "code": "RGA",
+      "name": "Raga"
+    },
+    {
+      "code": "RAI",
+      "name": "Rails"
+    },
+    {
+      "code": "RRU",
+      "name": "Ralph & Russo"
+    },
+    {
+      "code": "RAL",
+      "name": "Ralph Lauren"
+    },
+    {
+      "code": "RAO",
+      "name": "Raoul"
+    },
+    {
+      "code": "RDI",
+      "name": "Raquel Diniz"
+    },
+    {
+      "code": "RAB",
+      "name": "Rare Beauty"
+    },
+    {
+      "code": "RAT",
+      "name": "Rationale"
+    },
+    {
+      "code": "RAY",
+      "name": "Ray-Ban"
+    },
+    {
+      "code": "RYE",
+      "name": "Raye"
+    },
+    {
+      "code": "REO",
+      "name": "Re/Done"
+    },
+    {
+      "code": "RDN",
+      "name": "Re/DONE"
+    },
+    {
+      "code": "RMI",
+      "name": "Rebecca Minkoff"
+    },
+    {
+      "code": "RTY",
+      "name": "Rebecca Taylor"
+    },
+    {
+      "code": "REV",
+      "name": "Rebecca Vallance"
+    },
+    {
+      "code": "RVA",
+      "name": "RED Valentino"
+    },
+    {
+      "code": "RDO",
+      "name": "Redemption"
+    },
+    {
+      "code": "REE",
+      "name": "Reebok"
+    },
+    {
+      "code": "RKF",
+      "name": "Reed Krakoff"
+    },
+    {
+      "code": "REA",
+      "name": "Reem Acra"
+    },
+    {
+      "code": "REF",
+      "name": "Reformation"
+    },
+    {
+      "code": "REI",
+      "name": "Reiss"
+    },
+    {
+      "code": "RPY",
+      "name": "Rejina Pyo"
+    },
+    {
+      "code": "REN",
+      "name": "Rene Caovilla"
+    },
+    {
+      "code": "REP",
+      "name": "Repetto"
+    },
+    {
+      "code": "RTF",
+      "name": "Retrofete"
+    },
+    {
+      "code": "RET",
+      "name": "Retrosuperfuture"
+    },
+    {
+      "code": "RRE",
+      "name": "Reve by Rene"
+    },
+    {
+      "code": "RHI",
+      "name": "Rhie"
+    },
+    {
+      "code": "RHO",
+      "name": "Rhode Resort"
+    },
+    {
+      "code": "RSK",
+      "name": "Rich & Skinny"
+    },
+    {
+      "code": "RML",
+      "name": "Richard Mille"
+    },
+    {
+      "code": "RCN",
+      "name": "Richard Nicoll"
+    },
+    {
+      "code": "ROW",
+      "name": "Rick Owens"
+    },
+    {
+      "code": "RKY",
+      "name": "Rime Arodaky"
+    },
+    {
+      "code": "RIM",
+      "name": "Rimowa"
+    },
+    {
+      "code": "RIN",
+      "name": "Rinaldy A. Yunardi"
+    },
+    {
+      "code": "RND",
+      "name": "Rip N Dip"
+    },
+    {
+      "code": "RGO",
+      "name": "Riser Goodwyn"
+    },
+    {
+      "code": "RIX",
+      "name": "Rixo"
+    },
+    {
+      "code": "RM",
+      "name": "RM"
+    },
+    {
+      "code": "RRM",
+      "name": "RM Roland Mouret"
+    },
+    {
+      "code": "RCL",
+      "name": "Robert Clergerie"
+    },
+    {
+      "code": "RGE",
+      "name": "Robert Geller"
+    },
+    {
+      "code": "RRO",
+      "name": "Robert Rodriguez"
+    },
+    {
+      "code": "RCA",
+      "name": "Roberto Cavalli"
+    },
+    {
+      "code": "RJE",
+      "name": "Robin's Jeans"
+    },
+    {
+      "code": "ROC",
+      "name": "Rochas"
+    },
+    {
+      "code": "ROR",
+      "name": "Rock & Republic"
+    },
+    {
+      "code": "RDT",
+      "name": "Rodarte"
+    },
+    {
+      "code": "ROD",
+      "name": "Rodo"
+    },
+    {
+      "code": "RDB",
+      "name": "Roger Dubuis"
+    },
+    {
+      "code": "RVI",
+      "name": "Roger Vivier"
+    },
+    {
+      "code": "ROK",
+      "name": "Roksanda"
+    },
+    {
+      "code": "RIL",
+      "name": "Roksanda Ilincic"
+    },
+    {
+      "code": "RMO",
+      "name": "Roland Mouret"
+    },
+    {
+      "code": "ROL",
+      "name": "Rolex"
+    },
+    {
+      "code": "ROM",
+      "name": "Romance Was Born"
+    },
+    {
+      "code": "RBA",
+      "name": "Rosero by Ansel"
+    },
+    {
+      "code": "ROG",
+      "name": "Rosetta Getty"
+    },
+    {
+      "code": "ROT",
+      "name": "ROTATE"
+    },
+    {
+      "code": "ROZ",
+      "name": "Rozae Nichols"
+    },
+    {
+      "code": "RTA",
+      "name": "RtA"
+    },
+    {
+      "code": "RSA",
+      "name": "Rupert Sanderson"
+    },
+    {
+      "code": "RVN",
+      "name": "RVN"
+    },
+    {
+      "code": "SMM",
+      "name": "S Max Mara"
+    },
+    {
+      "code": "SAB",
+      "name": "SABA"
+    },
+    {
+      "code": "SAC",
+      "name": "Sacai"
+    },
+    {
+      "code": "SLU",
+      "name": "Sacai Luck"
+    },
+    {
+      "code": "SCB",
+      "name": "Sachin + Babi"
+    },
+    {
+      "code": "SBA",
+      "name": "Sachin + Babi for Ankasa"
+    },
+    {
+      "code": "SYA",
+      "name": "Safiyaa"
+    },
+    {
+      "code": "SAF",
+      "name": "Saga Furs"
+    },
+    {
+      "code": "SAH",
+      "name": "Sahur's Art"
+    },
+    {
+      "code": "SLP",
+      "name": "Saint Laurent"
+    },
+    {
+      "code": "SAI",
+      "name": "Saint Pablo"
+    },
+    {
+      "code": "SLN",
+      "name": "Saloni"
+    },
+    {
+      "code": "SAL",
+      "name": "Salvatore Ferragamo"
+    },
+    {
+      "code": "SED",
+      "name": "Sam Edelman"
+    },
+    {
+      "code": "SNE",
+      "name": "SAM New York"
+    },
+    {
+      "code": "SNY",
+      "name": "Sanayi 313"
+    },
+    {
+      "code": "SCT",
+      "name": "Sanchita"
+    },
+    {
+      "code": "SAN",
+      "name": "Sandro"
+    },
+    {
+      "code": "SMV",
+      "name": "Santa Maria Novella"
+    },
+    {
+      "code": "SDJ",
+      "name": "Sapto Djojokartiko"
+    },
+    {
+      "code": "SAX",
+      "name": "SASQUATCHfabrix"
+    },
+    {
+      "code": "SBI",
+      "name": "Sass & Bide"
+    },
+    {
+      "code": "SAT",
+      "name": "Satisfy"
+    },
+    {
+      "code": "SAY",
+      "name": "Saylor"
+    },
+    {
+      "code": "SCA",
+      "name": "Scanlan Theodore"
+    },
+    {
+      "code": "SSF",
+      "name": "Scotch & Soda"
+    },
+    {
+      "code": "SE2",
+      "name": "SEA"
+    },
+    {
+      "code": "SES",
+      "name": "Sean Sheila"
+    },
+    {
+      "code": "SEA",
+      "name": "Searle"
+    },
+    {
+      "code": "SGU",
+      "name": "Sebastian Gunawan"
+    },
+    {
+      "code": "SGR",
+      "name": "Sebastian Gunawan Red Label"
+    },
+    {
+      "code": "SBC",
+      "name": "See by Chloe"
+    },
+    {
+      "code": "SHB",
+      "name": "Seed Heritage Baby"
+    },
+    {
+      "code": "SPO",
+      "name": "Self Portrait"
+    },
+    {
+      "code": "SEN",
+      "name": "Senreve"
+    },
+    {
+      "code": "SRF",
+      "name": "Serfontaine"
+    },
+    {
+      "code": "SEL",
+      "name": "Serge Lutens"
+    },
+    {
+      "code": "SRO",
+      "name": "Sergio Rossi"
+    },
+    {
+      "code": "SEF",
+      "name": "SevenFriday"
+    },
+    {
+      "code": "SAM",
+      "name": "Shaina Mote"
+    },
+    {
+      "code": "SKC",
+      "name": "Shakuhachi"
+    },
+    {
+      "code": "STA",
+      "name": "Shanghai Tang"
+    },
+    {
+      "code": "SCH",
+      "name": "Shiatzy Chen"
+    },
+    {
+      "code": "SHI",
+      "name": "SHISEIDO"
+    },
+    {
+      "code": "SHA",
+      "name": "Shoshanna"
+    },
+    {
+      "code": "SHO",
+      "name": "Shourouk"
+    },
+    {
+      "code": "SHE",
+      "name": "Shu Uemura"
+    },
+    {
+      "code": "SIG",
+      "name": "Sigi Skin"
+    },
+    {
+      "code": "SIM",
+      "name": "Simone Rocha"
+    },
+    {
+      "code": "SRH",
+      "name": "Simone Rocha X H&M"
+    },
+    {
+      "code": "SLY",
+      "name": "SISLEY"
+    },
+    {
+      "code": "SIW",
+      "name": "SIWY"
+    },
+    {
+      "code": "SJY",
+      "name": "SJYP"
+    },
+    {
+      "code": "SK2",
+      "name": "SKII"
+    },
+    {
+      "code": "SKM",
+      "name": "Skims"
+    },
+    {
+      "code": "SCE",
+      "name": "SkinCeuticals"
+    },
+    {
+      "code": "SKI",
+      "name": "Skininc"
+    },
+    {
+      "code": "SMA",
+      "name": "Smashbox"
+    },
+    {
+      "code": "SME",
+      "name": "Smythe"
+    },
+    {
+      "code": "SMY",
+      "name": "Smythson"
+    },
+    {
+      "code": "SDH",
+      "name": "Sofie D'Hoore"
+    },
+    {
+      "code": "SOL",
+      "name": "Solace London"
+    },
+    {
+      "code": "SOF",
+      "name": "Solferino"
+    },
+    {
+      "code": "SAS",
+      "name": "Solid and Striped"
+    },
+    {
+      "code": "SNT",
+      "name": "Sonatina"
+    },
+    {
+      "code": "SFM",
+      "name": "Song For The Mute"
+    },
+    {
+      "code": "SOS",
+      "name": "Song of Style"
+    },
+    {
+      "code": "SSR",
+      "name": "Sonia by Sonia Rykiel"
+    },
+    {
+      "code": "SBS",
+      "name": "Sonia by Sonia Rykiel"
+    },
+    {
+      "code": "SNR",
+      "name": "Sonia Rykiel"
+    },
+    {
+      "code": "SOP",
+      "name": "Sophia Webster"
+    },
+    {
+      "code": "SHU",
+      "name": "Sophie Hulme"
+    },
+    {
+      "code": "SPA",
+      "name": "Spalwart"
+    },
+    {
+      "code": "SPI",
+      "name": "Spiritual Gangster"
+    },
+    {
+      "code": "SPL",
+      "name": "Splendid"
+    },
+    {
+      "code": "SLT",
+      "name": "SPLITS59"
+    },
+    {
+      "code": "SMX",
+      "name": "Sportmax"
+    },
+    {
+      "code": "SDE",
+      "name": "Sportmax Defile"
+    },
+    {
+      "code": "SPH",
+      "name": "Sporty & Rich"
+    },
+    {
+      "code": "STJ",
+      "name": "St. John"
+    },
+    {
+      "code": "SJE",
+      "name": "St. John Evening"
+    },
+    {
+      "code": "STD",
+      "name": "Staud"
+    },
+    {
+      "code": "SJA",
+      "name": "Stella Jean"
+    },
+    {
+      "code": "STE",
+      "name": "Stella McCartney"
+    },
+    {
+      "code": "STR",
+      "name": "Stellarissa"
+    },
+    {
+      "code": "STP",
+      "name": "Stephane + Christian"
+    },
+    {
+      "code": "STT",
+      "name": "Steventai"
+    },
+    {
+      "code": "SGO",
+      "name": "Stine Goya"
+    },
+    {
+      "code": "STS",
+      "name": "Stretsis by Pin Sukhahuta"
+    },
+    {
+      "code": "SWE",
+      "name": "Stuart Weitzman"
+    },
+    {
+      "code": "SWO",
+      "name": "Stubbs & Wootton"
+    },
+    {
+      "code": "SWM",
+      "name": "Stubbs & Wootton x Marc by Marc Jacobs"
+    },
+    {
+      "code": "STB",
+      "name": "Studio 133 by Biyan"
+    },
+    {
+      "code": "SVI",
+      "name": "Studio Vian"
+    },
+    {
+      "code": "STU",
+      "name": "Stussy"
+    },
+    {
+      "code": "SST",
+      "name": "Style Stalker"
+    },
+    {
+      "code": "SUK",
+      "name": "Suku"
+    },
+    {
+      "code": "SUL",
+      "name": "Sulwhasoo"
+    },
+    {
+      "code": "SUM",
+      "name": "SUM37"
+    },
+    {
+      "code": "SRI",
+      "name": "Sunday Riley"
+    },
+    {
+      "code": "SSO",
+      "name": "Sunday Somewhere"
+    },
+    {
+      "code": "SUJ",
+      "name": "Sundjojo"
+    },
+    {
+      "code": "SUN",
+      "name": "Suno"
+    },
+    {
+      "code": "SUP",
+      "name": "Super"
+    },
+    {
+      "code": "SPG",
+      "name": "SUPERGA"
+    },
+    {
+      "code": "SPR",
+      "name": "Supreme"
+    },
+    {
+      "code": "SUR",
+      "name": "Surface To Air"
+    },
+    {
+      "code": "SSB",
+      "name": "Susan Budihardjo"
+    },
+    {
+      "code": "SKA",
+      "name": "Susanne Kaufmann"
+    },
+    {
+      "code": "SUZ",
+      "name": "Suzanne Susceptible"
+    },
+    {
+      "code": "SWA",
+      "name": "Swarovski"
+    },
+    {
+      "code": "SWC",
+      "name": "Swatch"
+    },
+    {
+      "code": "TAW",
+      "name": "T by Alexander Wang"
+    },
+    {
+      "code": "TAB",
+      "name": "Tabitha Simmons"
+    },
+    {
+      "code": "TAS",
+      "name": "Tadashi Shoji"
+    },
+    {
+      "code": "TAG",
+      "name": "Tag Heuer"
+    },
+    {
+      "code": "TAH",
+      "name": "Tahari"
+    },
+    {
+      "code": "TMA",
+      "name": "Taller Marmo"
+    },
+    {
+      "code": "TAL",
+      "name": "Tamara Mellon"
+    },
+    {
+      "code": "TLS",
+      "name": "Tanah Le Sae"
+    },
+    {
+      "code": "TGN",
+      "name": "Tangan"
+    },
+    {
+      "code": "TTA",
+      "name": "Tanya Taylor"
+    },
+    {
+      "code": "TAJ",
+      "name": "Tara Jarmon"
+    },
+    {
+      "code": "TRT",
+      "name": "Tarte"
+    },
+    {
+      "code": "TEC",
+      "name": "Tartine et Chocolat"
+    },
+    {
+      "code": "TAT",
+      "name": "Tatcha"
+    },
+    {
+      "code": "TBA",
+      "name": "Ted Baker"
+    },
+    {
+      "code": "TGI",
+      "name": "Teggie Indonesia"
+    },
+    {
+      "code": "TLO",
+      "name": "Temperley London"
+    },
+    {
+      "code": "TEB",
+      "name": "Ter et Bantine"
+    },
+    {
+      "code": "TEV",
+      "name": "Téviant"
+    },
+    {
+      "code": "TSA",
+      "name": "Tex Saverio"
+    },
+    {
+      "code": "THK",
+      "name": "Thakoon"
+    },
+    {
+      "code": "TAD",
+      "name": "Thakoon Addition"
+    },
+    {
+      "code": "ATT",
+      "name": "The Attico"
+    },
+    {
+      "code": "HWH",
+      "name": "The History of Whoo"
+    },
+    {
+      "code": "TKO",
+      "name": "The Kooples"
+    },
+    {
+      "code": "TNF",
+      "name": "The North Face"
+    },
+    {
+      "code": "TRW",
+      "name": "The Row"
+    },
+    {
+      "code": "TEY",
+      "name": "Theo Eyewear"
+    },
+    {
+      "code": "THE",
+      "name": "Theory"
+    },
+    {
+      "code": "TTH",
+      "name": "Theyskens' Theory"
+    },
+    {
+      "code": "THL",
+      "name": "Thierry Lasry"
+    },
+    {
+      "code": "TBR",
+      "name": "Thom Browne"
+    },
+    {
+      "code": "TPI",
+      "name": "Thomas Pink"
+    },
+    {
+      "code": "THW",
+      "name": "Thomas Wylde"
+    },
+    {
+      "code": "TFL",
+      "name": "Three Floor"
+    },
+    {
+      "code": "TIB",
+      "name": "Tibi"
+    },
+    {
+      "code": "TIF",
+      "name": "Tiffany & Co."
+    },
+    {
+      "code": "TIM",
+      "name": "Timberland"
+    },
+    {
+      "code": "TIN",
+      "name": "Tina Kalivas"
+    },
+    {
+      "code": "TIS",
+      "name": "Tissot"
+    },
+    {
+      "code": "TST",
+      "name": "Tissot"
+    },
+    {
+      "code": "TOD",
+      "name": "Tod's"
+    },
+    {
+      "code": "TJU",
+      "name": "Tod's Junior"
+    },
+    {
+      "code": "TOG",
+      "name": "Toga"
+    },
+    {
+      "code": "TPU",
+      "name": "Toga Pulla"
+    },
+    {
+      "code": "TBI",
+      "name": "Tom Binns"
+    },
+    {
+      "code": "TFO",
+      "name": "Tom Ford"
+    },
+    {
+      "code": "TME",
+      "name": "Tome"
+    },
+    {
+      "code": "TOM",
+      "name": "Toms"
+    },
+    {
+      "code": "TOB",
+      "name": "Tony Bianco"
+    },
+    {
+      "code": "TQU",
+      "name": "Topshop Unique"
+    },
+    {
+      "code": "TRK",
+      "name": "Torn by Ronny Kobo"
+    },
+    {
+      "code": "TOR",
+      "name": "Tory Burch"
+    },
+    {
+      "code": "TOE",
+      "name": "Toteme"
+    },
+    {
+      "code": "TON",
+      "name": "Toton"
+    },
+    {
+      "code": "TRE",
+      "name": "Tracy Reese"
+    },
+    {
+      "code": "TRC",
+      "name": "Tricker's"
+    },
+    {
+      "code": "TRI",
+      "name": "Trina Turk"
+    },
+    {
+      "code": "TPO",
+      "name": "Tripollar"
+    },
+    {
+      "code": "TRP",
+      "name": "Tripp NYC"
+    },
+    {
+      "code": "TRO",
+      "name": "True Religion"
+    },
+    {
+      "code": "TSH",
+      "name": "Truly Scrumptious by Heidi Klum"
+    },
+    {
+      "code": "TCH",
+      "name": "Tsumori Chisato"
+    },
+    {
+      "code": "TUM",
+      "name": "Tumi"
+    },
+    {
+      "code": "TUP",
+      "name": "Tutto Piccolo"
+    },
+    {
+      "code": "TWE",
+      "name": "Twelfth Street by Cynthia Vincent"
+    },
+    {
+      "code": "TWL",
+      "name": "Two Lips"
+    },
+    {
+      "code": "UGG",
+      "name": "UGG"
+    },
+    {
+      "code": "UJH",
+      "name": "Ulla Johnson"
+    },
+    {
+      "code": "UWA",
+      "name": "Uma Wang"
+    },
+    {
+      "code": "UNE",
+      "name": "Undefeated"
+    },
+    {
+      "code": "UAR",
+      "name": "Under Armour"
+    },
+    {
+      "code": "ULI",
+      "name": "Under.Ligne by doo.ri"
+    },
+    {
+      "code": "UND",
+      "name": "Undercover"
+    },
+    {
+      "code": "UNQ",
+      "name": "Uniqlo"
+    },
+    {
+      "code": "UNU",
+      "name": "United Nude"
+    },
+    {
+      "code": "UNP",
+      "name": "Unravel Project"
+    },
+    {
+      "code": "URB",
+      "name": "Urban Decay"
+    },
+    {
+      "code": "UBA",
+      "name": "Ursus Bape by A Bathing Ape"
+    },
+    {
+      "code": "UTE",
+      "name": "Uterqüe"
+    },
+    {
+      "code": "VAA",
+      "name": "Vaara"
+    },
+    {
+      "code": "VCO",
+      "name": "Vacheron Constantin"
+    },
+    {
+      "code": "VAE",
+      "name": "Valencia By Enrica"
+    },
+    {
+      "code": "VAL",
+      "name": "Valentino"
+    },
+    {
+      "code": "VJN",
+      "name": "Valentino Jeans"
+    },
+    {
+      "code": "VLX",
+      "name": "Valextra"
+    },
+    {
+      "code": "VMT",
+      "name": "Valmont"
+    },
+    {
+      "code": "VCA",
+      "name": "Van Cleef & Arpels"
+    },
+    {
+      "code": "VBR",
+      "name": "Vanessa Bruno"
+    },
+    {
+      "code": "VAM",
+      "name": "Vanessa Morin"
+    },
+    {
+      "code": "VAI",
+      "name": "Vanina"
+    },
+    {
+      "code": "VAN",
+      "name": "Vans"
+    },
+    {
+      "code": "VBH",
+      "name": "VBH"
+    },
+    {
+      "code": "VED",
+      "name": "Veda"
+    },
+    {
+      "code": "VEJ",
+      "name": "Veja"
+    },
+    {
+      "code": "VAR",
+      "name": "Venessa Arizaga"
+    },
+    {
+      "code": "ven",
+      "name": "Venna"
+    },
+    {
+      "code": "VWA",
+      "name": "Vera Wang"
+    },
+    {
+      "code": "VWL",
+      "name": "Vera Wang Lavender Label"
+    },
+    {
+      "code": "VBA",
+      "name": "Verde Batik"
+    },
+    {
+      "code": "VEB",
+      "name": "Veronica Beard"
+    },
+    {
+      "code": "VLE",
+      "name": "Veronique Leroy"
+    },
+    {
+      "code": "VER",
+      "name": "Versace"
+    },
+    {
+      "code": "VEC",
+      "name": "Versace Collection"
+    },
+    {
+      "code": "VJC",
+      "name": "Versace Jeans Couture"
+    },
+    {
+      "code": "VSU",
+      "name": "Versus"
+    },
+    {
+      "code": "VET",
+      "name": "Vetements"
+    },
+    {
+      "code": "VTO",
+      "name": "Victoria / Tomas"
+    },
+    {
+      "code": "VBE",
+      "name": "Victoria Beckham"
+    },
+    {
+      "code": "VAC",
+      "name": "Vie Active"
+    },
+    {
+      "code": "VIR",
+      "name": "Viktor & Rolf"
+    },
+    {
+      "code": "VBQ",
+      "name": "Vilebrequin"
+    },
+    {
+      "code": "VIL",
+      "name": "Vilshenko"
+    },
+    {
+      "code": "VIN",
+      "name": "Vince"
+    },
+    {
+      "code": "VIA",
+      "name": "Vinora"
+    },
+    {
+      "code": "VIO",
+      "name": "Vionnet"
+    },
+    {
+      "code": "VIS",
+      "name": "Visvim"
+    },
+    {
+      "code": "VFE",
+      "name": "Vita Fede"
+    },
+    {
+      "code": "VKN",
+      "name": "Vita Kin"
+    },
+    {
+      "code": "VTL",
+      "name": "Vitaliano Pancaldi"
+    },
+    {
+      "code": "VIV",
+      "name": "Vivetta"
+    },
+    {
+      "code": "VTA",
+      "name": "Vivienne Tam"
+    },
+    {
+      "code": "VWE",
+      "name": "Vivienne Westwood"
+    },
+    {
+      "code": "VWM",
+      "name": "Vivienne Westwood x Mini Melissa"
+    },
+    {
+      "code": "VIP",
+      "name": "VIviscal Pro"
+    },
+    {
+      "code": "VLI",
+      "name": "Vlieger & Vandam"
+    },
+    {
+      "code": "VSG",
+      "name": "Votum by Sebastian Gunawan"
+    },
+    {
+      "code": "WST",
+      "name": "Walter Steiger"
+    },
+    {
+      "code": "WNY",
+      "name": "Wanda Nylon"
+    },
+    {
+      "code": "WNR",
+      "name": "Wandler"
+    },
+    {
+      "code": "WAY",
+      "name": "Wayne"
+    },
+    {
+      "code": "WOM",
+      "name": "We Over Me"
+    },
+    {
+      "code": "WMM",
+      "name": "Weekend Max Mara"
+    },
+    {
+      "code": "WVW",
+      "name": "White by Vera Wang"
+    },
+    {
+      "code": "WOL",
+      "name": "Wolford"
+    },
+    {
+      "code": "YYY",
+      "name": "Y-3"
+    },
+    {
+      "code": "YYA",
+      "name": "Y-3 Yohji Yamamoto x Adidas"
+    },
+    {
+      "code": "YPR",
+      "name": "Y/Project"
+    },
+    {
+      "code": "YLI",
+      "name": "Yang Li"
+    },
+    {
+      "code": "yee",
+      "name": "Yeezy"
+    },
+    {
+      "code": "YGU",
+      "name": "Yefta Gunawan"
+    },
+    {
+      "code": "YAZ",
+      "name": "Yigal Azrouel"
+    },
+    {
+      "code": "YOG",
+      "name": "Yogie Pratama"
+    },
+    {
+      "code": "YOH",
+      "name": "Yohji Yamamoto"
+    },
+    {
+      "code": "YOS",
+      "name": "Yosep Sinudarsono"
+    },
+    {
+      "code": "YVE",
+      "name": "Young Versace"
+    },
+    {
+      "code": "YUM",
+      "name": "Yuliya Magdych"
+    },
+    {
+      "code": "YUL",
+      "name": "YUUL YIE"
+    },
+    {
+      "code": "YUZ",
+      "name": "Yuzefi"
+    },
+    {
+      "code": "YSO",
+      "name": "Yves Solomon"
+    },
+    {
+      "code": "ZSP",
+      "name": "Z Spoke Zac Posen"
+    },
+    {
+      "code": "ZZE",
+      "name": "Z Zegna"
+    },
+    {
+      "code": "ZPO",
+      "name": "Zac Posen"
+    },
+    {
+      "code": "ZAV",
+      "name": "Zadig & Voltaire"
+    },
+    {
+      "code": "ZAG",
+      "name": "Zagliani"
+    },
+    {
+      "code": "ZBA",
+      "name": "Zana Baynes"
+    },
+    {
+      "code": "ZIM",
+      "name": "Zimmermann"
+    },
+    {
+      "code": "ZKS",
+      "name": "Zoe Karssen"
+    },
+    {
+      "code": "ZVA",
+      "name": "Zoeva"
+    },
+    {
+      "code": "ZMU",
+      "name": "Zuhair Murad"
+    }
+  ]
+}
