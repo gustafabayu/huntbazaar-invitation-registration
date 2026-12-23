@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Designer;
 use App\Models\GenderOption;
 use App\Models\Invitation;
 use App\Models\InvitationStatus;
@@ -273,8 +274,7 @@ class InvitationPageTest extends TestCase
                 'Male',
             ])
             ->assertDontSee('Prefer not to say')
-            ->assertDontSee('id="gender-option-'.$inactive->id.'"', false)
-            ->assertSee('Favorite designer selection is still being prepared.');
+            ->assertDontSee('id="gender-option-'.$inactive->id.'"', false);
     }
 
     public function test_gender_selector_preserves_old_selection(): void
@@ -310,6 +310,64 @@ class InvitationPageTest extends TestCase
         $response->assertOk()
             ->assertSee('Gender options are currently unavailable.')
             ->assertDontSee('name="gender_option_id"', false);
+    }
+
+    public function test_designer_multi_select_lists_only_active_designers(): void
+    {
+        [, $issued] = $this->createInvitation('SENT');
+
+        Designer::create([
+            'name' => 'Hermès',
+            'normalized_name' => 'hermes',
+            'slug' => 'hermes',
+            'source_url' => 'https://www.huntstreet.com/designer',
+            'source_synced_at' => '2026-12-20T22:36:15+07:00',
+            'is_active' => true,
+        ]);
+        Designer::create([
+            'name' => 'AMOUAGE',
+            'normalized_name' => 'amouage',
+            'slug' => 'amouage',
+            'source_url' => 'https://www.huntstreet.com/designer',
+            'source_synced_at' => '2026-12-20T22:36:15+07:00',
+            'is_active' => true,
+        ]);
+        Designer::create([
+            'name' => 'Inactive Designer',
+            'normalized_name' => 'inactive-designer',
+            'slug' => 'inactive-designer',
+            'source_url' => 'https://www.huntstreet.com/designer',
+            'source_synced_at' => '2026-12-20T22:36:15+07:00',
+            'is_active' => false,
+        ]);
+
+        $response = $this->get(route('invitation.show', ['token' => $issued->rawToken]));
+
+        $response->assertOk()
+            ->assertSee('Favorite designers')
+            ->assertSee('name="designers[]"', false)
+            ->assertSee('Hermès')
+            ->assertSee('AMOUAGE')
+            ->assertDontSee('Inactive Designer')
+            ->assertDontSee('No designers available at the moment.')
+            ->assertDontSee($issued->rawToken)
+            ->assertDontSee($issued->token->token_hash);
+
+        $this->assertSecureHeaders($response);
+    }
+
+    public function test_designer_multi_select_shows_empty_hint_when_no_active_designers(): void
+    {
+        [, $issued] = $this->createInvitation('SENT');
+
+        $response = $this->get(route('invitation.show', ['token' => $issued->rawToken]));
+
+        $response->assertOk()
+            ->assertSee('Favorite designers')
+            ->assertSee('No designers available at the moment.')
+            ->assertDontSee('name="designers[]"', false);
+
+        $this->assertSecureHeaders($response);
     }
 
     private function assertSecureHeaders(TestResponse $response): void

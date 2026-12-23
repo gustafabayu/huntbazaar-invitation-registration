@@ -155,6 +155,65 @@
             outline: 3px solid var(--accent);
             outline-offset: 2px;
         }
+        .designer-list {
+            display: grid;
+            gap: 0.6rem;
+            max-height: 24rem;
+            overflow-y: auto;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 0.55rem 0.8rem;
+            background: #ffffff;
+        }
+        .designer-option {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            min-height: 44px;
+            margin: 0;
+            padding: 0.55rem 0.8rem;
+            border: 1px solid #8f8779;
+            border-radius: 6px;
+            background: #ffffff;
+            font-weight: 400;
+            cursor: pointer;
+        }
+        .designer-option input[type="checkbox"] {
+            width: 1.15rem;
+            height: 1.15rem;
+            min-height: 0;
+            margin: 0;
+            padding: 0;
+            accent-color: var(--accent);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .designer-option input[type="checkbox"]:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px;
+        }
+        .designer-option input[type="checkbox"]:checked + span {
+            font-weight: 600;
+        }
+        .designer-option input[type="checkbox"]:checked {
+            background-color: var(--accent);
+            border-color: var(--accent);
+        }
+        #designer-search {
+            width: 100%;
+            min-height: 44px;
+            padding: 0.7rem 0.75rem;
+            border: 1px solid #8f8779;
+            border-radius: 6px;
+            background: #ffffff;
+            color: inherit;
+            font: inherit;
+            margin-bottom: 0.5rem;
+        }
+        #designer-search:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px;
+        }
         .hint {
             margin: 0.35rem 0 0;
             color: var(--muted);
@@ -296,7 +355,22 @@
                             <p class="hint">Gender options are currently unavailable. Contact the organizer if this persists.</p>
                         @endif
 
-                        <p class="hint">Favorite designer selection is still being prepared.</p>
+                        <div class="field">
+                            <label for="designer-search">Favorite designers</label>
+                            <input type="search" id="designer-search" placeholder="Search designers…" autocomplete="off">
+                            <p class="hint" id="designer-hint">Select one or more designers you follow. Your selection will be saved when registration submission is enabled.</p>
+                            <div id="designer-list" class="designer-list" role="group" aria-labelledby="designer-hint">
+                                @foreach ($designers as $designer)
+                                    <label class="designer-option" for="designer-{{ $designer->id }}">
+                                        <input type="checkbox" name="designers[]" value="{{ $designer->id }}" id="designer-{{ $designer->id }}">
+                                        <span>{{ $designer->name }}</span>
+                                    </label>
+                                @endforeach
+                                @if ($designers->isEmpty())
+                                    <p class="hint">No designers available at the moment.</p>
+                                @endif
+                            </div>
+                        </div>
 
                         <button type="submit" disabled aria-describedby="submit-note">Submit registration (coming soon)</button>
                         <p class="hint" id="submit-note">Registration submission is not available yet.</p>
@@ -309,5 +383,19 @@
             <p>{{ $eventName }} invitation registration</p>
         </footer>
     </div>
+
+    <script>
+        (function () {
+            var search = document.getElementById('designer-search');
+            var options = document.querySelectorAll('#designer-list .designer-option');
+
+            search.addEventListener('input', function () {
+                var term = search.value.toLowerCase();
+                options.forEach(function (option) {
+                    option.style.display = option.textContent.toLowerCase().includes(term) ? '' : 'none';
+                });
+            });
+        })();
+    </script>
 </body>
 </html>
