@@ -188,6 +188,44 @@ class RegisterInviteeTest extends TestCase
         $this->assertSame(1, Notification::count());
     }
 
+    public function test_single_use_guaranteed_when_registration_already_exists(): void
+    {
+        // Simulate a concurrent request that already won: a Registration row
+        // exists for the invitation before this request runs. REG-008.
+        $invitation = $this->createInvitation('SENT');
+        $this->issueToken($invitation, '2026-12-20T10:00:00+07:00');
+
+        $gender = GenderOption::where('code', 'MALE')->firstOrFail();
+        $designer = Designer::create([
+            'name' => 'Designer',
+            'normalized_name' => 'designer',
+            'slug' => 'designer',
+            'source_url' => 'https://www.huntstreet.com/designer',
+            'source_synced_at' => '2026-12-20T22:36:15+07:00',
+            'is_active' => true,
+        ]);
+
+        Registration::create([
+            'invitation_id' => $invitation->id,
+            'registration_code' => 'HBZ-26-EXISTING',
+            'full_name' => 'Someone Else',
+            'birth_date' => '1980-01-01',
+            'gender_option_id' => $gender->id,
+            'registered_at' => now(),
+        ]);
+
+        $this->expectException(AlreadyRegisteredException::class);
+        app(RegisterInvitee::class)->handle($invitation, [
+            'full_name' => 'Latecomer',
+            'birth_date' => '1991-02-02',
+            'gender_option_id' => $gender->id,
+            'designers' => [$designer->id],
+        ]);
+
+        $this->assertSame(1, Registration::count());
+        $this->assertSame(1, Notification::count());
+    }
+
     public function test_past_deadline_is_rejected_without_partial_state(): void
     {
         config(['huntbazaar.deadline.override_at' => '2026-12-10T10:00:00+07:00']);
