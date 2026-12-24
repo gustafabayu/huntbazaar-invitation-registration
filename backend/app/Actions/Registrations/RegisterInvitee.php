@@ -38,7 +38,13 @@ class RegisterInvitee
     public function handle(Invitation $invitation, array $validated): Registration
     {
         return DB::transaction(function () use ($invitation, $validated) {
-            $invitation->refresh(['status', 'registration']);
+            // Pessimistically lock the invitation row so concurrent registration
+            // requests for the same invitation serialize instead of both passing
+            // the already-registered check. REG-008.
+            $invitation = Invitation::where('id', $invitation->getKey())
+                ->with(['status', 'registration'])
+                ->lockForUpdate()
+                ->firstOrFail();
 
             // Recheck: invitation must be open and not already registered.
             if ($invitation->registration !== null) {
@@ -100,7 +106,10 @@ class RegisterInvitee
                 }
             }
             if ($registration === null) {
-                throw new RuntimeException('Unable to generate a unique registration code.');
+                // Could not create a unique registration — the invitation is
+                // effectively taken (registration_code exhaustion or an
+                // invitation_id unique violation from a lost race).
+                throw new AlreadyRegisteredException($invitation->email);
             }
 
             // Attach the chosen designer pivots.
