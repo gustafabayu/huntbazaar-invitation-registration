@@ -12,9 +12,9 @@ use App\Models\Notification;
 use App\Models\NotificationStatus;
 use App\Models\Registration;
 use App\Services\InvitationTokenService;
+use App\Services\RegistrationCodeGenerator;
 use App\Support\RegistrationDeadline;
 use Illuminate\Database\UniqueConstraintViolationException;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
@@ -22,7 +22,10 @@ class RegisterInvitee
 {
     private const MAX_CODE_ATTEMPTS = 10;
 
-    public function __construct(private readonly InvitationTokenService $tokens) {}
+    public function __construct(
+        private readonly InvitationTokenService $tokens,
+        private readonly RegistrationCodeGenerator $codes,
+    ) {}
 
     /**
      * Atomically register an invitee: create the registration, attach the
@@ -85,7 +88,7 @@ class RegisterInvitee
                 try {
                     $registration = Registration::create([
                         'invitation_id' => $invitation->getKey(),
-                        'registration_code' => $this->generateCode(),
+                        'registration_code' => $this->codes->generate(),
                         'full_name' => $validated['full_name'],
                         'birth_date' => $validated['birth_date'],
                         'gender_option_id' => $gender->getKey(),
@@ -144,25 +147,5 @@ class RegisterInvitee
 
             return $registration->fresh();
         });
-    }
-
-    /**
-     * Generate a CSPRNG, non-sequential registration code.
-     * Format: {PREFIX}-{SHORT_YEAR}-{RANDOM} (e.g. HBZ-26-A1B2C3).
-     */
-    private function generateCode(): string
-    {
-        $prefix = (string) config('huntbazaar.registration.code.prefix', 'HBZ');
-        $length = (int) config('huntbazaar.registration.code.random_length', 6);
-        $year = Carbon::now()->format('y');
-
-        $charset = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-        $charsetLength = strlen($charset);
-        $random = '';
-        for ($i = 0; $i < $length; $i++) {
-            $random .= $charset[random_int(0, $charsetLength - 1)];
-        }
-
-        return sprintf('%s-%s-%s', $prefix, $year, $random);
     }
 }
