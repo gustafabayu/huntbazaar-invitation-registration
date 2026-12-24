@@ -13,6 +13,10 @@ Route::get('/'.config('huntbazaar.invitation.path').'/{token}', [InviteeInvitati
     ->middleware(['throttle:60,1', 'invitation.token'])
     ->name('invitation.show');
 
+Route::post('/'.config('huntbazaar.invitation.path').'/{token}', [InviteeInvitationController::class, 'store'])
+    ->middleware(['throttle:60,1', 'invitation.token'])
+    ->name('invitation.store');
+
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
     Route::post('/login', [LoginController::class, 'login'])->middleware('throttle:5,1')->name('login.submit');
