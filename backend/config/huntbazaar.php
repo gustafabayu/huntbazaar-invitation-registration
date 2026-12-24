@@ -19,4 +19,15 @@ return [
     'invitation' => [
         'path' => trim((string) env('HUNTBAZAAR_INVITATION_URL_PATH', '/invitation'), '/'),
     ],
+
+    'registration' => [
+        'code' => [
+            'prefix' => env('HUNTBAZAAR_REGISTRATION_CODE_PREFIX', 'HBZ'),
+            'random_length' => (int) env('HUNTBAZAAR_REGISTRATION_CODE_RANDOM_LENGTH', 6),
+        ],
+    ],
+
+    'notification' => [
+        'thank_you_delay_seconds' => (int) env('HUNTBAZAAR_THANK_YOU_DELAY_SECONDS', 3600),
+    ],
 ];
