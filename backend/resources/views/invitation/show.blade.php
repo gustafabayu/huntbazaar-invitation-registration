@@ -372,8 +372,7 @@
                             </div>
                         </div>
 
-                        <button type="submit" disabled aria-describedby="submit-note">Submit registration (coming soon)</button>
-                        <p class="hint" id="submit-note">Registration submission is not available yet.</p>
+                        <button type="submit">Submit registration</button>
                     </form>
                 </section>
             @endif

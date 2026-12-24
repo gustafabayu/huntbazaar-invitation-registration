@@ -6,6 +6,7 @@ use App\Models\Designer;
 use App\Models\GenderOption;
 use App\Models\Invitation;
 use App\Models\InvitationStatus;
+use App\Models\Notification;
 use App\Models\Registration;
 use App\Models\Role;
 use App\Models\User;
@@ -15,6 +16,7 @@ use App\Support\IssuedInvitationToken;
 use Carbon\CarbonImmutable;
 use Database\Seeders\GenderOptionSeeder;
 use Database\Seeders\InvitationStatusSeeder;
+use Database\Seeders\NotificationStatusSeeder;
 use Database\Seeders\RoleSeeder;
 use Database\Seeders\UserStatusSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -49,6 +51,7 @@ class InvitationPageTest extends TestCase
             RoleSeeder::class,
             UserStatusSeeder::class,
             GenderOptionSeeder::class,
+            NotificationStatusSeeder::class,
         ]);
 
         $this->admin = $this->createAdmin();
@@ -125,6 +128,129 @@ class InvitationPageTest extends TestCase
         $this->assertNull($invitation->first_accessed_at);
         $this->assertSame(1, Registration::count());
         $this->assertSame($registration->registration_code, $registration->fresh()->registration_code);
+    }
+
+    public function test_valid_post_registration_redirects_to_confirmation_with_code(): void
+    {
+        [$invitation, $issued] = $this->createInvitation('SENT');
+
+        $gender = GenderOption::where('code', 'MALE')->firstOrFail();
+        $designer = Designer::create([
+            'name' => 'Active Designer',
+            'normalized_name' => 'active-designer',
+            'slug' => 'active-designer',
+            'source_url' => 'https://www.huntstreet.com/designer',
+            'source_synced_at' => '2026-12-20T22:36:15+07:00',
+            'is_active' => true,
+        ]);
+
+        $response = $this->post(route('invitation.store', ['token' => $issued->rawToken]), [
+            'full_name' => 'Trần Anh Đức',
+            'birth_date' => '1995-05-21',
+            'gender_option_id' => $gender->id,
+            'designers' => [$designer->id],
+        ]);
+
+        $response->assertRedirect(route('invitation.show', ['token' => $issued->rawToken]));
+
+        $this->get(route('invitation.show', ['token' => $issued->rawToken]))
+            ->assertOk()
+            ->assertSee('Registration confirmed')
+            ->assertSee('You are registered')
+            ->assertSee($invitation->fresh()->registration->registration_code)
+            ->assertDontSee('<form', false);
+
+        $this->assertSame(1, Registration::count());
+        $this->assertSame(1, Notification::count());
+    }
+
+    public function test_reopen_after_registration_shows_same_code_no_extra_notification(): void
+    {
+        [$invitation, $issued] = $this->createInvitation('SENT');
+
+        $gender = GenderOption::where('code', 'MALE')->firstOrFail();
+        $designer = Designer::create([
+            'name' => 'Active Designer',
+            'normalized_name' => 'active-designer',
+            'slug' => 'active-designer',
+            'source_url' => 'https://www.huntstreet.com/designer',
+            'source_synced_at' => '2026-12-20T22:36:15+07:00',
+            'is_active' => true,
+        ]);
+
+        $this->post(route('invitation.store', ['token' => $issued->rawToken]), [
+            'full_name' => 'Trần Anh Đức',
+            'birth_date' => '1995-05-21',
+            'gender_option_id' => $gender->id,
+            'designers' => [$designer->id],
+        ]);
+
+        $code = $invitation->fresh()->registration->registration_code;
+
+        $response = $this->get(route('invitation.show', ['token' => $issued->rawToken]));
+
+        $response->assertOk()
+            ->assertSee('Registration confirmed')
+            ->assertSee($code)
+            ->assertDontSee('<form', false)
+            ->assertDontSee('birth_date');
+
+        // Reopen does not create a second registration or notification.
+        $this->assertSame(1, Registration::count());
+        $this->assertSame(1, Notification::count());
+        $this->assertSame($code, $invitation->fresh()->registration->registration_code);
+    }
+
+    public function test_post_registration_with_validation_errors_returns_to_form(): void
+    {
+        [$invitation, $issued] = $this->createInvitation('SENT');
+
+        $this->get(route('invitation.show', ['token' => $issued->rawToken]));
+
+        $response = $this->post(route('invitation.store', ['token' => $issued->rawToken]), []);
+
+        $response->assertRedirect(route('invitation.show', ['token' => $issued->rawToken]));
+
+        $this->get(route('invitation.show', ['token' => $issued->rawToken]))
+            ->assertOk()
+            ->assertSee('The full name field is required.')
+            ->assertSee('Invitation registration')
+            ->assertSee('name="full_name"', false)
+            ->assertSee('<form', false);
+
+        $this->assertSame(0, Registration::count());
+    }
+
+    public function test_concurrent_post_registration_does_not_create_duplicate(): void
+    {
+        [$invitation, $issued] = $this->createInvitation('SENT');
+
+        $gender = GenderOption::where('code', 'MALE')->firstOrFail();
+        $designer = Designer::create([
+            'name' => 'Active Designer',
+            'normalized_name' => 'active-designer',
+            'slug' => 'active-designer',
+            'source_url' => 'https://www.huntstreet.com/designer',
+            'source_synced_at' => '2026-12-20T22:36:15+07:00',
+            'is_active' => true,
+        ]);
+
+        $this->post(route('invitation.store', ['token' => $issued->rawToken]), [
+            'full_name' => 'First',
+            'birth_date' => '1990-01-01',
+            'gender_option_id' => $gender->id,
+            'designers' => [$designer->id],
+        ]);
+
+        $this->post(route('invitation.store', ['token' => $issued->rawToken]), [
+            'full_name' => 'Second',
+            'birth_date' => '1991-02-02',
+            'gender_option_id' => $gender->id,
+            'designers' => [$designer->id],
+        ]);
+
+        $this->assertSame(1, Registration::count());
+        $this->assertSame(1, Notification::count());
     }
 
     public function test_event_name_and_date_are_rendered_from_current_configuration(): void
