@@ -48,4 +48,57 @@ class RegistrationDeadlineTest extends TestCase
 
         RegistrationDeadline::resolve();
     }
+
+    public function test_invalid_deadline_timezone_throws(): void
+    {
+        config([
+            'huntbazaar.deadline.timezone' => 'Mars/Olympus',
+            'huntbazaar.deadline.technical_test_received_at' => '2026-11-15T10:31:27+07:00',
+        ]);
+
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('Registration deadline timezone is not configured with a valid timezone identifier.');
+
+        RegistrationDeadline::resolve();
+    }
+
+    public function test_blank_deadline_timezone_throws(): void
+    {
+        config([
+            'huntbazaar.deadline.timezone' => '',
+            'huntbazaar.deadline.technical_test_received_at' => '2026-11-15T10:31:27+07:00',
+        ]);
+
+        $this->expectException(RuntimeException::class);
+
+        RegistrationDeadline::resolve();
+    }
+
+    public function test_invalid_override_at_format_throws(): void
+    {
+        config([
+            'huntbazaar.deadline.timezone' => 'Asia/Jakarta',
+            'huntbazaar.deadline.override_at' => 'not-a-date',
+            'huntbazaar.deadline.technical_test_received_at' => '2026-11-15T10:31:27+07:00',
+        ]);
+
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('Registration deadline override_at must use the ISO 8601 datetime format.');
+
+        RegistrationDeadline::resolve();
+    }
+
+    public function test_invalid_received_at_format_throws(): void
+    {
+        config([
+            'huntbazaar.deadline.timezone' => 'Asia/Jakarta',
+            'huntbazaar.deadline.override_at' => null,
+            'huntbazaar.deadline.technical_test_received_at' => 'not-a-date',
+        ]);
+
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('Registration deadline technical_test_received_at must use the ISO 8601 datetime format.');
+
+        RegistrationDeadline::resolve();
+    }
 }
