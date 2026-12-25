@@ -32,7 +32,7 @@
         </form>
 
         @php
-            $timezone = config('huntbazaar.event.timezone');
+            $timezone = \App\Support\EventConfiguration::timezone();
             $formatTime = static function ($value) use ($timezone): string {
                 return $value?->copy()->timezone($timezone)->format('Y-m-d H:i:s') ?? 'Not recorded';
             };
