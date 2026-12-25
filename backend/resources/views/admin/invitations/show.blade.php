@@ -98,5 +98,31 @@
             </tbody>
         </table>
     @endif
+
+    <h2>Timeline</h2>
+
+    <p>Key invitation events.</p>
+
+    <ul>
+        <li><strong>Created:</strong> {{ $formatTime($invitation->created_at) }}</li>
+        @if ($invitation->first_sent_at)
+            <li><strong>First sent:</strong> {{ $formatTime($invitation->first_sent_at) }}</li>
+        @endif
+        @if ($invitation->last_sent_at)
+            <li><strong>Last sent:</strong> {{ $formatTime($invitation->last_sent_at) }}</li>
+        @endif
+        @if ($invitation->first_accessed_at)
+            <li><strong>First accessed:</strong> {{ $formatTime($invitation->first_accessed_at) }}</li>
+        @endif
+        @if ($invitation->registered_at)
+            <li><strong>Registered:</strong> {{ $formatTime($invitation->registered_at) }}</li>
+        @endif
+        @if ($invitation->expired_at)
+            <li><strong>Expired:</strong> {{ $formatTime($invitation->expired_at) }}</li>
+        @endif
+        @if ($invitation->revoked_at)
+            <li><strong>Revoked:</strong> {{ $formatTime($invitation->revoked_at) }}</li>
+        @endif
+    </ul>
 </body>
 </html>
