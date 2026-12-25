@@ -27,7 +27,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     })->middleware('admin')->name('dashboard');
 
     Route::get('/invitations', [InvitationController::class, 'index'])
-        ->middleware('admin')
+        ->middleware(['admin', 'throttle:60,1'])
         ->name('invitations.index');
 
     Route::get('/invitations/{invitation}', [InvitationController::class, 'show'])
