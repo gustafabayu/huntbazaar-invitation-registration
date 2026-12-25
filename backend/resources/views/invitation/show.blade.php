@@ -396,5 +396,6 @@
             });
         })();
     </script>
+    <countdown :target-date="$eventDate" />
 </body>
 </html>
