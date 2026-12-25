@@ -11,6 +11,26 @@
 
         <p><a href="{{ route('admin.dashboard') }}">Back to dashboard</a></p>
 
+        <form method="GET" action="{{ route('admin.invitations.index') }}" id="invitation-filter-form">
+            <div>
+                <label for="search-email">Search by email</label>
+                <input id="search-email" name="email" type="search" placeholder="Invitee email…">
+            </div>
+            <div>
+                <label for="filter-status">Filter by status</label>
+                <select id="filter-status" name="status">
+                    <option value="">All statuses</option>
+                    <option value="PENDING_SEND">PENDING_SEND</option>
+                    <option value="OPENED">OPENED</option>
+                    <option value="REGISTERED">REGISTERED</option>
+                    <option value="EXPIRED">EXPIRED</option>
+                    <option value="REVOKED">REVOKED</option>
+                </select>
+            </div>
+            <button type="submit">Apply filter</button>
+            <a href="{{ route('admin.invitations.index') }}">Clear</a>
+        </form>
+
         @php
             $timezone = config('huntbazaar.event.timezone');
             $formatTime = static function ($value) use ($timezone): string {
@@ -24,7 +44,7 @@
             <p>No invitations yet. <a href="{{ route('admin.dashboard') }}">Create the first invitation</a>.</p>
         @else
             <div style="overflow-x: auto;">
-                <table>
+                <table id="invitations-table">
                     <caption>All invitations</caption>
                     <thead>
                         <tr>
@@ -58,5 +78,41 @@
             </div>
         @endif
     </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.getElementById('invitation-filter-form');
+
+            function getQueryParam(name) {
+                const urlParams = new URLSearchParams(window.location.search);
+                return urlParams.get(name) || '';
+            }
+
+            function filterRows() {
+                const emailFilter = getQueryParam('email').toLowerCase();
+                const statusFilter = getQueryParam('status').toLowerCase();
+
+                const rows = document.querySelectorAll('#invitations-table tbody tr');
+
+                rows.forEach(function (row) {
+                    const emailCell = row.cells[0] ? row.cells[0].textContent.toLowerCase() : '';
+                    const statusCell = row.cells[1] ? row.cells[1].textContent.toLowerCase() : '';
+
+                    const emailMatch = emailFilter === '' || emailCell.includes(emailFilter);
+                    const statusMatch = statusFilter === '' || statusCell.includes(statusFilter);
+
+                    row.style.display = (emailMatch && statusMatch) ? '' : 'none';
+                });
+            }
+
+            if (form) {
+                form.addEventListener('submit', function (e) {
+                    // Form submits normally; URL updates and JS filters rows
+                });
+            }
+
+            filterRows();
+        });
+    </script>
 </body>
 </html>
