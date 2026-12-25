@@ -15,9 +15,13 @@ final class RegistrationDeadline
     {
         $timezone = (string) config('huntbazaar.deadline.timezone', 'Asia/Jakarta');
 
+        if (! is_string($timezone) || ! in_array($timezone, timezone_identifiers_list(), true)) {
+            throw new RuntimeException('Registration deadline timezone is not configured with a valid timezone identifier.');
+        }
+
         $override = config('huntbazaar.deadline.override_at');
         if (is_string($override) && trim($override) !== '') {
-            return CarbonImmutable::parse($override)->setTimezone($timezone);
+            return self::parseDeadline('override_at', $override, $timezone);
         }
 
         $received = config('huntbazaar.deadline.technical_test_received_at');
@@ -25,6 +29,17 @@ final class RegistrationDeadline
             throw new RuntimeException('Registration deadline is not configured.');
         }
 
-        return CarbonImmutable::parse($received)->setTimezone($timezone)->addMonthNoOverflow();
+        return self::parseDeadline('technical_test_received_at', $received, $timezone)
+            ->setTimezone($timezone)
+            ->addMonthNoOverflow();
+    }
+
+    private static function parseDeadline(string $key, string $value, string $timezone): CarbonImmutable
+    {
+        try {
+            return CarbonImmutable::parse($value)->setTimezone($timezone);
+        } catch (\Exception $e) {
+            throw new RuntimeException("Registration deadline {$key} must use the ISO 8601 datetime format.");
+        }
     }
 }
