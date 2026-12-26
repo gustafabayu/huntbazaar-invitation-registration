@@ -396,6 +396,11 @@
             });
         })();
     </script>
-    <countdown :target-date="$eventDate" />
+    @if ($resolution->state === InvitationResolution::STATE_OPEN && $resolution->deadlineAt !== null)
+        <countdown
+            :target-date="{{ json_encode($resolution->deadlineAt->toIso8601String()) }}"
+            :server-now="{{ json_encode(now()->toIso8601String()) }}"
+        />
+    @endif
 </body>
 </html>

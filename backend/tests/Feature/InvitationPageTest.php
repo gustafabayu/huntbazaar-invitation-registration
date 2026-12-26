@@ -352,6 +352,84 @@ class InvitationPageTest extends TestCase
         $this->assertSecureHeaders($response);
     }
 
+    public function test_before_deadline_shows_open_registration_page(): void
+    {
+        config(['huntbazaar.deadline.override_at' => '2026-12-25T10:00:00+07:00']);
+
+        [, $issued] = $this->createInvitation('SENT');
+
+        $response = $this->get(route('invitation.show', ['token' => $issued->rawToken]));
+
+        $response->assertOk()
+            ->assertSee('Invitation registration')
+            ->assertSee('Registration closes')
+            ->assertSee('name="full_name"', false)
+            ->assertDontSee('Registration closed');
+
+        $this->assertSecureHeaders($response);
+    }
+
+    public function test_deadline_passed_shows_closed_page_on_live_route(): void
+    {
+        config(['huntbazaar.deadline.override_at' => '2026-12-10T10:00:00+07:00']);
+
+        [, $issued] = $this->createInvitation('SENT', '2026-12-20T10:00:00+07:00');
+
+        $response = $this->get(route('invitation.show', ['token' => $issued->rawToken]));
+
+        $response->assertStatus(410)
+            ->assertSee('Registration closed')
+            ->assertDontSee('invitee@example.com')
+            ->assertDontSee('<form', false)
+            ->assertDontSee('name="full_name"', false);
+
+        $this->assertSecureHeaders($response);
+    }
+
+    public function test_deadline_equality_boundary_shows_closed_page(): void
+    {
+        Carbon::setTestNow(Carbon::parse('2026-12-20T10:00:00+07:00'));
+        config(['huntbazaar.deadline.override_at' => '2026-12-20T10:00:00+07:00']);
+
+        [, $issued] = $this->createInvitation('SENT', '2026-12-21T10:00:00+07:00');
+
+        $response = $this->get(route('invitation.show', ['token' => $issued->rawToken]));
+
+        $response->assertStatus(410)
+            ->assertSee('Registration closed');
+
+        $this->assertSecureHeaders($response);
+    }
+
+    public function test_post_after_deadline_is_rejected_on_live_route(): void
+    {
+        config(['huntbazaar.deadline.override_at' => '2026-12-10T10:00:00+07:00']);
+
+        [$invitation, $issued] = $this->createInvitation('SENT');
+
+        $gender = GenderOption::where('code', 'MALE')->firstOrFail();
+        $designer = Designer::create([
+            'name' => 'Active Designer',
+            'normalized_name' => 'active-designer',
+            'slug' => 'active-designer',
+            'source_url' => 'https://www.huntstreet.com/designer',
+            'source_synced_at' => '2026-12-20T22:36:15+07:00',
+            'is_active' => true,
+        ]);
+
+        $response = $this->post(route('invitation.store', ['token' => $issued->rawToken]), [
+            'full_name' => 'First',
+            'birth_date' => '1990-01-01',
+            'gender_option_id' => $gender->id,
+            'designers' => [$designer->id],
+        ]);
+
+        $response->assertStatus(410)->assertSee('Registration closed');
+
+        $this->assertSame(0, Registration::count());
+        $this->assertNull($invitation->fresh()->registered_at);
+    }
+
     public function test_token_lookup_is_rate_limited(): void
     {
         [, $issued] = $this->createInvitation('SENT');
