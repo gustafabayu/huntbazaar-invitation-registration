@@ -8,7 +8,6 @@ use App\Models\Role;
 use App\Models\User;
 use App\Models\UserStatus;
 use App\Services\InvitationTokenService;
-use App\Support\InvitationResolution;
 use App\Support\RegistrationDeadline;
 use Carbon\CarbonImmutable;
 use Database\Seeders\InvitationStatusSeeder;
