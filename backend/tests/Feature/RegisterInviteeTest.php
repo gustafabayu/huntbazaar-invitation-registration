@@ -117,6 +117,10 @@ class RegisterInviteeTest extends TestCase
         $this->assertSame('SCHEDULED', $notification->status->code);
         $this->assertSame('thank-you', $notification->template_key);
         $this->assertSame('invitee@example.com', $notification->recipient_email_snapshot);
+        $this->assertSame(
+            sprintf('huntbazaar:registration:%d:thank-you', $registration->id),
+            $notification->deduplication_key,
+        );
     }
 
     public function test_registration_code_is_unique_across_invitations(): void
