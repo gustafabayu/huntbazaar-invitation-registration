@@ -40,6 +40,7 @@ class RegisterInviteeTest extends TestCase
             'huntbazaar.deadline.override_at' => '2026-12-20T10:00:00+07:00',
             'huntbazaar.deadline.timezone' => 'Asia/Jakarta',
             'huntbazaar.notification.thank_you_delay_seconds' => 3600,
+            'queue.default' => 'database',
         ]);
 
         $this->seed([

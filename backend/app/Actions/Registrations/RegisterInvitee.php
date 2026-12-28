@@ -4,6 +4,7 @@ namespace App\Actions\Registrations;
 
 use App\Exceptions\AlreadyRegisteredException;
 use App\Exceptions\RegistrationDeadlinePassedException;
+use App\Jobs\SendThankYouEmail;
 use App\Models\Designer;
 use App\Models\GenderOption;
 use App\Models\Invitation;
@@ -140,7 +141,7 @@ class RegisterInvitee
                 (int) config('huntbazaar.notification.thank_you_delay_seconds', 3600)
             );
 
-            Notification::create([
+            $notification = Notification::create([
                 'registration_id' => $registration->getKey(),
                 'status_id' => $scheduledStatus->getKey(),
                 'channel' => 'EMAIL',
@@ -153,6 +154,8 @@ class RegisterInvitee
                 'scheduled_at' => $scheduledAt,
                 'attempt_count' => 0,
             ]);
+
+            SendThankYouEmail::dispatch($notification->getKey())->delay($scheduledAt);
 
             return $registration->fresh();
         });
