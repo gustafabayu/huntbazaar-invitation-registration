@@ -9,6 +9,7 @@ use App\Models\GenderOption;
 use App\Models\Invitation;
 use App\Models\InvitationStatus;
 use App\Models\Notification;
+use App\Models\Registration;
 use App\Models\Role;
 use App\Models\User;
 use App\Models\UserStatus;
@@ -206,6 +207,74 @@ class ThankYouEmailQueueTest extends TestCase
         $this->assertSame('SENT', $notification->status->code);
         $this->assertSame(1, $notification->attempt_count);
         $this->assertCount(1, $this->arrayTransport()->messages());
+    }
+
+    public function test_worker_retries_with_bounded_backoff_then_marks_failed_without_cancelling_registration(): void
+    {
+        $this->register();
+
+        $notification = Notification::sole();
+        $arrayTransport = $this->arrayTransport();
+        $canary = 'smtp-secret-canary invitee@example.com Invitee Name';
+
+        DB::table('jobs')->update(['available_at' => now()->timestamp]);
+        Mail::mailer()->setSymfonyTransport(new FailingThankYouTransport);
+
+        foreach ([60, 300, 900] as $index => $backoff) {
+            $this->workOnce();
+
+            $jobRecord = DB::table('jobs')->first();
+            $this->assertNotNull($jobRecord);
+            $this->assertSame($index + 1, (int) $jobRecord->attempts);
+            $this->assertLessThanOrEqual(
+                2,
+                abs((int) $jobRecord->available_at - now()->timestamp - $backoff),
+            );
+
+            $notification->refresh();
+            $this->assertSame('RETRYING', $notification->status->code);
+            $this->assertSame($index + 1, $notification->attempt_count);
+            $this->assertSame('MAIL_TRANSPORT_ERROR', $notification->last_error_code);
+            $this->assertNull($notification->sent_at);
+            $this->assertNull($notification->provider_message_id);
+            $this->assertDatabaseCount('failed_jobs', 0);
+
+            // Email failure must never cancel the registration.
+            $this->assertSame(1, Registration::count());
+            $this->assertSame('REGISTERED', Invitation::sole()->status->code);
+            $this->assertNotNull(Invitation::sole()->registered_at);
+
+            DB::table('jobs')->update(['available_at' => now()->timestamp]);
+        }
+
+        $this->workOnce();
+
+        $this->assertDatabaseCount('jobs', 0);
+        $this->assertDatabaseCount('failed_jobs', 1);
+        $this->assertCount(0, $arrayTransport->messages());
+
+        $notification->refresh();
+        $this->assertSame('FAILED', $notification->status->code);
+        $this->assertSame(4, $notification->attempt_count);
+        $this->assertSame('MAIL_TRANSPORT_ERROR', $notification->last_error_code);
+        $this->assertNull($notification->sent_at);
+        $this->assertNull($notification->provider_message_id);
+        $this->assertStringNotContainsString($canary, (string) $notification->last_error_code);
+        $this->assertSame(1, Notification::count());
+
+        // Registration is intact: delivery failure is isolated and observable,
+        // but does not cancel or alter the registration. REQ-MAIL-004.
+        $this->assertSame(1, Registration::count());
+        $this->assertSame('REGISTERED', Invitation::sole()->status->code);
+        $this->assertNotNull(Invitation::sole()->registered_at);
+
+        $failedJob = DB::table('failed_jobs')->first();
+        $this->assertStringContainsString('Thank-you delivery failed: MAIL_TRANSPORT_ERROR', $failedJob->exception);
+        $this->assertStringNotContainsString($canary, $failedJob->exception);
+        $this->assertStringNotContainsString('invitee@example.com', $failedJob->exception);
+        $this->assertStringNotContainsString('Invitee Name', $failedJob->exception);
+        $this->assertStringNotContainsString('invitee@example.com', $failedJob->payload);
+        $this->assertStringNotContainsString('Invitee Name', $failedJob->payload);
     }
 
     private function register(): array
