@@ -20,6 +20,7 @@ use Database\Seeders\InvitationStatusSeeder;
 use Database\Seeders\NotificationStatusSeeder;
 use Database\Seeders\RoleSeeder;
 use Database\Seeders\UserStatusSeeder;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Mail\Transport\ArrayTransport;
 use Illuminate\Support\Carbon;
@@ -277,6 +278,130 @@ class ThankYouEmailQueueTest extends TestCase
         $this->assertStringNotContainsString('Invitee Name', $failedJob->payload);
     }
 
+    public function test_recipient_always_comes_from_invitation_record_not_request_input(): void
+    {
+        $invitation = $this->createInvitation();
+        $this->issueToken($invitation);
+        $gender = GenderOption::where('code', 'MALE')->firstOrFail();
+        $designer = $this->createDesigner();
+
+        app(RegisterInvitee::class)->handle($invitation, [
+            'full_name' => 'Invitee Name',
+            'birth_date' => '1990-01-01',
+            'gender_option_id' => $gender->id,
+            'designers' => [$designer->id],
+            // An extra request field must never become the recipient.
+            'email' => 'attacker@example.com',
+        ]);
+
+        $notification = Notification::sole();
+
+        // Recipient is the stored invitation email, never the request input.
+        $this->assertSame('invitee@example.com', $notification->recipient_email_snapshot);
+
+        $payload = (string) DB::table('jobs')->first()->payload;
+        $this->assertStringNotContainsString('attacker@example.com', $payload);
+    }
+
+    public function test_worker_outage_job_is_processed_after_recovery_after_due_time(): void
+    {
+        $registeredAt = Carbon::parse('2026-12-16T10:00:00+07:00');
+
+        $this->register();
+
+        $notification = Notification::sole();
+        $this->assertSame(
+            $registeredAt->getTimestamp() + 3600,
+            $notification->scheduled_at->getTimestamp(),
+        );
+
+        // Worker is down: jump well past the due time without processing anything.
+        Carbon::setTestNow(Carbon::parse('2026-12-16T12:30:00+07:00'));
+
+        // The schedule is fixed; the job is still queued, not lost or failed.
+        $this->assertDatabaseCount('jobs', 1);
+        $this->assertDatabaseCount('failed_jobs', 0);
+        $this->assertSame('SCHEDULED', Notification::sole()->status->code);
+        $this->assertCount(0, $this->arrayTransport()->messages());
+
+        // Worker recovers and processes the overdue job.
+        $recovery = Carbon::now();
+        $this->workOnce();
+
+        $this->assertDatabaseCount('jobs', 0);
+        $this->assertDatabaseCount('failed_jobs', 0);
+
+        $notification->refresh();
+        $this->assertSame('SENT', $notification->status->code);
+        $this->assertSame($recovery->getTimestamp(), $notification->sent_at->getTimestamp());
+
+        // Actual delivery (worker recovery) is later than the scheduled due time:
+        // the queue guarantees the due time, not exact 3600s inbox arrival.
+        $this->assertGreaterThan(
+            $notification->scheduled_at->getTimestamp(),
+            $notification->sent_at->getTimestamp(),
+        );
+        $this->assertCount(1, $this->arrayTransport()->messages());
+    }
+
+    public function test_unique_deduplication_key_blocks_second_logical_notification(): void
+    {
+        $this->register();
+        $notification = Notification::sole();
+
+        $this->expectException(UniqueConstraintViolationException::class);
+
+        DB::table('notifications')->insert([
+            'registration_id' => $notification->registration_id,
+            'status_id' => $notification->status_id,
+            'channel' => 'EMAIL',
+            'template_key' => 'thank-you',
+            'recipient_email_snapshot' => $notification->recipient_email_snapshot,
+            'deduplication_key' => $notification->deduplication_key,
+            'scheduled_at' => $notification->scheduled_at,
+            'attempt_count' => 0,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+    }
+
+    public function test_retry_does_not_create_new_logical_notification_and_success_records_provider_message_id(): void
+    {
+        $this->register();
+
+        $notification = Notification::sole();
+        DB::table('jobs')->update(['available_at' => now()->timestamp]);
+
+        $inner = $this->arrayTransport();
+        Mail::mailer()->setSymfonyTransport(new FlakyThankYouTransport($inner));
+
+        // First attempt fails → retryable, still exactly one logical notification.
+        $this->workOnce();
+
+        $notification->refresh();
+        $this->assertSame('RETRYING', $notification->status->code);
+        $this->assertSame(1, $notification->attempt_count);
+        $this->assertSame(1, Notification::count());
+        $this->assertDatabaseCount('jobs', 1);
+        $this->assertDatabaseCount('failed_jobs', 0);
+        $this->assertCount(0, $inner->messages());
+
+        // Second attempt succeeds (provider recovers).
+        DB::table('jobs')->update(['available_at' => now()->timestamp]);
+        $this->workOnce();
+
+        $notification->refresh();
+        $this->assertSame('SENT', $notification->status->code);
+        $this->assertSame(2, $notification->attempt_count);
+        $this->assertSame(1, Notification::count());
+        $this->assertNotNull($notification->provider_message_id);
+        $this->assertNull($notification->last_error_code);
+        $this->assertNotNull($notification->sent_at);
+        $this->assertDatabaseCount('jobs', 0);
+        $this->assertDatabaseCount('failed_jobs', 0);
+        $this->assertCount(1, $inner->messages());
+    }
+
     private function register(): array
     {
         $invitation = $this->createInvitation();
@@ -364,5 +489,28 @@ class FailingThankYouTransport implements TransportInterface
     public function __toString(): string
     {
         return 'failing';
+    }
+}
+
+class FlakyThankYouTransport implements TransportInterface
+{
+    private bool $failed = false;
+
+    public function __construct(private readonly ArrayTransport $inner) {}
+
+    public function send(RawMessage $message, ?Envelope $envelope = null): ?SentMessage
+    {
+        if (! $this->failed) {
+            $this->failed = true;
+
+            throw new TransportException('transient provider outage');
+        }
+
+        return $this->inner->send($message, $envelope);
+    }
+
+    public function __toString(): string
+    {
+        return 'flaky';
     }
 }
