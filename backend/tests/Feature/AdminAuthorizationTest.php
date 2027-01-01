@@ -6,6 +6,7 @@ use App\Models\Role;
 use App\Models\User;
 use App\Models\UserStatus;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
 
 class AdminAuthorizationTest extends TestCase
@@ -82,6 +83,53 @@ class AdminAuthorizationTest extends TestCase
     public function test_session_cookie_secure_defaults_to_false_in_testing(): void
     {
         $this->assertFalse(config('session.secure'));
+    }
+
+    public function test_every_admin_route_requires_admin_middleware_except_login_and_logout(): void
+    {
+        $unprotectedNames = ['admin.login', 'admin.login.submit', 'admin.logout'];
+        $checked = 0;
+
+        foreach (Route::getRoutes() as $route) {
+            $name = (string) $route->getName();
+
+            if (! str_starts_with($name, 'admin.') || in_array($name, $unprotectedNames, true)) {
+                continue;
+            }
+
+            $checked++;
+            $this->assertContains(
+                'admin',
+                $route->gatherMiddleware(),
+                "Route {$name} must require the admin middleware.",
+            );
+        }
+
+        $this->assertGreaterThanOrEqual(4, $checked);
+    }
+
+    public function test_every_invitation_token_route_requires_token_middleware_and_rate_limit(): void
+    {
+        $checked = 0;
+
+        foreach (Route::getRoutes() as $route) {
+            $name = (string) $route->getName();
+
+            if (! str_starts_with($name, 'invitation.')) {
+                continue;
+            }
+
+            $checked++;
+            $middleware = $route->gatherMiddleware();
+
+            $this->assertContains('invitation.token', $middleware, "Route {$name} must resolve the invitation token.");
+            $this->assertTrue(
+                collect($middleware)->contains(fn (string $m): bool => str_starts_with($m, 'throttle:')),
+                "Route {$name} must be rate limited.",
+            );
+        }
+
+        $this->assertGreaterThanOrEqual(2, $checked);
     }
 
     private function createUser(string $roleCode, string $statusCode): User
