@@ -9,6 +9,7 @@ use App\Models\Invitation;
 use App\Models\InvitationEmailDelivery;
 use App\Models\InvitationStatus;
 use App\Models\InvitationToken;
+use App\Services\AuditLogger;
 use App\Services\InvitationStatusService;
 use App\Services\InvitationTokenService;
 use Carbon\CarbonInterface;
@@ -52,9 +53,9 @@ class SendInvitationEmail implements ShouldBeEncrypted, ShouldQueue, ShouldQueue
         return [60, 300, 900];
     }
 
-    public function handle(InvitationStatusService $statuses): void
+    public function handle(InvitationStatusService $statuses, AuditLogger $audit): void
     {
-        $delivery = DB::transaction(function (): ?InvitationEmailDelivery {
+        $delivery = DB::transaction(function () use ($audit): ?InvitationEmailDelivery {
             $delivery = InvitationEmailDelivery::query()
                 ->lockForUpdate()
                 ->find($this->deliveryId);
@@ -75,6 +76,16 @@ class SendInvitationEmail implements ShouldBeEncrypted, ShouldQueue, ShouldQueue
                 $delivery->last_attempt_at = $now;
                 $delivery->last_error_code = 'INVITATION_UNAVAILABLE';
                 $delivery->save();
+
+                $audit->record(
+                    null,
+                    'invitation.delivery',
+                    'invitation',
+                    $delivery->invitation_id,
+                    'FAILURE',
+                    reason: 'INVITATION_UNAVAILABLE',
+                    metadata: ['delivery_id' => $delivery->getKey()],
+                );
 
                 return null;
             }
@@ -98,7 +109,7 @@ class SendInvitationEmail implements ShouldBeEncrypted, ShouldQueue, ShouldQueue
 
             $providerMessageId = $sent?->getMessageId();
 
-            DB::transaction(function () use ($providerMessageId): void {
+            DB::transaction(function () use ($providerMessageId, $audit): void {
                 $delivery = InvitationEmailDelivery::query()
                     ->lockForUpdate()
                     ->find($this->deliveryId);
@@ -112,6 +123,15 @@ class SendInvitationEmail implements ShouldBeEncrypted, ShouldQueue, ShouldQueue
                 $delivery->sent_at = now();
                 $delivery->last_error_code = null;
                 $delivery->save();
+
+                $audit->record(
+                    null,
+                    'invitation.delivery',
+                    'invitation',
+                    $delivery->invitation_id,
+                    'SUCCESS',
+                    metadata: ['delivery_id' => $delivery->getKey()],
+                );
             });
         } catch (Throwable $e) {
             $errorCode = $this->safeErrorCode($e);
@@ -161,6 +181,16 @@ class SendInvitationEmail implements ShouldBeEncrypted, ShouldQueue, ShouldQueue
                 ? 'DELIVERY_TIMEOUT'
                 : 'DELIVERY_FAILED';
             $delivery->save();
+
+            app(AuditLogger::class)->record(
+                null,
+                'invitation.delivery',
+                'invitation',
+                $delivery->invitation_id,
+                'FAILURE',
+                reason: $delivery->last_error_code,
+                metadata: ['delivery_id' => $delivery->getKey()],
+            );
         });
     }
 

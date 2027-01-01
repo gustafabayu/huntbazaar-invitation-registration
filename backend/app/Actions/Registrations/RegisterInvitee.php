@@ -12,6 +12,7 @@ use App\Models\InvitationStatus;
 use App\Models\Notification;
 use App\Models\NotificationStatus;
 use App\Models\Registration;
+use App\Services\AuditLogger;
 use App\Services\InvitationTokenService;
 use App\Services\RegistrationCodeGenerator;
 use App\Support\RegistrationDeadline;
@@ -26,6 +27,7 @@ class RegisterInvitee
     public function __construct(
         private readonly InvitationTokenService $tokens,
         private readonly RegistrationCodeGenerator $codes,
+        private readonly AuditLogger $audit,
     ) {}
 
     /**
@@ -156,6 +158,15 @@ class RegisterInvitee
             ]);
 
             SendThankYouEmail::dispatch($notification->getKey())->delay($scheduledAt);
+
+            $this->audit->record(
+                null,
+                'registration.create',
+                'registration',
+                $registration->getKey(),
+                'SUCCESS',
+                metadata: ['invitation_id' => $invitation->getKey()],
+            );
 
             return $registration->fresh();
         });

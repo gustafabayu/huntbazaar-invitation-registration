@@ -9,6 +9,7 @@ use App\Models\Invitation;
 use App\Models\InvitationEmailDelivery;
 use App\Models\InvitationStatus;
 use App\Models\User;
+use App\Services\AuditLogger;
 use App\Services\InvitationTokenService;
 use App\Support\IssuedInvitationToken;
 use App\Support\RegistrationDeadline;
@@ -18,7 +19,10 @@ use RuntimeException;
 
 class CreateInvitation
 {
-    public function __construct(private readonly InvitationTokenService $tokens) {}
+    public function __construct(
+        private readonly InvitationTokenService $tokens,
+        private readonly AuditLogger $audit,
+    ) {}
 
     public function handle(string $email, User $inviter): IssuedInvitationToken
     {
@@ -65,6 +69,15 @@ class CreateInvitation
                 ]);
 
                 SendInvitationEmail::dispatch($delivery->getKey(), $issued->rawToken);
+
+                $this->audit->record(
+                    $inviter,
+                    'invitation.create',
+                    'invitation',
+                    $invitation->getKey(),
+                    'SUCCESS',
+                    metadata: ['delivery_id' => $delivery->getKey()],
+                );
 
                 return $issued;
             });

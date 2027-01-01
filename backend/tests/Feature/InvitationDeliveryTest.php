@@ -9,6 +9,7 @@ use App\Models\InvitationEmailDelivery;
 use App\Models\Role;
 use App\Models\User;
 use App\Models\UserStatus;
+use App\Services\AuditLogger;
 use App\Services\InvitationStatusService;
 use App\Services\InvitationTokenService;
 use App\Support\InvitationLink;
@@ -149,7 +150,7 @@ class InvitationDeliveryTest extends TestCase
 
         $job = $this->job($issued, $delivery);
         try {
-            $job->handle(app(InvitationStatusService::class));
+            $job->handle(app(InvitationStatusService::class), app(AuditLogger::class));
             $this->fail('Expected delivery exception.');
         } catch (RuntimeException $e) {
             $this->assertSame('Invitation delivery failed: MAIL_TRANSPORT_ERROR', $e->getMessage());
@@ -193,7 +194,7 @@ class InvitationDeliveryTest extends TestCase
 
         $job = $this->job($issued, $delivery);
         try {
-            $job->handle(app(InvitationStatusService::class));
+            $job->handle(app(InvitationStatusService::class), app(AuditLogger::class));
             $this->fail('Expected delivery exception.');
         } catch (RuntimeException) {
             // Expected; the worker invokes failed() after the final attempt.
@@ -243,7 +244,7 @@ class InvitationDeliveryTest extends TestCase
         [, $delivery] = $this->createInvitation();
 
         $job = new SendInvitationEmail($delivery->getKey(), str_repeat('A', 43));
-        $job->handle(app(InvitationStatusService::class));
+        $job->handle(app(InvitationStatusService::class), app(AuditLogger::class));
 
         $this->assertCount(0, $this->arrayTransport()->messages());
         $delivery->refresh();
@@ -270,7 +271,7 @@ class InvitationDeliveryTest extends TestCase
 
     private function runJob(IssuedInvitationToken $issued, InvitationEmailDelivery $delivery): void
     {
-        $this->job($issued, $delivery)->handle(app(InvitationStatusService::class));
+        $this->job($issued, $delivery)->handle(app(InvitationStatusService::class), app(AuditLogger::class));
     }
 
     private function arrayTransport(): ArrayTransport

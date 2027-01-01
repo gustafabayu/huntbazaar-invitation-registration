@@ -124,5 +124,37 @@
             <li><strong>Revoked:</strong> {{ $formatTime($invitation->revoked_at) }}</li>
         @endif
     </ul>
+
+    <h2>Audit events</h2>
+
+    @if ($auditLogs->isEmpty())
+        <p>No audit events recorded yet.</p>
+    @else
+        <table>
+            <caption>Audit events for this invitation</caption>
+            <thead>
+                <tr>
+                    <th scope="col">Time</th>
+                    <th scope="col">Action</th>
+                    <th scope="col">Outcome</th>
+                    <th scope="col">Actor</th>
+                    <th scope="col">Reason</th>
+                    <th scope="col">Correlation ID</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach ($auditLogs as $log)
+                    <tr>
+                        <td>{{ $formatTime($log->created_at) }}</td>
+                        <td>{{ $log->action }}</td>
+                        <td>{{ $log->outcome }}</td>
+                        <td>{{ $log->actor?->name ?? 'System' }}</td>
+                        <td>{{ $log->reason ?? 'None' }}</td>
+                        <td>{{ $log->correlation_id }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    @endif
 </body>
 </html>
