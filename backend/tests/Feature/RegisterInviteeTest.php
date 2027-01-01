@@ -363,6 +363,31 @@ class RegisterInviteeTest extends TestCase
         $this->assertSame(0, Registration::count());
     }
 
+    public function test_duplicate_designer_ids_are_deduplicated(): void
+    {
+        $invitation = $this->createInvitation('SENT');
+        $this->issueToken($invitation, '2026-12-20T10:00:00+07:00');
+
+        $gender = GenderOption::where('code', 'MALE')->firstOrFail();
+        $designer = Designer::create([
+            'name' => 'Active Designer',
+            'normalized_name' => 'active-designer',
+            'slug' => 'active-designer',
+            'source_url' => 'https://www.huntstreet.com/designer',
+            'source_synced_at' => '2026-12-20T22:36:15+07:00',
+            'is_active' => true,
+        ]);
+
+        $registration = app(RegisterInvitee::class)->handle($invitation, [
+            'full_name' => 'Duplicate Designer',
+            'birth_date' => '1990-01-01',
+            'gender_option_id' => $gender->id,
+            'designers' => [$designer->id, $designer->id],
+        ]);
+
+        $this->assertSame(1, $registration->designers()->count());
+    }
+
     private function createInvitation(string $statusCode, string $email = 'invitee@example.com'): Invitation
     {
         $status = InvitationStatus::where('code', $statusCode)->firstOrFail();
