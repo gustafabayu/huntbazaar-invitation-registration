@@ -404,6 +404,29 @@ class InvitationTokenResolutionTest extends TestCase
         Log::shouldNotHaveReceived('debug');
     }
 
+    public function test_unavailable_and_closed_responses_do_not_echo_token_or_hash_or_redirect(): void
+    {
+        $unknown = str_repeat('A', 43);
+
+        $unavailable = $this->get(route('test.invitation.resolve', ['token' => $unknown]));
+
+        $unavailable->assertNotFound()
+            ->assertDontSee($unknown)
+            ->assertHeaderMissing('Location');
+        $this->assertSecureHeaders($unavailable);
+
+        [, $expiredIssued] = $this->createInvitation('SENT', tokenExpiresAt: '2026-12-16T09:59:59+07:00');
+        $hash = InvitationTokenService::hash($expiredIssued->rawToken);
+
+        $closed = $this->get(route('test.invitation.resolve', ['token' => $expiredIssued->rawToken]));
+
+        $closed->assertStatus(410)
+            ->assertDontSee($expiredIssued->rawToken)
+            ->assertDontSee($hash)
+            ->assertHeaderMissing('Location');
+        $this->assertSecureHeaders($closed);
+    }
+
     private function assertSecureHeaders(TestResponse $response): void
     {
         $response->assertHeader('Referrer-Policy', 'no-referrer');

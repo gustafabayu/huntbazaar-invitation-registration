@@ -616,6 +616,46 @@ class InvitationPageTest extends TestCase
         $this->assertSame(1, Invitation::count());
     }
 
+    public function test_registration_authority_is_token_bound_and_ignores_request_supplied_identity_fields(): void
+    {
+        [$invitationA, $issuedA] = $this->createInvitation('SENT', email: 'a@example.com');
+        [$invitationB] = $this->createInvitation('SENT', email: 'b@example.com');
+
+        $gender = GenderOption::where('code', 'MALE')->firstOrFail();
+        $designer = Designer::create([
+            'name' => 'Active Designer',
+            'normalized_name' => 'active-designer',
+            'slug' => 'active-designer',
+            'source_url' => 'https://www.huntstreet.com/designer',
+            'source_synced_at' => '2026-12-20T22:36:15+07:00',
+            'is_active' => true,
+        ]);
+
+        $response = $this->post(route('invitation.store', ['token' => $issuedA->rawToken]), [
+            'full_name' => 'Invitee A',
+            'birth_date' => '1990-01-01',
+            'gender_option_id' => $gender->id,
+            'designers' => [$designer->id],
+            'email' => 'attacker@example.com',
+            'invitation_id' => $invitationB->id,
+            'status_id' => $invitationB->status_id,
+            'registration_code' => 'HBZ-26-HACKED',
+        ]);
+
+        $response->assertRedirect(route('invitation.show', ['token' => $issuedA->rawToken]));
+
+        $registration = Registration::sole();
+        $this->assertSame($invitationA->id, $registration->invitation_id);
+        $this->assertNotSame('HBZ-26-HACKED', $registration->registration_code);
+        $this->assertSame('a@example.com', Notification::sole()->recipient_email_snapshot);
+
+        $this->assertSame('REGISTERED', $invitationA->fresh()->status->code);
+        $this->assertSame('SENT', $invitationB->fresh()->status->code);
+        $this->assertNull($invitationB->fresh()->registration);
+
+        $this->assertDatabaseMissing('notifications', ['recipient_email_snapshot' => 'attacker@example.com']);
+    }
+
     private function assertSecureHeaders(TestResponse $response): void
     {
         $response->assertHeader('Referrer-Policy', 'no-referrer');
