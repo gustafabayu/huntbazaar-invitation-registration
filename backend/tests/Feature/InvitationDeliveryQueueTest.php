@@ -16,6 +16,7 @@ use Database\Seeders\UserStatusSeeder;
 use Illuminate\Mail\Transport\ArrayTransport;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use RuntimeException;
 use Symfony\Component\Mailer\Envelope;
@@ -144,6 +145,7 @@ class InvitationDeliveryQueueTest extends TestCase
         $arrayTransport = $this->arrayTransport();
         $canary = 'smtp-secret-canary '.$issued->rawToken.' Invitee@Example.com';
         Mail::mailer()->setSymfonyTransport(new FailingQueueInvitationTransport($canary));
+        Log::spy();
 
         foreach ([60, 300, 900] as $index => $backoff) {
             $this->workOnce();
@@ -197,6 +199,21 @@ class InvitationDeliveryQueueTest extends TestCase
         $this->assertStringNotContainsString('Invitee@Example.com', $failedJob->exception);
         $this->assertStringNotContainsString($issued->rawToken, $failedJob->payload);
         $this->assertStringNotContainsString('Invitee@Example.com', $failedJob->payload);
+
+        Log::shouldHaveReceived('error')
+            ->atLeast()->once()
+            ->withArgs(function (string $message, array $context) use ($canary, $delivery, $invitation, $issued): bool {
+                $encoded = json_encode($context, JSON_THROW_ON_ERROR);
+
+                return $message === 'Invitation delivery job failed'
+                    && $context['job'] === SendInvitationEmail::class
+                    && $context['delivery_id'] === $delivery->getKey()
+                    && $context['invitation_id'] === $invitation->getKey()
+                    && $context['error_code'] === 'MAIL_TRANSPORT_ERROR'
+                    && ! str_contains($encoded, $canary)
+                    && ! str_contains($encoded, $issued->rawToken)
+                    && ! str_contains($encoded, 'Invitee@Example.com');
+            });
     }
 
     private function workOnce(): void

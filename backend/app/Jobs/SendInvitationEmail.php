@@ -22,6 +22,7 @@ use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Queue\TimeoutExceededException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use RuntimeException;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
@@ -167,13 +168,13 @@ class SendInvitationEmail implements ShouldBeEncrypted, ShouldQueue, ShouldQueue
 
     public function failed(Throwable $e): void
     {
-        DB::transaction(function () use ($e): void {
+        $context = DB::transaction(function () use ($e): ?array {
             $delivery = InvitationEmailDelivery::query()
                 ->lockForUpdate()
                 ->find($this->deliveryId);
 
             if ($delivery === null || $this->statusCode($delivery) === 'SENT') {
-                return;
+                return null;
             }
 
             $delivery->status_id = $this->statusId('FAILED');
@@ -191,7 +192,18 @@ class SendInvitationEmail implements ShouldBeEncrypted, ShouldQueue, ShouldQueue
                 reason: $delivery->last_error_code,
                 metadata: ['delivery_id' => $delivery->getKey()],
             );
+
+            return [
+                'job' => self::class,
+                'delivery_id' => $delivery->getKey(),
+                'invitation_id' => $delivery->invitation_id,
+                'error_code' => $delivery->last_error_code,
+            ];
         });
+
+        if ($context !== null) {
+            Log::error('Invitation delivery job failed', $context);
+        }
     }
 
     private function tokenIsSendable(InvitationToken $token, Invitation $invitation, CarbonInterface $now): bool

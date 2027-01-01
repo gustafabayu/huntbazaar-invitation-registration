@@ -26,6 +26,7 @@ use Illuminate\Mail\Transport\ArrayTransport;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use RuntimeException;
 use Symfony\Component\Mailer\Envelope;
@@ -214,6 +215,8 @@ class ThankYouEmailQueueTest extends TestCase
     {
         $this->register();
 
+        Log::spy();
+
         $notification = Notification::sole();
         $arrayTransport = $this->arrayTransport();
         $canary = 'smtp-secret-canary invitee@example.com Invitee Name';
@@ -276,6 +279,21 @@ class ThankYouEmailQueueTest extends TestCase
         $this->assertStringNotContainsString('Invitee Name', $failedJob->exception);
         $this->assertStringNotContainsString('invitee@example.com', $failedJob->payload);
         $this->assertStringNotContainsString('Invitee Name', $failedJob->payload);
+
+        Log::shouldHaveReceived('error')
+            ->atLeast()->once()
+            ->withArgs(function (string $message, array $context) use ($canary, $notification): bool {
+                $encoded = json_encode($context, JSON_THROW_ON_ERROR);
+
+                return $message === 'Thank-you delivery job failed'
+                    && $context['job'] === SendThankYouEmail::class
+                    && $context['notification_id'] === $notification->getKey()
+                    && $context['registration_id'] === $notification->registration_id
+                    && $context['error_code'] === 'MAIL_TRANSPORT_ERROR'
+                    && ! str_contains($encoded, $canary)
+                    && ! str_contains($encoded, 'invitee@example.com')
+                    && ! str_contains($encoded, 'Invitee Name');
+            });
     }
 
     public function test_recipient_always_comes_from_invitation_record_not_request_input(): void
