@@ -161,6 +161,24 @@ class AdminInvitationDeliveryHistoryTest extends TestCase
         $response->assertNotFound();
     }
 
+    public function test_adversarial_values_are_output_encoded_on_admin_detail(): void
+    {
+        $admin = $this->createUser('ADMIN', 'ACTIVE', 'admin@example.com');
+        $admin->update(['name' => '<script>alert("admin")</script>']);
+
+        app(CreateInvitation::class)->handle('Invitee@Example.com', $admin);
+        $invitation = Invitation::sole();
+        $invitation->forceFill(['email' => '<img src=x onerror=alert(1)>'])->save();
+
+        $response = $this->actingAs($admin)->get(route('admin.invitations.show', $invitation));
+
+        $response->assertOk()
+            ->assertDontSee('<script>alert("admin")</script>', false)
+            ->assertDontSee('<img src=x onerror=alert(1)>', false)
+            ->assertSee('&lt;script&gt;alert(&quot;admin&quot;)&lt;/script&gt;', false)
+            ->assertSee('&lt;img src=x onerror=alert(1)&gt;', false);
+    }
+
     private function deliveryStatusId(string $code): int
     {
         return (int) EmailDeliveryStatus::where('code', $code)->value('id');

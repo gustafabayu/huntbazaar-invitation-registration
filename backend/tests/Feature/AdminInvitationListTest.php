@@ -171,6 +171,21 @@ class AdminInvitationListTest extends TestCase
         $response->assertStatus(403);
     }
 
+    public function test_sql_injection_style_query_params_do_not_cause_errors_or_drop_tables(): void
+    {
+        $admin = $this->createUser('ADMIN', 'ACTIVE', 'admin@example.com');
+        app(CreateInvitation::class)->handle('Invitee@Example.com', $admin);
+
+        $response = $this->actingAs($admin)->get(route('admin.invitations.index', [
+            'email' => "' OR 1=1 --",
+            'status' => "'; DROP TABLE invitations; --",
+        ]));
+
+        $response->assertOk();
+        $this->assertSame(1, Invitation::count());
+        $this->assertTrue(Schema::hasTable('invitations'));
+    }
+
     private function statusId(string $code): int
     {
         return (int) InvitationStatus::where('code', $code)->value('id');

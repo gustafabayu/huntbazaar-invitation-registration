@@ -574,6 +574,48 @@ class InvitationPageTest extends TestCase
         $this->assertSecureHeaders($response);
     }
 
+    public function test_adversarial_values_are_output_encoded_on_invitation_page(): void
+    {
+        config(['huntbazaar.event.name' => '<script>alert("event")</script>']);
+
+        Designer::create([
+            'name' => '<img src=x onerror=alert(1)>',
+            'normalized_name' => 'xss-designer',
+            'slug' => 'xss-designer',
+            'source_url' => 'https://www.huntstreet.com/designer',
+            'source_synced_at' => '2026-12-20T22:36:15+07:00',
+            'is_active' => true,
+        ]);
+
+        [, $issued] = $this->createInvitation('SENT', email: '"><script>alert(2)</script>@example.com');
+
+        $response = $this->get(route('invitation.show', ['token' => $issued->rawToken]));
+
+        $response->assertOk()
+            ->assertDontSee('<script>alert("event")</script>', false)
+            ->assertDontSee('<img src=x onerror=alert(1)>', false)
+            ->assertDontSee('<script>alert(2)</script>', false)
+            ->assertSee('&lt;script&gt;alert(&quot;event&quot;)&lt;/script&gt;', false)
+            ->assertSee('&lt;img src=x onerror=alert(1)&gt;', false);
+
+        $this->assertSecureHeaders($response);
+    }
+
+    public function test_sql_injection_style_token_is_rejected_without_leaking_invitation(): void
+    {
+        $this->createInvitation('SENT');
+
+        $response = $this->get(route('invitation.show', ['token' => "' OR 1=1 --"]));
+
+        $response->assertNotFound()
+            ->assertSee('Invitation unavailable')
+            ->assertDontSee('invitee@example.com')
+            ->assertDontSee('<form', false);
+
+        $this->assertSecureHeaders($response);
+        $this->assertSame(1, Invitation::count());
+    }
+
     private function assertSecureHeaders(TestResponse $response): void
     {
         $response->assertHeader('Referrer-Policy', 'no-referrer');
@@ -586,13 +628,13 @@ class InvitationPageTest extends TestCase
     /**
      * @return array{0: Invitation, 1: IssuedInvitationToken}
      */
-    private function createInvitation(string $statusCode, ?string $tokenExpiresAt = null): array
+    private function createInvitation(string $statusCode, ?string $tokenExpiresAt = null, string $email = 'invitee@example.com'): array
     {
         $status = InvitationStatus::where('code', $statusCode)->firstOrFail();
 
         $invitation = Invitation::create([
-            'email' => 'invitee@example.com',
-            'email_normalized' => 'invitee@example.com',
+            'email' => $email,
+            'email_normalized' => mb_strtolower($email),
             'status_id' => $status->id,
             'invited_by_user_id' => $this->admin->id,
         ]);
