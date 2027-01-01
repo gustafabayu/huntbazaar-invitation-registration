@@ -12,6 +12,31 @@
 
     <p><a href="{{ route('admin.invitations.index') }}">Invitation list</a></p>
 
+    <section aria-labelledby="invitation-summary-heading">
+        <h2 id="invitation-summary-heading">Invitation summary</h2>
+
+        <dl>
+            <dt>Total invitations</dt>
+            <dd>{{ $metrics['total'] }}</dd>
+            <dt>Pending send</dt>
+            <dd>{{ $metrics['pending_send'] }}</dd>
+            <dt>Sent</dt>
+            <dd>{{ $metrics['sent'] }}</dd>
+            <dt>Opened</dt>
+            <dd>{{ $metrics['opened'] }}</dd>
+            <dt>Registered</dt>
+            <dd>{{ $metrics['registered'] }}</dd>
+            <dt>Expired</dt>
+            <dd>{{ $metrics['expired'] }}</dd>
+            <dt>Revoked</dt>
+            <dd>{{ $metrics['revoked'] }}</dd>
+            <dt>Delivery failures</dt>
+            <dd>{{ $metrics['delivery_failures'] }}</dd>
+        </dl>
+
+        <p>Opened counts any invitation-link access, which may include an email scanner prefetch.</p>
+    </section>
+
     <form method="POST" action="{{ route('admin.logout') }}">
         @csrf
         <button type="submit">Logout</button>
