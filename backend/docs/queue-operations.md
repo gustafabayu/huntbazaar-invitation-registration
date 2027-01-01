@@ -20,7 +20,20 @@ php artisan queue:retry <failed-job-id>
 ```
 
 Investigate the cause before retrying. Do not treat queue dispatch or job acceptance as proof that an email reached its recipient.
-Automated alerting depends on the still-unselected deployment/monitoring platform; this guide does not claim that alerts are configured.
+
+When a delivery job exhausts its retries, the failed hook writes `FAILED` plus a safe `last_error_code` on the delivery/notification row and logs a structured `error` entry with `job`, record id, parent invitation/registration id, and error code. Raw tokens, email addresses, names, and transport messages are never logged.
+
+## Monitor queue health
+
+Run the health snapshot as a one-shot command from cron, a container health check, or the chosen monitoring agent:
+
+```sh
+php artisan huntbazaar:queue-status
+```
+
+It prints pending, delayed, reserved, retrying (attempts > 0), oldest pending job age in seconds, failed-job count, and per-status counts for invitation deliveries and thank-you notifications. It exits `1` when any failed job exists or any delivery/notification row is `FAILED`, otherwise `0`. Treat exit `1` as an operator alert; inspect with `php artisan queue:failed` and the admin invitation detail delivery history.
+
+Automated alert delivery depends on the still-unselected deployment/monitoring platform (OPS-002, TECH-DEC-006); this guide does not claim that paging or alerts are configured.
 
 ## Deployments
 

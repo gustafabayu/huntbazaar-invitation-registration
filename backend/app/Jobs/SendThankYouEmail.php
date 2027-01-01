@@ -15,6 +15,7 @@ use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Queue\TimeoutExceededException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use RuntimeException;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
@@ -140,19 +141,19 @@ class SendThankYouEmail implements ShouldBeEncrypted, ShouldQueue, ShouldQueueAf
 
     public function failed(Throwable $e): void
     {
-        DB::transaction(function (): void {
+        $context = DB::transaction(function () use ($e): ?array {
             $notification = Notification::query()
                 ->lockForUpdate()
                 ->find($this->notificationId);
 
             if ($notification === null) {
-                return;
+                return null;
             }
 
             $status = (string) NotificationStatus::query()->whereKey($notification->status_id)->value('code');
 
             if ($status === 'SENT') {
-                return;
+                return null;
             }
 
             $failedStatus = NotificationStatus::query()->where('code', 'FAILED')->firstOrFail();
@@ -162,7 +163,18 @@ class SendThankYouEmail implements ShouldBeEncrypted, ShouldQueue, ShouldQueueAf
                 ? 'DELIVERY_TIMEOUT'
                 : 'DELIVERY_FAILED';
             $notification->save();
+
+            return [
+                'job' => self::class,
+                'notification_id' => $notification->getKey(),
+                'registration_id' => $notification->registration_id,
+                'error_code' => $notification->last_error_code,
+            ];
         });
+
+        if ($context !== null) {
+            Log::error('Thank-you delivery job failed', $context);
+        }
     }
 
     private function markFailed(Notification $notification, string $errorCode): void

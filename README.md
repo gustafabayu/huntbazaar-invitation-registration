@@ -84,7 +84,10 @@ Delayed thank-you emails use the database queue (`QUEUE_CONNECTION=database`, di
 php artisan queue:work database --queue=default --sleep=3 --tries=4 --backoff=60,300,900 --timeout=60
 php artisan queue:restart
 php artisan queue:failed
+php artisan huntbazaar:queue-status
 ```
+
+`huntbazaar:queue-status` prints backlog, age, failed-job, and delivery/notification outcome counts and exits `1` when operator attention is needed; see `backend/docs/queue-operations.md` for the failed-job log fields and retry steps.
 
 In production, supervise the worker with a process manager and restart it on deploy. No production deployment platform is selected yet, so supervisor configuration is still open (OPS-002).
 
