@@ -43,4 +43,4 @@ After deploying code or changing worker configuration, run:
 php artisan queue:restart
 ```
 
-The production systemd worker template is `deploy/systemd/huntbazaar-queue.service`, together with the scheduler timer; the deployment and validation steps are in `docs/deployment-operations.md`. Run `php artisan huntbazaar:check-production-config` on the host before enabling traffic. Select a production mail provider before GATE-009.
+The production systemd worker template is `deploy/systemd/huntbazaar-queue.service`, together with the scheduler timer; the deployment and validation steps are in `docs/deployment-operations.md`. Run `php artisan huntbazaar:check-production-config` on the host before enabling traffic. The local SMTP delivery/retry verification is recorded in `docs/email-operations.md`; select and verify a production mail provider/sender before production GATE-009.

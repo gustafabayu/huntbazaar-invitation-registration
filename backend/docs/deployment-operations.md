@@ -36,7 +36,7 @@ Run `php artisan huntbazaar:check-production-config` on the host before enabling
 | `HUNTBAZAAR_TECHNICAL_TEST_RECEIVED_AT` or `HUNTBAZAAR_REGISTRATION_DEADLINE_AT` | Approved receipt timestamp or explicit approved deadline; deadline must be in the future unless `--allow-closed` | Yes |
 | `MAIL_MAILER` | Real transport (`smtp`, `resend`, `postmark`, `mailgun`, or `ses`); not `log`/`array`/`null` | Yes |
 | `MAIL_FROM_ADDRESS` / `MAIL_FROM_NAME` | Approved sender identity | Yes |
-| Mail credentials | From secret manager (per selected provider) | Presence not verified by command; provider selection remains DEC-005/GATE-009 |
+| Mail credentials | From secret manager (per selected provider) | Presence not verified by command; provider selection remains DEC-005/GATE-009 (local SMTP verification in `email-operations.md`) |
 | `DB_CONNECTION` | `pgsql` | Yes |
 | `DB_USERNAME` / `DB_PASSWORD` | Dedicated non-`postgres`/non-`root` role, password from secret manager; live role must not have `rolsuper`, `rolcreatedb`, or `rolcreaterole` | Yes |
 | `DB_HOST` / `DB_PORT` / `DB_DATABASE` / `DB_SSLMODE` | Approved database endpoint; use `require`/`verify-full` where PostgreSQL is not local | Connection reachability checked; endpoint values operator-selected |
@@ -192,7 +192,7 @@ Record every significant incident with: incident ID and severity; start/end time
 ## Open items after OPS-002/OPS-004
 
 - Production host provisioning, DNS, TLS issuance/renewal, and secret-manager wiring are operator tasks on the chosen VM.
-- Production mail provider and sender identity remain open (DEC-005; GATE-009); the config check only rejects dev mailers and invalid sender values.
+- Production mail provider and sender identity remain open (DEC-005; GATE-009); the config check only rejects dev mailers and invalid sender values. The local SMTP delivery path was verified on 2027-01-02 with a local capture sink and `no-reply@huntbazaar.test` (`email-operations.md`); select and verify the production provider/sender, credentials, and DNS/deliverability before release.
 - Alert routing/paging is not configured by these templates; the monitoring checklist maps signals to operator alerts.
 - Off-host encrypted backup copy and monthly restore drill remain operator responsibilities.
 - Production capacity validation remains blocked on PRD 12.3 inputs (DEC-023).
