@@ -1,0 +1,10 @@
+[Unit]
+Description=Run HUNTBAZAAR PostgreSQL backup daily
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+Persistent=true
+Unit=huntbazaar-backup.service
+
+[Install]
+WantedBy=timers.target

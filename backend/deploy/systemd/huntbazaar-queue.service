@@ -1,0 +1,18 @@
+[Unit]
+Description=HUNTBAZAAR database queue worker
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/huntbazaar/backend
+ExecStart=/usr/bin/php8.5 /var/www/huntbazaar/backend/artisan queue:work database --queue=default --sleep=3 --tries=4 --backoff=60,300,900 --timeout=60 --max-time=3600
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

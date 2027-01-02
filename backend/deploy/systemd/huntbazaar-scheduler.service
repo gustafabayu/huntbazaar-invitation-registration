@@ -1,0 +1,13 @@
+[Unit]
+Description=HUNTBAZAAR Laravel scheduler run
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/huntbazaar/backend
+ExecStart=/usr/bin/php8.5 /var/www/huntbazaar/backend/artisan schedule:run --no-interaction
+NoNewPrivileges=true
+PrivateTmp=true
