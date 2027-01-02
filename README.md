@@ -91,6 +91,10 @@ php artisan huntbazaar:queue-status
 
 In production, supervise the worker with a process manager and restart it on deploy. No production deployment platform is selected yet, so supervisor configuration is still open (OPS-002).
 
+## Load and Burst Tests
+
+`backend/scripts/load-test.php` is a parameterized local/test harness for the PRD 12.1 p95 targets (invitation page GET, admin list GET, registration POST) and burst invariants (distinct invitations and same-invitation race). It takes explicit technical parameters, refuses production and non-PostgreSQL connections, uses a disposable test database, and removes its tagged fixtures on exit. Set `DB_SEARCH_PATH` to isolate a local run in a separate PostgreSQL schema. See `backend/docs/load-testing.md` for usage, safety notes, and the local baseline; production capacity validation remains blocked on PRD 12.3 capacity inputs (OPS-005).
+
 ## Tests and Static Checks
 
 ```powershell
