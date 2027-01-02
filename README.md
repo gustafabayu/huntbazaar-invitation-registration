@@ -89,7 +89,7 @@ php artisan huntbazaar:queue-status
 
 `huntbazaar:queue-status` prints backlog, age, failed-job, and delivery/notification outcome counts and exits `1` when operator attention is needed; see `backend/docs/queue-operations.md` for the failed-job log fields and retry steps.
 
-In production, supervise the worker with a process manager and restart it on deploy. No production deployment platform is selected yet, so supervisor configuration is still open (OPS-002).
+In production, run the supervised worker and scheduler timer from `backend/deploy/systemd/` and restart workers on deploy (`php artisan queue:restart`). See `backend/docs/deployment-operations.md` for the single-VM deployment procedure and `php artisan huntbazaar:check-production-config`.
 
 ## Load and Burst Tests
 
@@ -109,23 +109,38 @@ CI (`.github/workflows/ci.yml`) runs on every push to `main` and on pull request
 
 ## Designer Catalogue Import
 
-Not implemented. The HuntStreet designer snapshot and importer/seeder are pending DATA-009 after the approved source is supplied (DEC-015).
+The approved HuntStreet snapshot lives at `backend/database/data/huntstreet-designers.json` and is imported by `DesignerCatalogSeeder` / `DesignerCatalogImporter` (stable identity by designer slug; re-import is idempotent).
+
+```powershell
+php artisan db:seed --class=DesignerCatalogSeeder --force
+```
 
 ## Initial Admin Creation
 
-Not implemented. A secure bootstrap command is pending INV-001 after the admin schema and auth decisions are approved (TECH-DEC-002).
+Create the bootstrap admin with `huntbazaar:bootstrap-admin` (password prompted when omitted; no public signup exists):
+
+```powershell
+php artisan huntbazaar:bootstrap-admin --name="Admin Name" --email="admin@example.com"
+```
 
 ## Production Deployment and Rollback
 
-No deployment platform, HTTPS termination, monitoring, or backup/restore procedure has been selected (TECH-DEC-006, OPS-004). Until those are approved, treat production deployment as unsupported. The intended shape is: build assets, run migrations, restart queue workers, and keep a tested database restore path.
+Deployment target is a single Linux VM (nginx + PHP-FPM + systemd + PostgreSQL 18; TECH-DEC-006). Templates live in `backend/deploy/` (`nginx/huntbazaar.conf`, `systemd/` queue, scheduler, and backup units, `backup-database.sh`, `restore-database.sh`). The deployment, HTTPS, monitoring, backup/restore, rollback, and incident procedures are in `backend/docs/deployment-operations.md`.
+
+Validate production configuration before enabling traffic (fails safely, prints no secrets):
+
+```powershell
+php artisan huntbazaar:check-production-config
+```
+
+Production host provisioning, DNS/TLS issuance, alert routing, and off-host encrypted backup copies are operator tasks on the VM. The backup/restore scripts were verified locally against PostgreSQL 18.4 (see `backend/docs/deployment-operations.md`), not yet on a production host. Production mail provider selection (DEC-005) and capacity inputs (DEC-023) remain open; see `backend/docs/release-checklist.md` for release gate status.
 
 ## Known Limitations and Open Decisions
 
-- Gender options and age policy are undecided (DEC-006/DEC-007); no form or seeder can be finalized.
-- PII retention and admin visibility are undecided (DEC-008/DEC-017).
-- Invitation URL path (`/invitation/{token}` vs `/invite`), resend, and max favorite designers remain open (DEC-016/DEC-019/DEC-020).
-- Production mail provider and worker supervision remain open (DEC-005/TECH-DEC-003).
-- No product requirement is marked verified or accepted yet; see the local task board and traceability documents.
+- Gender options and age policy are approved (DEC-006/DEC-007) and seeded; PII retention/visibility are approved (DEC-008/DEC-017).
+- URL path is `/invitation/{token}` (DEC-019). Resend/revoke-reissue UI remains unapproved (DEC-016) and max favorite designers/capacity remain open (DEC-010/DEC-012/DEC-020/DEC-023).
+- Production mail provider/sender (DEC-005) remains open before GATE-009; capacity validation (DEC-023) and browser acceptance tests/countdown wiring (GATE-010) remain open.
+- Release remains blocked; see `backend/docs/release-checklist.md` for the current gate table and findings.
 
 ## Documentation
 

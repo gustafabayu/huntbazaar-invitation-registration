@@ -33,7 +33,7 @@ php artisan huntbazaar:queue-status
 
 It prints pending, delayed, reserved, retrying (attempts > 0), oldest pending job age in seconds, failed-job count, and per-status counts for invitation deliveries and thank-you notifications. It exits `1` when any failed job exists or any delivery/notification row is `FAILED`, otherwise `0`. Treat exit `1` as an operator alert; inspect with `php artisan queue:failed` and the admin invitation detail delivery history.
 
-Automated alert delivery depends on the still-unselected deployment/monitoring platform (OPS-002, TECH-DEC-006); this guide does not claim that paging or alerts are configured.
+Alert routing and paging are configured by the operator on the chosen single-VM deployment (see `docs/deployment-operations.md`); the repository templates do not configure paging.
 
 ## Deployments
 
@@ -43,4 +43,4 @@ After deploying code or changing worker configuration, run:
 php artisan queue:restart
 ```
 
-The production deployment platform and its process-manager configuration are not selected yet. Configure a supervised, continuously running worker for that platform before production. Select a production mail provider before GATE-009.
+The production systemd worker template is `deploy/systemd/huntbazaar-queue.service`, together with the scheduler timer; the deployment and validation steps are in `docs/deployment-operations.md`. Run `php artisan huntbazaar:check-production-config` on the host before enabling traffic. Select a production mail provider before GATE-009.

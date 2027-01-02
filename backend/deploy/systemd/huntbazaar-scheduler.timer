@@ -1,0 +1,10 @@
+[Unit]
+Description=Run HUNTBAZAAR scheduler every minute
+
+[Timer]
+OnCalendar=*-*-* *:*:00
+AccuracySec=1s
+Unit=huntbazaar-scheduler.service
+
+[Install]
+WantedBy=timers.target
