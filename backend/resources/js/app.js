@@ -1,15 +1,11 @@
 import $ from 'jquery';
-import * as Vue from 'vue';
+import { createApp, h } from 'vue';
 
 import Countdown from './components/Countdown.vue';
 import TickBridge from './components/TickBridge.vue';
 
 window.$ = $;
 window.jQuery = $;
-window.Vue = Vue;
-
-Vue.component('countdown', Countdown);
-Vue.component('tick-bridge', TickBridge);
 
 // jQuery tick scheduler bridge
 // Provides a reactive interval that syncs state between jQuery and Vue
@@ -21,3 +17,21 @@ window.tickScheduler = function (intervalMs, callback) {
     clearInterval(timer);
   };
 };
+
+function mountCountdown(element) {
+  createApp({
+    render: () => h(Countdown, {
+      targetDate: element.dataset.targetDate,
+      serverNow: element.dataset.serverNow || null,
+    }),
+  })
+    .component('countdown', Countdown)
+    .component('tick-bridge', TickBridge)
+    .mount(element);
+}
+
+$(function () {
+  document.querySelectorAll('[data-countdown-root]').forEach(function (element) {
+    mountCountdown(element);
+  });
+});
