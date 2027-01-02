@@ -91,6 +91,10 @@ php artisan huntbazaar:queue-status
 
 In production, run the supervised worker and scheduler timer from `backend/deploy/systemd/` and restart workers on deploy (`php artisan queue:restart`). See `backend/docs/deployment-operations.md` for the single-VM deployment procedure and `php artisan huntbazaar:check-production-config`.
 
+## Local Email Delivery Verification
+
+`backend/scripts/smtp-sink.php` is a local SMTP capture server for verifying the real `smtp` transport end to end without an external provider (plain SMTP, no AUTH/TLS; writes captured `.eml`/`.json` files to its capture directory; not for production). Point `MAIL_MAILER=smtp` at it with a local sender such as `no-reply@huntbazaar.test` and a disposable database schema. See `backend/docs/email-operations.md` for the verification procedure, the 2027-01-02 local GATE-009 evidence (invitation, delayed thank-you, outage retry), and the deferred production provider/sender decision checklist.
+
 ## Load and Burst Tests
 
 `backend/scripts/load-test.php` is a parameterized local/test harness for the PRD 12.1 p95 targets (invitation page GET, admin list GET, registration POST) and burst invariants (distinct invitations and same-invitation race). It takes explicit technical parameters, refuses production and non-PostgreSQL connections, uses a disposable test database, and removes its tagged fixtures on exit. Set `DB_SEARCH_PATH` to isolate a local run in a separate PostgreSQL schema. See `backend/docs/load-testing.md` for usage, safety notes, and the local baseline; production capacity validation remains blocked on PRD 12.3 capacity inputs (OPS-005).
@@ -139,7 +143,7 @@ Production host provisioning, DNS/TLS issuance, alert routing, and off-host encr
 
 - Gender options and age policy are approved (DEC-006/DEC-007) and seeded; PII retention/visibility are approved (DEC-008/DEC-017).
 - URL path is `/invitation/{token}` (DEC-019). Resend/revoke-reissue UI remains unapproved (DEC-016) and max favorite designers/capacity remain open (DEC-010/DEC-012/DEC-020/DEC-023).
-- Production mail provider/sender (DEC-005) remains open before GATE-009; capacity validation (DEC-023) and browser acceptance tests/countdown wiring (GATE-010) remain open.
+- Production mail provider/sender (DEC-005) remains open before production GATE-009; the local SMTP delivery path was verified on 2027-01-02 (`backend/docs/email-operations.md`). Capacity validation (DEC-023) and browser acceptance tests/countdown wiring (GATE-010) remain open.
 - Release remains blocked; see `backend/docs/release-checklist.md` for the current gate table and findings.
 
 ## Documentation
