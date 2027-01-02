@@ -99,6 +99,10 @@ In production, run the supervised worker and scheduler timer from `backend/deplo
 
 `backend/scripts/load-test.php` is a parameterized local/test harness for the PRD 12.1 p95 targets (invitation page GET, admin list GET, registration POST) and burst invariants (distinct invitations and same-invitation race). It takes explicit technical parameters, refuses production and non-PostgreSQL connections, uses a disposable test database, and removes its tagged fixtures on exit. Set `DB_SEARCH_PATH` to isolate a local run in a separate PostgreSQL schema. See `backend/docs/load-testing.md` for usage, safety notes, and the local baseline; production capacity validation remains blocked on PRD 12.3 capacity inputs (OPS-005).
 
+## Browser Acceptance Tests
+
+`backend/scripts/browser-acceptance.py` (with `backend/scripts/browser-fixture.php`) drives a real Chromium-family browser through Playwright against disposable PHP built-in servers and a temporary SQLite database. It covers the invitation page, countdown render/tick/zero closed state/interval cleanup, clock-skew resistance, jQuery tick scheduler, keyboard/focus/validation, confirmation and used-link reopen, mobile layout, no-JS fallback, and designer search, asserting no console/page errors. Build frontend assets first (`npm.cmd run build`), then see `backend/docs/browser-testing.md` for prerequisites, the Windows/PowerShell command (including SQLite extension flags), the 2027-01-02 local result (69 checks, 0 failures), and limits (local-only; no CI browser job yet; OPS-005 browser search latency unmeasured).
+
 ## Tests and Static Checks
 
 ```powershell
@@ -143,7 +147,8 @@ Production host provisioning, DNS/TLS issuance, alert routing, and off-host encr
 
 - Gender options and age policy are approved (DEC-006/DEC-007) and seeded; PII retention/visibility are approved (DEC-008/DEC-017).
 - URL path is `/invitation/{token}` (DEC-019). Resend/revoke-reissue UI remains unapproved (DEC-016) and max favorite designers/capacity remain open (DEC-010/DEC-012/DEC-020/DEC-023).
-- Production mail provider/sender (DEC-005) remains open before production GATE-009; the local SMTP delivery path was verified on 2027-01-02 (`backend/docs/email-operations.md`). Capacity validation (DEC-023) and browser acceptance tests/countdown wiring (GATE-010) remain open.
+- Production mail provider/sender (DEC-005) remains open before production GATE-009; the local SMTP delivery path was verified on 2027-01-02 (`backend/docs/email-operations.md`). Capacity validation (DEC-023) remains open.
+- Countdown wiring and local browser acceptance passed on 2027-01-02 (69 checks; `backend/docs/browser-testing.md`), but no CI browser job is configured and the harness is verified only locally on Edge 159.
 - Release remains blocked; see `backend/docs/release-checklist.md` for the current gate table and findings.
 
 ## Documentation

@@ -87,8 +87,14 @@ class InvitationPageTest extends TestCase
             ->assertSee('name="birth_date"', false)
             ->assertDontSee($issued->rawToken)
             ->assertDontSee($issued->token->token_hash)
-            ->assertDontSee('http://')
-            ->assertDontSee('https://');
+            ->assertDontSee('https://')
+            ->assertDontSee('huntstreet.com');
+
+        preg_match_all('#https?://[^\s"\'<>]+#', (string) $response->getContent(), $matches);
+        $appUrl = rtrim((string) config('app.url'), '/').'/';
+        foreach ($matches[0] as $url) {
+            $this->assertStringStartsWith($appUrl, $url);
+        }
 
         $this->assertSecureHeaders($response);
 
@@ -97,6 +103,23 @@ class InvitationPageTest extends TestCase
         $this->assertNotNull($invitation->first_accessed_at);
         $this->assertNull($issued->token->fresh()->used_at);
         $this->assertSame(0, Registration::count());
+    }
+
+    public function test_open_invitation_page_exposes_server_anchored_countdown_data(): void
+    {
+        [, $issued] = $this->createInvitation('SENT');
+
+        $response = $this->get(route('invitation.show', ['token' => $issued->rawToken]));
+
+        $response->assertOk()
+            ->assertSee('Time remaining')
+            ->assertSee('data-countdown-root', false)
+            ->assertSee('data-target-date="2026-12-20T10:00:00+07:00"', false)
+            ->assertSee('data-server-now="2026-12-16T10:00:00+07:00"', false)
+            ->assertDontSee(':target-date', false)
+            ->assertDontSee(':server-now', false);
+
+        $this->assertSecureHeaders($response);
     }
 
     public function test_registered_invitation_renders_read_only_confirmation_with_same_code_for_expired_token(): void

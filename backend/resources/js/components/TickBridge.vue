@@ -34,7 +34,7 @@ function tick() {
 
 function startTick() {
   if (!timer) {
-    timer = window.tickScheduler(props.intervalMs, tick)()
+    timer = window.tickScheduler(props.intervalMs, tick)
     state.running = true
   }
 }
@@ -53,7 +53,7 @@ if (props.immediate) {
 }
 
 // Watch interval changes
-watch([props.intervalMs], () => {
+watch(() => props.intervalMs, () => {
   stopTick()
   if (props.immediate) {
     startTick()

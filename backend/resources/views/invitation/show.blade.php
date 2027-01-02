@@ -267,12 +267,38 @@
         footer p {
             margin: 0;
         }
+        .countdown-panel {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.35rem 0.75rem;
+            margin-top: 0.75rem;
+            padding: 0.65rem 0.85rem;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--surface);
+        }
+        .countdown-label {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        .countdown {
+            font-variant-numeric: tabular-nums;
+            font-weight: 600;
+        }
+        .closed {
+            color: var(--error-ink);
+            font-weight: 600;
+        }
         @media (min-width: 40rem) {
             button {
                 width: auto;
             }
         }
     </style>
+    @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
+        @vite(['resources/js/app.js'])
+    @endif
 </head>
 <body>
     <div class="page">
@@ -284,6 +310,14 @@
             @endif
             @if (! $isRegistered && $resolution->deadlineAt !== null)
                 <p class="meta">Registration closes: <time datetime="{{ $resolution->deadlineAt->toIso8601String() }}">{{ $resolution->deadlineAt->format('F j, Y, H:i T') }}</time></p>
+                <div class="countdown-panel">
+                    <span class="countdown-label">Time remaining</span>
+                    <div
+                        data-countdown-root
+                        data-target-date="{{ $resolution->deadlineAt->toIso8601String() }}"
+                        data-server-now="{{ now()->toIso8601String() }}"
+                    ></div>
+                </div>
             @endif
         </header>
 
@@ -386,6 +420,10 @@
     <script>
         (function () {
             var search = document.getElementById('designer-search');
+            if (!search) {
+                return;
+            }
+
             var options = document.querySelectorAll('#designer-list .designer-option');
 
             search.addEventListener('input', function () {
@@ -396,11 +434,5 @@
             });
         })();
     </script>
-    @if ($resolution->state === InvitationResolution::STATE_OPEN && $resolution->deadlineAt !== null)
-        <countdown
-            :target-date="{{ json_encode($resolution->deadlineAt->toIso8601String()) }}"
-            :server-now="{{ json_encode(now()->toIso8601String()) }}"
-        />
-    @endif
 </body>
 </html>
